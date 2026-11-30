@@ -12,6 +12,7 @@
     *, *::before, *::after { box-sizing: border-box }
     html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--paper) }
     body { display: grid; grid-template-rows: minmax(0, 1fr) auto; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; -webkit-tap-highlight-color: transparent }
+    body.focus-view { grid-template-rows: minmax(0, 1fr) auto auto }
     button { font: inherit; color: inherit; cursor: pointer; border: 0; padding: 0; background: none; -webkit-appearance: none; appearance: none }
     #stage { position: relative; overflow: hidden; isolation: isolate; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; overscroll-behavior-y: contain }
     #stage.gallery { overflow-y: auto }
@@ -38,6 +39,22 @@
     .dot-button[aria-current="true"]::before { background: var(--ink) }
     .dot-button:hover::before, .dot-button:focus-visible::before { transform: scale(1.24); background: #756e65 }
     .dot-button:focus-visible::after { content: ""; position: absolute; width: calc(var(--dot-size) + 6px); height: calc(var(--dot-size) + 6px); border-radius: 50%; border: 1px solid var(--ink) }
+    #previews {
+      --columns: 10; --gap: 10px; position: relative; width: min(1112px, calc(100% - 32px)); margin: 0 auto;
+      display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: var(--gap);
+      max-height: 36vh; max-height: 36dvh; overflow-y: auto; overscroll-behavior: contain;
+      padding: 6px; scrollbar-width: thin; scrollbar-color: #beb5aa transparent;
+    }
+    .preview-option { aspect-ratio: 1; position: relative; min-width: 0; border-radius: 22%; background: var(--card); color: #b9b7bc; touch-action: pan-y pinch-zoom }
+    .preview-option canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; pointer-events: none }
+    .preview-option .name { position: absolute; inset: auto 6% 7%; white-space: nowrap; text-align: center; font: 600 clamp(10px, .9vw, 12px)/1.15 -apple-system, BlinkMacSystemFont, Arial, sans-serif }
+    .preview-option[aria-current="true"] { outline: 2px solid #6b6259; outline-offset: 2px; color: white }
+    .preview-option:focus-visible { outline: 3px solid #615347; outline-offset: 3px }
+    @media (max-width: 900px) { #previews { --columns: 7; --gap: 8px } }
+    @media (max-width: 650px) { #previews { --columns: 5; --gap: 7px; width: calc(100% - 16px) } }
+    @media (max-width: 480px) { #previews { --columns: 4 } }
+    @media (max-width: 365px) { #previews { --columns: 3 } }
+    @media (max-height: 500px) and (orientation: landscape) { #previews { max-height: 30vh; max-height: 30dvh } }
     #controls { display: flex; position: relative; align-items: center; justify-content: center; width: 100%; padding: 3px 0 max(8px, env(safe-area-inset-bottom)); z-index: 3; color: #736c64; background: var(--paper) }
     .transport { display: flex; align-items: center }
     .source { display: none; color: #72695f; font-size: 12px; line-height: 1.4; text-decoration: none }
@@ -75,10 +92,11 @@
   </svg>
   <main id="stage" class="gallery gallery-labels" aria-label="Agent 加载状态动效" aria-describedby="guide">
     <h1 class="sr">Agent Loading States</h1>
-    <p id="guide" class="sr">点击组件可放大，点击大卡片可重播动效。左右方向键或横向滑动可以切换状态，Esc 返回总览。轮播按钮会从第一项开始播放。</p>
+    <p id="guide" class="sr">点击组件可放大，点击大卡片可重播动效。放大时可从下方的小卡片选择其他组件，也可用左右方向键或横向滑动切换。Esc 返回总览。</p>
     <div id="cards" role="group" aria-label="加载状态卡片"></div>
     <nav id="dots" aria-label="选择加载状态"></nav>
   </main>
+  <nav id="previews" aria-label="切换放大的组件" hidden></nav>
   <nav id="controls" class="gallery-controls" aria-label="演示控制">
     <div class="transport">
     <button id="previous" class="control" type="button" aria-label="上一个状态" title="上一个状态（←）"><svg aria-hidden="true"><use href="#previous-icon"/></svg></button>
@@ -726,6 +744,7 @@ const boardCue = [1.20,.69,2.24,.80, 2.03,2.04,1.03,.73, 1.80,1.53,.87,.78,
 const stage = document.querySelector('#stage');
 const dots = document.querySelector('#dots');
 const cards = document.querySelector('#cards');
+const previews = document.querySelector('#previews');
 const playButton = document.querySelector('#play');
 const gridButton = document.querySelector('#grid');
 const previousButton = document.querySelector('#previous');
@@ -747,7 +766,19 @@ let swipe = null;
 let suppressClickUntil = 0;
 
 // A quick tap after a swipe can end without a synthesized click on touch screens.
-// Activate on release in that case, and consume the matching compatibility click.
+// Dispatch on release and consume its compatibility click, even if opening a
+// panel has moved a different control under the finger in the meantime.
+let completedTouch = null;
+document.addEventListener('click', event => {
+  if (!completedTouch || !event.detail) return;
+  const touch = completedTouch;
+  completedTouch = null;
+  if (performance.now() - touch.time < 700 && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) < 14 &&
+      (event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents)) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, true);
 function onActivate(button, action) {
   let start = null, handledTouch = false;
   button.addEventListener('pointerdown', event => {
@@ -760,7 +791,10 @@ function onActivate(button, action) {
     if (start?.id !== event.pointerId) return;
     const tapped = Math.hypot(event.clientX - start.x, event.clientY - start.y) < 10;
     start = null; handledTouch = true;
-    if (tapped) action();
+    if (tapped) {
+      completedTouch = { x: event.clientX, y: event.clientY, time: performance.now() };
+      action();
+    }
   });
   button.addEventListener('click', event => {
     if (handledTouch && event.detail > 0) { handledTouch = false; return; }
@@ -806,6 +840,31 @@ const boardTiles = [...tiles].sort((a, b) => a.gridIndex - b.gridIndex);
 for (const tile of boardTiles) tile.origin = -boardCue[tile.gridIndex];
 cards.append(...boardTiles.map(tile => tile.element));
 
+// Use the same animation and clock for a miniature and its enlarged counterpart.
+const visiblePreviews = new Set();
+const previewObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const tile = tiles[Number(entry.target.dataset.index)];
+    if (entry.isIntersecting) visiblePreviews.add(tile);
+    else visiblePreviews.delete(tile);
+  }
+}, { root: previews });
+for (const tile of boardTiles) {
+  const i = tiles.indexOf(tile);
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'preview-option';
+  button.dataset.index = i; button.dataset.state = tile.id;
+  button.setAttribute('aria-label', '放大 ' + tile.label);
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  const name = document.createElement('span');
+  name.className = 'name'; name.lang = 'en'; name.textContent = tile.label;
+  button.append(canvas, name); previews.append(button);
+  tile.preview = { button, canvas, ctx: canvas.getContext('2d'), lastT: null };
+  onActivate(button, () => select(i));
+  previewObserver.observe(button);
+}
+
 function measure() {
   const w = stage.clientWidth, h = stage.clientHeight;
   const cols = w >= 1170 ? 7 : w >= 990 ? 6 : w >= 820 ? 5 : w >= 660 ? 4 : w >= 520 ? 3 : 2;
@@ -817,8 +876,8 @@ function measure() {
   const top = cols <= 3 ? 16 : 24;
   const left = (w - width) / 2;
   const height = 2 * top + rows * small * 1.01 + (rows - 1) * gapY;
-  const size = Math.max(40, Math.min(h * .49, w * .72));
-  const focus = { x: w / 2, y: h * .47, size };
+  const size = Math.max(40, Math.min(h * .69, w * .72));
+  const focus = { x: w / 2, y: h * .455, size };
   const grid = tiles.map(tile => {
     const col = tile.gridIndex % cols, row = Math.floor(tile.gridIndex / cols);
     return { x: left + small / 2 + col * (small + gapX),
@@ -828,6 +887,10 @@ function measure() {
   dots.style.width = (size * .889) + 'px';
   dots.style.setProperty('--dot-size', Math.max(4, size * .0225) + 'px');
   layout = { w, h, cols, focus, grid, small, height, stride: Math.max(size * 1.54, (w + size) / 2 + 2) };
+  if (!previews.hidden) {
+    layout.previewSize = boardTiles[0].preview.button.clientWidth;
+    layout.previewColumns = Number(getComputedStyle(previews).getPropertyValue('--columns'));
+  }
   galleryScroll = Math.min(galleryScroll, Math.max(0, height - h));
 }
 function move(tile, pose) {
@@ -857,6 +920,8 @@ function syncControls(announce = false) {
     tile.element.setAttribute('aria-label', label);
     tile.dotButton.setAttribute('aria-current', String(active));
     tile.dotButton.tabIndex = active ? 0 : -1;
+    tile.preview.button.setAttribute('aria-current', String(active));
+    tile.preview.button.tabIndex = active ? 0 : -1;
   }
   if (announce) status.textContent = inGrid ? '全部 20 个加载状态' : tiles[index].label + '，第 ' + (index + 1) + ' 项，共 20 项';
 }
@@ -916,10 +981,25 @@ function enlargedBoard(i, anchorIndex, anchor) {
   const zoom = anchor.size / center.size;
   return { x: anchor.x + (cell.x - center.x) * zoom, y: anchor.y + (cell.y - center.y) * zoom, size: anchor.size };
 }
+function showPreviews(show) {
+  previews.hidden = !show;
+  document.body.classList.toggle('focus-view', show);
+  measure();
+}
+function revealPreview(tile) {
+  const button = tile.preview.button;
+  const top = button.offsetTop - 5;
+  const bottom = top + button.offsetHeight + 10;
+  if (top < previews.scrollTop) previews.scrollTop = top;
+  else if (bottom > previews.scrollTop + previews.clientHeight) previews.scrollTop = bottom - previews.clientHeight;
+}
 function zoomOut(manual) {
   if (inGrid) return;
   const anchor = tiles[index].pose || layout.focus;
-  const tracks = tiles.map((tile, i) => ({ tile, from: tile.pose || enlargedBoard(i, index, anchor),
+  const starts = tiles.map((tile, i) => tile.pose || enlargedBoard(i, index, anchor));
+  showPreviews(false);
+  cards.style.height = layout.h + 'px';
+  const tracks = tiles.map((tile, i) => ({ tile, from: starts[i],
     to: { ...layout.grid[i], y: layout.grid[i].y - galleryScroll } }));
   if (!manual) {
     const secondsUntilCue = 1.84;
@@ -943,11 +1023,13 @@ function zoomIn(target) {
   const scroll = transition ? 0 : stage.scrollTop;
   if (!transition) galleryScroll = scroll;
   index = target; inGrid = false;
-  const tracks = tiles.map((tile, i) => {
+  const starts = tiles.map((tile, i) => {
     const from = tile.pose || layout.grid[i];
-    return { tile, from: { ...from, y: from.y - scroll }, to: enlargedBoard(i, index, layout.focus) };
+    return { ...from, y: from.y - scroll };
   });
   stage.classList.remove('gallery', 'gallery-labels');
+  showPreviews(true);
+  const tracks = tiles.map((tile, i) => ({ tile, from: starts[i], to: enlargedBoard(i, index, layout.focus) }));
   cards.style.height = layout.h + 'px';
   stage.scrollTop = 0;
   tiles[index].element.style.zIndex = '1';
@@ -960,6 +1042,7 @@ function select(target, direction = 0, automatic = false) {
   const tile = tiles[target];
   const wasFocusedCard = document.activeElement?.classList.contains('tile');
   const wasFocusedDot = document.activeElement?.classList.contains('dot-button');
+  const wasFocusedPreview = previews.contains(document.activeElement);
   if (wasGrid) {
     galleryOpener = document.activeElement?.closest('.control') || tile.element;
     zoomIn(target);
@@ -979,8 +1062,10 @@ function select(target, direction = 0, automatic = false) {
   tile.holdUntil = 0;
   deadline = clock + tile.interval + (wasGrid ? .72 : 0);
   syncControls(!automatic);
+  revealPreview(tile);
   if (wasFocusedCard) tile.element.focus({ preventScroll: true });
   if (wasFocusedDot) tile.dotButton.focus({ preventScroll: true });
+  if (wasFocusedPreview) tile.preview.button.focus({ preventScroll: true });
 }
 function togglePlay() {
   if (inGrid) { allowMotion = true; select(0); auto = true; }
@@ -1010,6 +1095,13 @@ document.addEventListener('keydown', event => {
     event.preventDefault(); togglePlay(); return;
   }
   const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -layout.cols, ArrowDown: layout.cols }[key];
+  if (!inGrid && previews.contains(event.target) && (offset || key === 'Home' || key === 'End')) {
+    event.preventDefault();
+    const delta = key === 'ArrowUp' ? -layout.previewColumns : key === 'ArrowDown' ? layout.previewColumns : offset;
+    const position = key === 'Home' ? 0 : key === 'End' ? boardTiles.length - 1 : clamp(tiles[index].gridIndex + delta, 0, boardTiles.length - 1);
+    select(tiles.indexOf(boardTiles[position]));
+    return;
+  }
   if (inGrid && (offset || key === 'Home' || key === 'End')) {
     event.preventDefault();
     const current = boardTiles.findIndex(tile => tile.element === document.activeElement);
@@ -1045,15 +1137,19 @@ function paint(tile) {
   const scroll = inGrid && !transition ? stage.scrollTop : 0;
   if (!pose || pose.x + pose.size/2 < 0 || pose.x - pose.size/2 > layout.w
       || pose.y + pose.size*.505 < scroll || pose.y - pose.size*.505 > layout.h + scroll) return;
-  const { canvas, ctx, animation } = tile;
   // Keep the selected card sharp through the zoom and size the other buffers for the overview.
   const large = tiles[index] === tile && (!inGrid || transition) || transition?.kind === 'slide';
-  const side = Math.min(1800, Math.ceil((large ? layout.focus.size : layout.small) * (devicePixelRatio || 1)));
-  if (canvas.width !== side) { canvas.width = canvas.height = side; tile.lastT = null; }
+  drawSurface(tile, tile, large ? layout.focus.size : layout.small);
+}
+function drawSurface(tile, surface, size) {
+  const { canvas, ctx } = surface;
+  const { animation } = tile;
+  const side = Math.max(1, Math.min(1800, Math.ceil(size * (devicePixelRatio || 1))));
+  if (canvas.width !== side || canvas.height !== side) { canvas.width = canvas.height = side; surface.lastT = null; }
   const elapsed = allowMotion ? (clock < (tile.holdUntil || 0) ? tile.holdAt : clock - tile.origin) : animation.duration * .58;
   const t = ((elapsed % animation.duration) + animation.duration) % animation.duration;
-  if (t === tile.lastT) return;
-  tile.lastT = t;
+  if (t === surface.lastT) return;
+  surface.lastT = t;
   ctx.setTransform(side/200, 0, 0, side/200, 0, 0);
   ctx.clearRect(0, 0, 200, 200);
   ctx.save();
@@ -1070,6 +1166,7 @@ function frame(now) {
   }
   updatePositions();
   for (const tile of tiles) if (!tile.element.hidden) paint(tile);
+  if (!inGrid) for (const tile of visiblePreviews) drawSurface(tile, tile.preview, layout.previewSize);
   requestAnimationFrame(frame);
 }
 window.addEventListener('resize', () => { measure(); settle(); });

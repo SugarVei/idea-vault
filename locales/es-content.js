@@ -1,4 +1,20 @@
 export const projects = {
+  "https://works.sugarv.mom/weatherglass/": {
+    "title": "Weatherglass · Clima en una vitrina",
+    "kind": "Diorama meteorológico interactivo en 3D",
+    "line": "Sujeta una nube para que llueva en el valle. Si la agitas, un relámpago ilumina la vitrina.",
+    "lead": "Recreación de la demo pública Weatherglass de Leon Lin (@LexnLin). Sigue la cascada hasta el lago, mueve las nubes, dibuja ráfagas de viento y niebla o limpia el cristal empañado con el dedo. Arrastra el sol para cambiar la luz y gira el dial de las estaciones para ver nevar en el valle. Pulsa la claqueta para recorrer la orilla, la cascada y la cabaña del bosque.",
+    "tags": [
+      "Simulación del clima",
+      "Diorama de cristal",
+      "Día y estaciones"
+    ],
+    "facts": [
+      "estaciones",
+      "herramientas interactivas",
+      "ciclo diario"
+    ]
+  },
   "https://sugarvei.github.io/procedural-buildings/": {
     "title": "Procedural Buildings · Configurador 3D",
     "kind": "Configurador arquitectónico procedural 3D",

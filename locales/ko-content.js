@@ -1,4 +1,20 @@
 export const projects = {
+  "https://works.sugarv.mom/weatherglass/": {
+    "title": "Weatherglass · 유리 상자 속 날씨",
+    "kind": "날씨를 바꾸는 3D 디오라마",
+    "line": "구름을 쥐면 계곡에 비가 내리고, 흔들면 번개가 유리 상자를 환하게 비춥니다.",
+    "lead": "Leon Lin(@LexnLin)이 공개한 Weatherglass 데모를 바탕으로 다시 만들었습니다. 폭포에서 호수까지 이어지는 물길 위로 구름을 옮기고, 바람과 안개를 그리거나 김이 서린 유리를 손가락으로 닦아 보세요. 해를 끌어 빛의 방향을 바꾸고 계절 다이얼을 겨울로 돌리면 계곡에 눈이 내립니다. 오른쪽 위의 슬레이트를 누르면 카메라가 물가를 따라 폭포와 숲속 오두막으로 이동합니다.",
+    "tags": [
+      "날씨 시뮬레이션",
+      "유리 디오라마",
+      "낮과 밤, 사계절"
+    ],
+    "facts": [
+      "계절",
+      "가지 조작 도구",
+      "낮과 밤의 주기"
+    ]
+  },
   "https://sugarvei.github.io/procedural-buildings/": {
     "title": "축경 · 절차적 3D 건축",
     "kind": "3D 절차적 건축 구성기",

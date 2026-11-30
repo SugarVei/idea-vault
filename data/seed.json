@@ -1,5 +1,56 @@
 [
   {
+    "sort": 0,
+    "published": true,
+    "published_at": "2026-11-30",
+    "category": "3d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#957947",
+    "url": "https://works.sugarv.mom/weatherglass/",
+    "repo": "https://github.com/SugarVei/idea-vault/tree/main/weatherglass",
+    "images": [
+      "assets/weatherglass-cover.webp"
+    ],
+    "title_zh": "Weatherglass · 玻璃天气箱",
+    "title_en": "Weatherglass",
+    "kind_zh": "交互式三维天气景观",
+    "kind_en": "Interactive 3D weather diorama",
+    "line_zh": "捏住一朵云，让雨落在山谷里。摇一摇，闪电就会照亮玻璃箱。",
+    "line_en": "Hold a cloud to send rain into the valley. Shake it and lightning lights up the glass case.",
+    "lead_zh": "根据 Leon Lin（@LexnLin）的 Weatherglass 公开演示重新制作。山间瀑布顺着溪流汇入湖面，你可以移动云朵、画出阵风与薄雾，或在结雾的玻璃上擦出一道清晰的痕迹。拖动太阳改变光照，转动季节盘，看冬雪落进山谷。点击右上角的场记板，镜头会沿水岸推进到瀑布与林间小屋。",
+    "lead_en": "Recreated from Leon Lin’s (@LexnLin) public Weatherglass demo. Follow the waterfall down to the lake, move clouds across the peaks, draw gusts and mist, or wipe a clear trail across the glass. Drag the sun to change the light and turn the season dial to bring snow into the valley. Select the clapperboard to follow the water past the falls and the woodland cabin.",
+    "tags_zh": [
+      "天气模拟",
+      "玻璃微缩景观",
+      "昼夜与四季"
+    ],
+    "tags_en": [
+      "Weather simulation",
+      "Glass diorama",
+      "Day and seasons"
+    ],
+    "facts": [
+      {
+        "n": "4",
+        "zh": "个季节",
+        "en": "seasons"
+      },
+      {
+        "n": "5",
+        "zh": "种交互工具",
+        "en": "interaction tools"
+      },
+      {
+        "n": "24 h",
+        "zh": "昼夜循环",
+        "en": "day cycle"
+      }
+    ],
+    "tech": "Three.js · WebGL 2 · Web Audio",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": 1,
     "published": true,
     "category": "3d",

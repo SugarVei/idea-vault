@@ -1,0 +1,221 @@
+.wg-hud {
+  --wg-edge: clamp(12px, 1.65vw, 26px);
+  --wg-gold: #d9b367;
+  --wg-type: #ebe5d8;
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  color: var(--wg-type);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.15;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.wg-hud *, .wg-hud *::before, .wg-hud *::after { box-sizing: border-box; }
+.wg-hud button {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.wg-hud button:focus-visible, .wg-hour-input:focus-visible {
+  outline: 2px solid #eed193;
+  outline-offset: 2px;
+}
+.wg-hud svg { display: block; }
+.wg-hud button svg { width: 16px; height: 16px; pointer-events: none; }
+.wg-panel {
+  pointer-events: auto;
+  border: 1px solid rgba(194, 168, 119, .21);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(44, 39, 32, .82), rgba(22, 21, 19, .71));
+  box-shadow: inset 0 1px 0 #ffffff0b, inset 0 -1px 0 #0006, 0 3px 9px #0004;
+  -webkit-backdrop-filter: blur(11px);
+  backdrop-filter: blur(11px);
+}
+.wg-wordmark, .wg-actions { position: absolute; top: max(var(--wg-edge), env(safe-area-inset-top)); }
+.wg-hud .wg-wordmark {
+  left: max(var(--wg-edge), env(safe-area-inset-left));
+  padding-block: 4px;
+  pointer-events: auto;
+  font-size: clamp(15px, 1.15vw, 19px);
+  letter-spacing: .105em;
+  color: rgba(243, 234, 212, .87);
+  text-shadow: 0 1px 7px #17130c;
+}
+.wg-actions { right: max(var(--wg-edge), env(safe-area-inset-right)); display: flex; gap: 1px; align-items: center; padding: 3px 5px; border-radius: 99px; }
+.wg-actions button, .wg-tools button {
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  color: #c8c1ae;
+  transition: background .16s ease-out, color .16s ease-out, border-color .16s ease-out;
+}
+.wg-actions button { width: 29px; height: 29px; border-radius: 50%; }
+.wg-actions button svg { width: 14px; height: 14px; }
+.wg-actions button[aria-pressed="true"] { color: var(--wg-gold); }
+@media (hover: hover) {
+  .wg-actions button:hover, .wg-tools button:hover, .wg-clock-row button:hover { color: #f8ead0; background: #d8bd8920; }
+  .wg-wordmark:hover { color: white; }
+}
+.wg-clock, .wg-weather, .wg-tool-group {
+  position: absolute;
+  bottom: max(var(--wg-edge), env(safe-area-inset-bottom));
+}
+.wg-clock {
+  left: max(var(--wg-edge), env(safe-area-inset-left));
+  width: clamp(126px, 10.8vw, 154px);
+  padding: 7px 10px 5px;
+  border-radius: 13px;
+}
+.wg-clock-row { display: flex; align-items: center; gap: 7px; }
+.wg-clock-row button { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid #e5d2a21a; border-radius: 50%; color: #c8bfa9; background: #c5b8950a; }
+.wg-clock-row button svg { width: 12px; height: 12px; }
+.wg-time { font-size: clamp(17px, 1.33vw, 21px); letter-spacing: .075em; }
+.wg-timeline { position: relative; height: 26px; }
+.wg-timeline svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wg-timeline path { fill: none; }
+.wg-horizon { stroke: #c5b899; stroke-width: .6; opacity: .43; }
+.wg-day-arc { stroke: #d5ac5f; stroke-width: .9; opacity: .68; }
+.wg-ticks { stroke: #ccbd9a; stroke-width: .8; opacity: .44; }
+.wg-sun { color: #f2c675; filter: drop-shadow(0 0 3px #db9d47); }
+.wg-sun circle { fill: currentColor; }
+.wg-sun path { stroke: currentColor; stroke-width: .9; }
+.wg-hour-input { position: absolute; inset: 0; appearance: none; padding: 0; margin: 0; width: 100%; height: 100%; background: transparent; cursor: ew-resize; }
+.wg-hour-input::-webkit-slider-thumb { appearance: none; width: 8px; height: 20px; background: transparent; }
+.wg-hour-input::-moz-range-thumb { border: 0; width: 8px; height: 20px; background: transparent; }
+.wg-hour-input::-moz-range-track { background: transparent; }
+.wg-tool-group { left: 50%; transform: translateX(-50%); }
+.wg-tools { display: flex; align-items: center; gap: 2px; padding: 4px; width: max-content; }
+.wg-tools button { height: 38px; width: 39px; border-radius: 10px; }
+.wg-tools button[aria-pressed="true"] {
+  color: #dfb66a;
+  border-color: #cfac6547;
+  background: radial-gradient(ellipse at 40% 0, #e6c27f2b, #b3935720 70%);
+  box-shadow: inset 0 1px 2px #ffe3a91c, 0 1px 2px #0004;
+}
+.wg-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  width: max-content;
+  max-width: min(365px, 84vw);
+  padding: 8px 12px;
+  border: 1px solid #d6ba832e;
+  border-radius: 9px;
+  transform: translate(-50%, 3px);
+  color: #ece4d5;
+  background: #262219ed;
+  font: 12px/1.4 system-ui, sans-serif;
+  text-align: center;
+  opacity: 0;
+  transition: opacity .2s, transform .2s;
+}
+.wg-hint.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.wg-weather {
+  right: max(var(--wg-edge), env(safe-area-inset-right));
+  width: 86px;
+  padding: 8px 8px 7px;
+}
+.wg-temp, .wg-condition { display: block; padding-left: 2px; }
+.wg-temp { color: #e6decd; font-size: 16px; }
+.wg-condition { margin-top: 1px; color: #c2b9a4; font: 10px/1.25 system-ui, sans-serif; }
+.wg-wheel {
+  --season-angle: 35deg;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-top: 7px;
+  border: 1px solid #d8c2994a;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #b2868c, #809751 23%, #af9a4f 40%, #935e38 62%, #829aa3 81%, #b2868c);
+  box-shadow: inset 0 0 0 2px #161510d4, inset 0 0 0 3px #eadcaa38, 0 2px 3px #0008;
+  touch-action: none;
+}
+.wg-wheel-face {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #c2a77546;
+  border-radius: 50%;
+  background: radial-gradient(ellipse farthest-side at 40% 33%, #444232, #24251c 83%);
+  box-shadow: inset 0 1px 3px #0008;
+}
+.wg-wheel .wg-season-marker { position: absolute; height: 50%; width: 50%; border-radius: 60%; color: #cfbf98; touch-action: none; }
+.wg-season-marker span { display: block; position: absolute; opacity: .76; font-size: 9px; }
+.wg-season-marker[data-season="0"] { top: 0; right: 0; }
+.wg-season-marker[data-season="1"] { bottom: 0; right: 0; }
+.wg-season-marker[data-season="2"] { bottom: 0; left: 0; }
+.wg-season-marker[data-season="3"] { top: 0; left: 0; }
+.wg-season-marker[data-season="0"] span { left: 0; top: 30%; color: #cfa4ac; }
+.wg-season-marker[data-season="1"] span { top: 0; right: 25%; color: #e0c575; }
+.wg-season-marker[data-season="2"] span { bottom: 24%; right: 0; color: #c1865f; }
+.wg-season-marker[data-season="3"] span { left: 25%; bottom: 0; color: #b2cad1; }
+.wg-wheel .wg-wheel-label {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 32%;
+  border-radius: 50%;
+  color: #e5dfcf;
+  font: 11px Georgia, serif;
+  text-shadow: 0 1px 2px #000;
+  touch-action: none;
+}
+.wg-wheel-knob {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--season-angle));
+  transition: transform .28s ease-out;
+  pointer-events: none;
+}
+.wg-wheel-knob::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  width: 11px;
+  height: 11px;
+  transform: translateX(-50%);
+  border: 1px solid #ffe6ab9c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #f2dba7, #cb9d54 63%, #876837);
+  box-shadow: 0 1px 3px #22180eac;
+}
+.wg-hidden .wg-wordmark, .wg-hidden .wg-clock, .wg-hidden .wg-tool-group, .wg-hidden .wg-weather,
+.wg-hidden .wg-actions button:not([data-control="hidden"]) { display: none; }
+.wg-hidden .wg-actions { opacity: .47; }
+.wg-hidden .wg-actions:hover, .wg-hidden .wg-actions:focus-within { opacity: 1; }
+@media (max-width: 560px) {
+  .wg-clock, .wg-weather { bottom: calc(max(11px, env(safe-area-inset-bottom)) + 57px); }
+  .wg-clock { width: 115px; padding: 5px 8px; }
+  .wg-weather { width: 72px; padding: 6px; }
+  .wg-wheel { margin-top: 4px; }
+  .wg-wheel-face { inset: 7px; }
+  .wg-wheel .wg-wheel-label { font-size: 10px; }
+  .wg-condition { font-size: 9px; }
+  .wg-tools button { width: 43px; height: 40px; }
+  .wg-actions button { width: 33px; height: 33px; }
+  .wg-hint { bottom: calc(100% + 116px); }
+}
+@media (max-height: 450px) and (min-width: 561px) {
+  .wg-hud { --wg-edge: 9px; }
+  .wg-weather { width: 68px; padding: 5px; }
+  .wg-wheel { margin-top: 3px; }
+  .wg-tools button { height: 33px; width: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-hud *, .wg-hud *::before { transition-duration: 0s; }
+}

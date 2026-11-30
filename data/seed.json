@@ -1,5 +1,57 @@
 [
   {
+    "sort": 1,
+    "published": true,
+    "category": "3d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#c9a678",
+    "url": "https://sugarvei.github.io/procedural-buildings/",
+    "repo": "https://github.com/SugarVei/procedural-buildings",
+    "images": [
+      "assets/procedural-buildings-cover.webp",
+      "assets/procedural-buildings-nyc.webp",
+      "assets/procedural-buildings-cn.webp"
+    ],
+    "title_zh": "筑境 · 程序化三维建筑",
+    "title_en": "Procedural Buildings · 3D Configurator",
+    "kind_zh": "三维程序化建筑配置器",
+    "kind_en": "Procedural 3D building configurator",
+    "line_zh": "在浏览器实时求值 Blender 几何节点，切换法式奥斯曼、纽约转角大楼与中式商住公寓。",
+    "line_en": "Evaluate Blender geometry nodes live in Three.js across Parisian, New York and Chinese buildings.",
+    "lead_zh": "将 Blender Geometry Nodes 与材质节点管线移植至 Three.js，在浏览器中实时生成法式奥斯曼公寓、纽约战前转角大楼与中式商住楼三套建筑。支持调节开间、楼层、阳台、商铺与楼顶中文招牌，联动白色体块城市背景、9 种电影级光照预设以及雨雪动态天气。复刻自 achrefelouafi/ProceduralBuildingsThreeJS（MIT 开源协议）。",
+    "lead_en": "Ports Blender Geometry Nodes and shader graphs directly into Three.js to generate Parisian Haussmann, New York pre-war corner and Chinese apartment buildings in real time. Customize bays, floors, storefronts, balconies and rooftop signage inside a dynamic massing city with 9 cinematic lighting moods, snow accumulation and rain puddles. Forked and adapted from achrefelouafi/ProceduralBuildingsThreeJS (MIT).",
+    "tags_zh": [
+      "程序化建筑",
+      "几何节点",
+      "天气与光照"
+    ],
+    "tags_en": [
+      "Procedural buildings",
+      "Geometry nodes",
+      "Lighting & weather"
+    ],
+    "facts": [
+      {
+        "n": "3",
+        "zh": "种建筑体系",
+        "en": "building styles"
+      },
+      {
+        "n": "6600+",
+        "zh": "个几何节点",
+        "en": "geometry nodes"
+      },
+      {
+        "n": "9",
+        "zh": "种电影级光照",
+        "en": "lighting moods"
+      }
+    ],
+    "tech": "Blender GN · Three.js · GLSL",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": 2,
     "published": true,
     "category": "2d",

@@ -1,4 +1,20 @@
 export const projects = {
+  "https://sugarvei.github.io/procedural-buildings/": {
+    "title": "축경 · 절차적 3D 건축",
+    "kind": "3D 절차적 건축 구성기",
+    "line": "브라우저에서 Blender 지오메트리 노드를 실시간 계산해 파리, 뉴욕, 중국식 건축을 전환해 보세요.",
+    "lead": "Blender Geometry Nodes와 셰이더 노드 그래프를 Three.js로 이식해 파리 오스만 아파트, 뉴욕 코너 빌딩, 중국식 주상복합 건물을 브라우저에서 즉시 생성합니다. 베이 수와 층수, 발코니, 상가, 옥상 간판까지 조절할 수 있으며 주변 도시 매스 모델, 9가지 시네마틱 조명, 눈과 비 날씨 효과를 함께 지원합니다. MIT 라이선스 오픈소스 achrefelouafi/ProceduralBuildingsThreeJS를 포크해 적용했습니다.",
+    "tags": [
+      "절차적 건축",
+      "지오메트리 노드",
+      "조명과 날씨"
+    ],
+    "facts": [
+      "가지 건축 양식",
+      "개의 지오메트리 노드",
+      "가지 시네마틱 조명"
+    ]
+  },
   "https://works.sugarv.mom/agent-loading-states/": {
     "title": "Agent · 로딩 상태",
     "kind": "인터랙티브 UI 모음",

@@ -1,4 +1,20 @@
 export const projects = {
+  "https://sugarvei.github.io/procedural-buildings/": {
+    "title": "Procedural Buildings · Configurador 3D",
+    "kind": "Configurador arquitectónico procedural 3D",
+    "line": "Evalúa nodos de geometría de Blender en tiempo real con Three.js y alterna entre estilos de París, Nueva York y China.",
+    "lead": "Traslada los grafos de Geometry Nodes y sombreadores de Blender a Three.js para generar en el navegador edificios haussmannianos de París, bloques esquineros de Nueva York y apartamentos chinos. Permite ajustar tramos, plantas, balcones, comercios y rótulos en la azotea junto con una ciudad volumétrica dinámica, 9 atmósferas de iluminación cinematográfica y clima de lluvia o nieve. Adaptado de achrefelouafi/ProceduralBuildingsThreeJS (licencia MIT).",
+    "tags": [
+      "Arquitectura procedural",
+      "Nodos de geometría",
+      "Iluminación y clima"
+    ],
+    "facts": [
+      "estilos arquitectónicos",
+      "nodos de geometría",
+      "ambientes de iluminación"
+    ]
+  },
   "https://works.sugarv.mom/agent-loading-states/": {
     "title": "Agent · Estados de carga",
     "kind": "Colección de componentes interactivos",

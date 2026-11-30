@@ -1,5 +1,50 @@
 [
   {
+    "sort": 2,
+    "published": true,
+    "category": "2d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#817668",
+    "url": "https://works.sugarv.mom/agent-loading-states/",
+    "repo": "https://github.com/SugarVei/idea-vault/tree/main/agent-loading-states",
+    "images": [
+      "assets/agent-loading-states.webp"
+    ],
+    "title_zh": "Agent 动效 · 加载状态组件",
+    "title_en": "Agent Loading States",
+    "kind_zh": "交互组件集",
+    "kind_en": "Interactive motion components",
+    "line_zh": "看圆点逐行跳读、价格翻滚定格，再点开一张卡片单独重播。",
+    "line_en": "Follow a dot as it reads a line or a price as it settles. Open any card to replay its motion.",
+    "lead_zh": "参照 Ben Louis 的《agent loading states》，用 Canvas 重现了搜索、规划、写作等 20 种加载动效。所有卡片在网格中同步演示，点选即可放大，左右滑动或按方向键可切换。整个作品也可以作为单个 HTML 文件离线打开。",
+    "lead_en": "A Canvas recreation of 20 animations from Ben Louis’s “agent loading states”, including searching, planning and writing. Watch the gallery animate together, open a card for a closer look, then swipe or use the arrow keys to switch states. The entire gallery also runs offline as a single HTML file.",
+    "tags_zh": [
+      "加载动效",
+      "智能体界面",
+      "交互组件"
+    ],
+    "tags_en": [
+      "Loading animation",
+      "Agent interfaces",
+      "UI components"
+    ],
+    "facts": [
+      {
+        "n": "20",
+        "zh": "种加载状态",
+        "en": "loading states"
+      },
+      {
+        "n": "1",
+        "zh": "个离线 HTML 文件",
+        "en": "offline HTML file"
+      }
+    ],
+    "tech": "Canvas 2D · JavaScript · CSS",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": 3,
     "published": true,
     "category": "3d",

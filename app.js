@@ -4,7 +4,7 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=5';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=6';
-import { CompactGallery } from './compact-gallery.js?v=3';
+import { CompactGallery } from './compact-gallery.js?v=4';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
 import ko from './locales/ko-ui.js';
@@ -155,9 +155,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js'),
-  ja: () => import('./locales/ja-content.js'),
-  es: () => import('./locales/es-content.js')
+  ko: () => import('./locales/ko-content.js?v=agent-states'),
+  ja: () => import('./locales/ja-content.js?v=agent-states'),
+  es: () => import('./locales/es-content.js?v=agent-states')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -193,6 +193,7 @@ function pick(idea, field) {
 const PUNCH_DRIVE_URL = 'https://works.sugarv.mom/sumo-cars/';
 const STILLROOM_URL = 'https://stillroom-studio-1.vercel.app/';
 const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
+const GRID_COVER_URLS = new Set([PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
 const SEED_PROJECT_URLS = [CASE_STUDIO_URL, STILLROOM_URL];
 const PUNCH_DRIVE_DEFAULTS = {
   repo: 'https://github.com/SugarVei/sumo-cars',
@@ -231,7 +232,7 @@ let tutorials = {};
 fetch('data/tutorials.json').then(r => r.ok ? r.json() : {}).then(d => { tutorials = d || {}; }).catch(() => {});
 
 async function loadSeed() {
-  try { return await (await fetch('data/seed.json?v=case-studio-repo')).json(); } catch { return []; }
+  try { return await (await fetch('data/seed.json?v=agent-states')).json(); } catch { return []; }
 }
 
 async function refreshAuth(session) {
@@ -604,8 +605,8 @@ function projectPreview(idea, carousel = false) {
   const photos = (idea.images || []).map(imgSrc).filter(Boolean);
   const film = !locked && isVideo(idea.url);
   // Resource pages use their official covers; their hosts may disallow embedding.
-  // Carousels can embed Punch Drive; the grid uses its photo gallery.
-  const showCover = locked || idea.category === 'factory' || idea.url === STILLROOM_URL || (!carousel && (idea.url === PUNCH_DRIVE_URL || idea.url === CASE_STUDIO_URL));
+  // These works use dedicated covers in the grid and live previews in carousels.
+  const showCover = locked || idea.category === 'factory' || idea.url === STILLROOM_URL || (!carousel && GRID_COVER_URLS.has(idea.url));
   const preview = showCover ? '' : previewUrl(idea.url, film);
   // This workspace requires sign-in; show its demo screenshots in the gallery.
   const resumeWorkspace = preview && ['sugarv.mom', 'www.sugarv.mom', 'sugar-job-system.vercel.app'].includes(new URL(preview).hostname);

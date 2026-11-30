@@ -1,4 +1,19 @@
 export const projects = {
+  "https://works.sugarv.mom/agent-loading-states/": {
+    "title": "Agent · Estados de carga",
+    "kind": "Colección de componentes interactivos",
+    "line": "Sigue el punto que recorre una línea o el precio que se detiene. Abre una tarjeta para repetir su animación.",
+    "lead": "Recreación en Canvas de 20 animaciones de «agent loading states», de Ben Louis. Puedes verlas juntas, ampliar una tarjeta o cambiar de estado con un gesto o las flechas del teclado. La galería también funciona sin conexión en un único archivo HTML.",
+    "tags": [
+      "Animaciones de carga",
+      "Interfaces de agentes",
+      "Componentes de interfaz"
+    ],
+    "facts": [
+      "estados de carga",
+      "archivo HTML sin conexión"
+    ]
+  },
   "https://works.sugarv.mom/case-studio/": {
     title: "Case Studio · Diseña tu funda",
     kind: "Diseño de fundas y vista previa en 3D",

@@ -1,4 +1,19 @@
 export const projects = {
+  "https://works.sugarv.mom/agent-loading-states/": {
+    "title": "Agent · 로딩 상태",
+    "kind": "인터랙티브 UI 모음",
+    "line": "줄을 따라 읽는 점과 숫자가 바뀌는 가격표를 살펴보세요. 카드를 열면 동작을 다시 볼 수 있습니다.",
+    "lead": "Ben Louis의 ‘agent loading states’를 바탕으로 검색, 계획, 글쓰기 등 20가지 로딩 동작을 Canvas로 재현했습니다. 그리드에서 함께 보거나 카드를 눌러 확대해 보세요. 화면을 밀거나 방향키를 눌러 다른 상태로 이동할 수 있으며, HTML 파일 하나로 오프라인에서도 실행됩니다.",
+    "tags": [
+      "로딩 애니메이션",
+      "에이전트 인터페이스",
+      "UI 컴포넌트"
+    ],
+    "facts": [
+      "가지 로딩 상태",
+      "개의 오프라인 HTML 파일"
+    ]
+  },
   "https://works.sugarv.mom/case-studio/": {
     title: "Case Studio · 나만의 휴대폰 케이스",
     kind: "휴대폰 케이스 디자인과 3D 미리보기",

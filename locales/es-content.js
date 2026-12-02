@@ -1,4 +1,20 @@
 export const projects = {
+  "https://works.sugarv.mom/slush-homepage/": {
+    "title": "Slush · Estudio de la página de inicio",
+    "kind": "Recreación web interactiva",
+    "line": "Sigue la cinta azul y alterna entre las vistas para móvil, web y extensión.",
+    "lead": "Estudio independiente de la página de inicio de Slush que conserva la cinta azul, las pegatinas y la tipografía originales. Arrastra las tarjetas o cambia de plataforma para ver cómo se mueven juntos la imagen, el texto y el indicador. Los enlaces de la aplicación y de descarga llevan a los destinos oficiales.",
+    "tags": [
+      "Animación al desplazarse",
+      "Pegatinas animadas",
+      "Diseño adaptable"
+    ],
+    "facts": [
+      "vistas de plataforma",
+      "tarjetas del carrusel",
+      "recursos Lottie"
+    ]
+  },
   "https://works.sugarv.mom/weatherglass/": {
     "title": "Weatherglass · Clima en una vitrina",
     "kind": "Diorama meteorológico interactivo en 3D",

@@ -1,4 +1,20 @@
 export const projects = {
+  "https://works.sugarv.mom/slush-homepage/": {
+    "title": "Slush · 홈페이지 재현",
+    "kind": "인터랙티브 웹페이지 재현",
+    "line": "파란 리본을 따라 스크롤하며 모바일, 웹, 확장 프로그램의 지갑 화면을 전환해 보세요.",
+    "lead": "Slush 공식 홈페이지를 독립적으로 재현한 작업입니다. 원본의 파란 리본과 스티커, 서체를 사용했습니다. 기능 카드를 드래그하거나 플랫폼 탭을 바꾸면 제품 이미지와 설명, 탭 표시가 함께 전환됩니다. 앱과 다운로드 링크는 공식 채널로 연결됩니다.",
+    "tags": [
+      "스크롤 애니메이션",
+      "움직이는 스티커",
+      "반응형 웹"
+    ],
+    "facts": [
+      "가지 플랫폼 화면",
+      "장의 기능 카드",
+      "개 Lottie 애니메이션"
+    ]
+  },
   "https://works.sugarv.mom/weatherglass/": {
     "title": "Weatherglass · 유리 상자 속 날씨",
     "kind": "날씨를 바꾸는 3D 디오라마",

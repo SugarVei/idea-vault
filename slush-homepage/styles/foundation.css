@@ -1,0 +1,50 @@
+html,
+body {
+  width: 100%;
+  height: auto !important;
+  min-height: 100%;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+.w-editor .load-w {
+  display: none;
+}
+
+.is--transitioning {
+  height: 100svh;
+  overflow: hidden;
+}
+
+.main-w .section:nth-child(1) [data-hero-content] {
+  opacity: 0;
+}
+.w-editor .main-w .section:nth-child(1) [data-hero-content] {
+  opacity: 1;
+}
+
+#navContainer {
+  transform: translate(0px, -300%);
+}
+.w-editor #navContainer {
+  transform: translate(0px, 0%);
+}

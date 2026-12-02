@@ -1,5 +1,56 @@
 [
   {
+    "sort": -1,
+    "published": true,
+    "published_at": "2026-12-02",
+    "category": "2d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#4da2ff",
+    "url": "https://works.sugarv.mom/slush-homepage/",
+    "repo": "https://github.com/SugarVei/slush-homepage-study",
+    "images": [
+      "assets/slush-homepage-cover.webp"
+    ],
+    "title_zh": "Slush · 官网首页复刻",
+    "title_en": "Slush · Homepage Study",
+    "kind_zh": "交互网页复刻",
+    "kind_en": "Interactive homepage study",
+    "line_zh": "沿着蓝色丝带向下滚动，在手机、网页和扩展之间切换钱包界面。",
+    "line_en": "Follow the blue ribbon and switch between the mobile, web and extension wallet previews.",
+    "lead_zh": "这是一份独立的 Slush 官网首页复刻，沿用了原站的蓝色丝带、贴纸和字体。拖动功能卡片，或在三个平台标签间切换，可以观察图片、文字与滑动指示条如何同步变化。钱包应用和下载按钮通往官方渠道。",
+    "lead_en": "An independent study of the Slush homepage using its original blue ribbon, stickers and typography. Drag the feature cards or switch platforms to see the product image, copy and tab indicator move together. App and download links open official destinations.",
+    "tags_zh": [
+      "滚动动效",
+      "贴纸动画",
+      "响应式网页"
+    ],
+    "tags_en": [
+      "Scroll animation",
+      "Animated stickers",
+      "Responsive layout"
+    ],
+    "facts": [
+      {
+        "n": "3",
+        "zh": "种平台视图",
+        "en": "platform views"
+      },
+      {
+        "n": "4",
+        "zh": "张功能轮播卡",
+        "en": "feature slides"
+      },
+      {
+        "n": "13",
+        "zh": "个 Lottie 动画素材",
+        "en": "Lottie assets"
+      }
+    ],
+    "tech": "HTML · CSS · JavaScript · GSAP · Lottie",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": 0,
     "published": true,
     "published_at": "2026-11-30",

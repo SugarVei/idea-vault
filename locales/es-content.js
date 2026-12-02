@@ -1,4 +1,20 @@
 export const projects = {
+  "https://works.sugarv.mom/dala-homepage/": {
+    "title": "Dala · Portada de partículas",
+    "kind": "Recreación de una web en WebGL",
+    "line": "Al desplazarte, los triángulos de colores pasan de dibujar un cerebro a formar un planeta.",
+    "lead": "Recreación independiente de la portada pública de Dala. Un cerebro de partículas aparece al inicio. Manifesto lleva al texto «Build a better world of work» y a su esfera de partículas. En Team se pueden recorrer los retratos de los tres integrantes.",
+    "tags": [
+      "Animación de partículas",
+      "Narrativa al desplazarse",
+      "Diseño adaptable"
+    ],
+    "facts": [
+      "perfiles de equipo",
+      "perfiles de inversores",
+      "escena continua de partículas"
+    ]
+  },
   "https://works.sugarv.mom/iphone-18-pro-design-system/": {
     "title": "iPhone 18 Pro · Sistema de diseño",
     "kind": "Guía de estilo interactiva",

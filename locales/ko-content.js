@@ -1,4 +1,20 @@
 export const projects = {
+  "https://works.sugarv.mom/dala-homepage/": {
+    "title": "Dala · 입자로 그린 홈페이지",
+    "kind": "WebGL 홈페이지 재현",
+    "line": "스크롤하면 작은 삼각형들이 뇌의 윤곽에서 행성 모양으로 변합니다.",
+    "lead": "Dala의 공개 홈페이지를 독립적으로 재현했습니다. 첫 화면에는 입자로 그린 뇌의 윤곽이 나타납니다. Manifesto를 선택하면 “Build a better world of work” 문구와 입자 구체가 보이고, Team에서는 세 멤버의 프로필을 차례로 살펴볼 수 있습니다.",
+    "tags": [
+      "입자 애니메이션",
+      "스크롤 연출",
+      "반응형 웹"
+    ],
+    "facts": [
+      "명의 팀원",
+      "곳의 투자자",
+      "개의 연속 입자 장면"
+    ]
+  },
   "https://works.sugarv.mom/iphone-18-pro-design-system/": {
     "title": "iPhone 18 Pro · 디자인 시스템",
     "kind": "인터랙티브 스타일 가이드",

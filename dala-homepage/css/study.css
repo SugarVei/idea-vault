@@ -1,0 +1,15 @@
+.study-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.study-credit {
+  display: block;
+  margin-top: 0.4em;
+}
+html[data-fallback] #canvas {
+  display: none;
+}
+html[data-fallback] [dom2webgl] {
+  visibility: visible;
+}

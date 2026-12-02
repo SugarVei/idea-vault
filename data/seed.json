@@ -1,5 +1,57 @@
 [
   {
+    "sort": -3,
+    "published": true,
+    "published_at": "2026-12-02",
+    "category": "3d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#8052ff",
+    "url": "https://works.sugarv.mom/dala-homepage/",
+    "repo": "https://github.com/SugarVei/dala-homepage-study",
+    "images": [
+      "assets/dala-homepage-cover.webp",
+      "assets/dala-manifesto.webp"
+    ],
+    "title_zh": "Dala · 粒子叙事首页",
+    "title_en": "Dala · Particle Homepage",
+    "kind_zh": "WebGL 网页复刻",
+    "kind_en": "WebGL homepage study",
+    "line_zh": "往下滚动，看彩色三角形从脑形轮廓聚成一颗星球。",
+    "line_en": "Scroll from a brain made of colored triangles to a planet of particles.",
+    "lead_zh": "这份独立复刻保留了 Dala 公开首页的粒子场景和英文内容。首屏呈现脑形轮廓，导航中的 Manifesto 通往「Build a better world of work」和粒子球。Team 区可以逐个翻看三位成员。",
+    "lead_en": "An independent recreation of Dala’s public homepage. Colored triangles form the opening brain silhouette. Choose Manifesto to reach “Build a better world of work” and its particle globe, or open Team to browse the three portraits.",
+    "tags_zh": [
+      "粒子动画",
+      "滚动叙事",
+      "响应式网页"
+    ],
+    "tags_en": [
+      "Particle animation",
+      "Scroll narrative",
+      "Responsive layout"
+    ],
+    "facts": [
+      {
+        "n": "3",
+        "zh": "位团队成员",
+        "en": "team profiles"
+      },
+      {
+        "n": "5",
+        "zh": "个投资方",
+        "en": "investor profiles"
+      },
+      {
+        "n": "1",
+        "zh": "个连续粒子场景",
+        "en": "continuous particle scene"
+      }
+    ],
+    "tech": "WebGL · JavaScript · CSS",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -2,
     "published": true,
     "published_at": "2026-12-02",

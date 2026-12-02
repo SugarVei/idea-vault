@@ -4,7 +4,7 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=5';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=6';
-import { CompactGallery } from './compact-gallery.js?v=8';
+import { CompactGallery } from './compact-gallery.js?v=9';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
 import ko from './locales/ko-ui.js';
@@ -155,9 +155,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=iphone-18-pro-design-system'),
-  ja: () => import('./locales/ja-content.js?v=iphone-18-pro-design-system'),
-  es: () => import('./locales/es-content.js?v=iphone-18-pro-design-system')
+  ko: () => import('./locales/ko-content.js?v=dala-homepage'),
+  ja: () => import('./locales/ja-content.js?v=dala-homepage'),
+  es: () => import('./locales/es-content.js?v=dala-homepage')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -191,14 +191,15 @@ function pick(idea, field) {
 /* ---------------- 数据 ---------------- */
 
 const IPHONE_STYLE_URL = 'https://works.sugarv.mom/iphone-18-pro-design-system/';
+const DALA_HOMEPAGE_URL = 'https://works.sugarv.mom/dala-homepage/';
 const SLUSH_HOMEPAGE_URL = 'https://works.sugarv.mom/slush-homepage/';
 const WEATHERGLASS_URL = 'https://works.sugarv.mom/weatherglass/';
 const PROCEDURAL_BUILDINGS_URL = 'https://sugarvei.github.io/procedural-buildings/';
 const PUNCH_DRIVE_URL = 'https://works.sugarv.mom/sumo-cars/';
 const STILLROOM_URL = 'https://stillroom-studio-1.vercel.app/';
 const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
-const GRID_COVER_URLS = new Set([IPHONE_STYLE_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
-const SEED_PROJECT_URLS = [IPHONE_STYLE_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
+const GRID_COVER_URLS = new Set([DALA_HOMEPAGE_URL, IPHONE_STYLE_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
+const SEED_PROJECT_URLS = [DALA_HOMEPAGE_URL, IPHONE_STYLE_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
 const PUNCH_DRIVE_DEFAULTS = {
   repo: 'https://github.com/SugarVei/sumo-cars',
   images: ['assets/punch-drive-menu.webp', 'assets/punch-drive-garage.webp', 'assets/punch-drive-sumo.webp', 'assets/punch-drive-race.webp']
@@ -236,7 +237,7 @@ let tutorials = {};
 fetch('data/tutorials.json').then(r => r.ok ? r.json() : {}).then(d => { tutorials = d || {}; }).catch(() => {});
 
 async function loadSeed() {
-  try { return await (await fetch('data/seed.json?v=iphone-18-pro-design-system')).json(); } catch { return []; }
+  try { return await (await fetch('data/seed.json?v=dala-homepage')).json(); } catch { return []; }
 }
 
 async function refreshAuth(session) {

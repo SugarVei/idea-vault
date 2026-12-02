@@ -1,5 +1,56 @@
 [
   {
+    "sort": -2,
+    "published": true,
+    "published_at": "2026-12-02",
+    "category": "2d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#671e34",
+    "url": "https://works.sugarv.mom/iphone-18-pro-design-system/",
+    "repo": "https://github.com/SugarVei/iphone-18-pro-design-system",
+    "images": [
+      "assets/iphone-18-pro-design-system-cover.webp"
+    ],
+    "title_zh": "iPhone 18 Pro · 设计系统",
+    "title_en": "iPhone 18 Pro · Design System",
+    "kind_zh": "交互式设计规范",
+    "kind_en": "Interactive style reference",
+    "line_zh": "浏览 iPhone 18 Pro 的配色、字号与圆角，切换格式复制设计变量。",
+    "line_en": "Explore the iPhone 18 Pro palette, type scale and radii, then copy the tokens in your preferred format.",
+    "lead_zh": "根据 Refero 的 Apple iPhone 18 Pro 风格参考页复刻。色板列出深色界面、链接和购买按钮的配色，字阶展示不同字号的实际效果。可切换到 Markdown、Tailwind、CSS 或 JSON 视图，查看并复制相应规范。",
+    "lead_en": "An independent recreation of Refero’s Apple iPhone 18 Pro style reference. Color swatches identify dark surfaces, link colors and purchase controls. Type samples show the scale at actual sizes. Switch to Markdown, Tailwind, CSS or JSON to inspect and copy the specifications.",
+    "tags_zh": [
+      "设计系统",
+      "字体排印",
+      "设计变量"
+    ],
+    "tags_en": [
+      "Design system",
+      "Typography",
+      "Design tokens"
+    ],
+    "facts": [
+      {
+        "n": "4",
+        "zh": "种导出格式",
+        "en": "export formats"
+      },
+      {
+        "n": "13",
+        "zh": "个颜色条目",
+        "en": "color entries"
+      },
+      {
+        "n": "17",
+        "zh": "级字号",
+        "en": "type steps"
+      }
+    ],
+    "tech": "HTML · CSS · JavaScript",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -1,
     "published": true,
     "published_at": "2026-12-02",

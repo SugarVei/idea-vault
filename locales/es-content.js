@@ -1,4 +1,20 @@
 export const projects = {
+  "https://works.sugarv.mom/iphone-18-pro-design-system/": {
+    "title": "iPhone 18 Pro · Sistema de diseño",
+    "kind": "Guía de estilo interactiva",
+    "line": "Explora la paleta, la escala tipográfica y los radios del iPhone 18 Pro y copia los tokens en el formato que prefieras.",
+    "lead": "Recreación independiente de la guía de estilo de Refero para el Apple iPhone 18 Pro. Las muestras identifican los colores de fondos oscuros, enlaces y botones de compra. La escala tipográfica permite comparar tamaños reales. Consulta y copia las especificaciones en Markdown, Tailwind, CSS o JSON.",
+    "tags": [
+      "Sistema de diseño",
+      "Tipografía",
+      "Tokens de diseño"
+    ],
+    "facts": [
+      "formatos de exportación",
+      "muestras de color",
+      "tamaños tipográficos"
+    ]
+  },
   "https://works.sugarv.mom/slush-homepage/": {
     "title": "Slush · Estudio de la página de inicio",
     "kind": "Recreación web interactiva",

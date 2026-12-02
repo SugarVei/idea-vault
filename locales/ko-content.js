@@ -1,4 +1,20 @@
 export const projects = {
+  "https://works.sugarv.mom/iphone-18-pro-design-system/": {
+    "title": "iPhone 18 Pro · 디자인 시스템",
+    "kind": "인터랙티브 스타일 가이드",
+    "line": "iPhone 18 Pro의 색상, 글자 크기, 모서리 반경을 살펴보고 원하는 형식으로 디자인 토큰을 복사하세요.",
+    "lead": "Refero의 Apple iPhone 18 Pro 스타일 가이드를 재현한 작업입니다. 색상표에서 어두운 배경과 링크, 구매 버튼의 색을 확인하고 실제 크기의 글자 견본을 비교해 볼 수 있습니다. Markdown, Tailwind, CSS, JSON 형식으로 전환해 사양을 확인하고 복사할 수 있습니다.",
+    "tags": [
+      "디자인 시스템",
+      "타이포그래피",
+      "디자인 토큰"
+    ],
+    "facts": [
+      "가지 내보내기 형식",
+      "개 색상 항목",
+      "단계의 글자 크기"
+    ]
+  },
   "https://works.sugarv.mom/slush-homepage/": {
     "title": "Slush · 홈페이지 재현",
     "kind": "인터랙티브 웹페이지 재현",

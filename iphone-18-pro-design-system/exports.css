@@ -1,0 +1,149 @@
+#exports {
+  min-width: 0;
+  min-height: 0;
+  --export-bg: #fff;
+  --export-code-bg: #f9f9fb;
+  --export-fg: #101116;
+  --export-muted: #72747c;
+  --export-border: #dadde5;
+}
+#exports[hidden] { display: none; }
+.export-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--export-bg);
+  color: var(--export-fg);
+}
+.export-format-scroll, .export-toolbar {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--export-border);
+  padding-inline: 16px;
+}
+.export-format-scroll { overflow-x: auto; scrollbar-width: none; }
+.export-format-scroll::-webkit-scrollbar { display: none; }
+.export-tab-group, .export-toolbar, .export-files, .export-actions {
+  display: flex;
+  align-items: center;
+}
+.export-tab-group { flex-shrink: 0; width: max-content; gap: 4px; }
+.export-tab, .export-action, .export-connect {
+  appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  line-height: 1;
+}
+.export-tab {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  height: 44px;
+  padding: 0 10px;
+  color: var(--export-muted);
+  background: transparent;
+  letter-spacing: .26px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.export-tab[aria-selected=true] { font-weight: 600; color: var(--export-fg); }
+.export-tab[aria-selected=true]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 10px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.export-tab:hover { color: var(--export-fg); }
+.export-tab:focus-visible, .export-action:focus-visible, .export-connect:focus-visible, .export-code-scroll:focus-visible {
+  outline: 2px solid #879ac1;
+  outline-offset: -2px;
+}
+.export-toolbar { gap: 12px; }
+.export-actions { gap: 12px; margin-left: auto; }
+.export-files { gap: 6px; }
+.export-action, .export-connect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--export-border);
+  border-radius: 6px;
+  background: var(--export-bg);
+  color: var(--export-fg);
+  text-decoration: none;
+  font-size: 12.8px;
+  font-weight: 500;
+  letter-spacing: -.32px;
+}
+.export-action:hover { background-color: var(--export-code-bg); }
+.export-connect { color: #fafafa; background-color: var(--export-fg); border-color: transparent; }
+.export-connect:hover { opacity: .85; }
+.export-action svg, .export-connect svg { width: 14px; height: 14px; flex-shrink: 0; }
+.export-connect svg:first-child { margin-inline: 2px; }
+.export-connect svg:last-child { width: 12px; height: 12px; }
+.export-code-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: var(--export-code-bg);
+  scrollbar-width: thin;
+  scrollbar-color: #c9cbd2 transparent;
+  padding: 16px;
+}
+.export-code, .export-code code {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 480 13px/1.625 "JetBrains Mono", var(--export-mono, "Cascadia Mono"), Consolas, ui-monospace, monospace;
+  letter-spacing: -.32px;
+  color: #24292e;
+  background: transparent;
+  tab-size: 2;
+}
+.export-ink-heading, .export-ink-key, .export-ink-literal { color: #005cc5; }
+.export-ink-heading, .export-ink-bold { font-weight: 700; }
+.export-ink-quote { color: #22863a; }
+.export-ink-comment { color: #6a737d; }
+.export-ink-property { color: #e36209; }
+.export-ink-string { color: #032f62; }
+.export-ink-selector { color: #6f42c1; }
+.export-shell:has([data-export-format]:not([data-export-format="design"])[aria-selected="true"]) :is(.export-code, .export-code code) {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.export-ink-at { color: #d73a49; }
+.export-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.export-copy-fallback { position: fixed; left: 0; top: 0; opacity: 0; pointer-events: none; }
+@media (max-width: 1023px) {
+  .export-format-scroll { display: none; }
+  .export-shell { height: auto; }
+  .export-toolbar { flex-flow: column; align-items: stretch; gap: 12px; border: 0; padding: 0 0 12px; }
+  .export-actions { margin: 0; flex-wrap: wrap; justify-content: space-between; }
+  .export-action, .export-connect { height: 44px; }
+  .export-code-scroll { border-radius: 12px; padding: 12px; flex: none; overflow: auto; }
+}
+@media (max-width: 520px) {
+  .export-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .export-files { gap: 6px; }
+  .export-connect { width: 100%; }
+}

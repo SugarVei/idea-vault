@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore the colors, typography and interface details of Apple iPhone 18 Pro, with design tokens and CSS you can export.">
+  <title>Apple iPhone 18 Pro design system · Refero style study</title>
+  <link rel="icon" href="assets/refero.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="specimens.css">
+  <link rel="stylesheet" href="exports.css">
+  <script defer src="related.js"></script>
+  <script defer src="specimens.js"></script>
+  <script defer src="exports.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6m0-6L10 14"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></g></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M7 7h10v10m0-10L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="page-head">
+    <nav aria-label="Breadcrumb">
+      <a class="wordmark" href="https://refero.design/" aria-label="Open Refero"><img src="assets/refero.svg" alt="" width="48" height="48"></a>
+      <span class="slash" aria-hidden="true">/</span>
+      <a class="styles-link" href="https://styles.refero.design/">Styles</a>
+      <span class="slash" aria-hidden="true">/</span>
+      <span class="current-page" aria-current="page">Apple iPhone 18 Pro</span>
+    </nav>
+  </header>
+  <main class="page-layout">
+    <div class="reading-pane" id="reading-pane">
+      <div class="reading-column">
+        <button class="hero-media" type="button" aria-label="Play iPhone 18 Pro preview" aria-pressed="false">
+          <img src="assets/iphone-preview.webp" alt="A burgundy iPhone 18 Pro in front of metallic PRO lettering on a black stage" width="1600" height="1000" fetchpriority="high">
+          <video src="assets/iphone-preview.mp4" aria-hidden="true" preload="none" muted playsinline></video>
+        </button>
+        <div class="mobile-navigation">
+          <div class="mobile-tabs" role="tablist" aria-label="View format">
+            <button type="button" role="tab" aria-selected="true" aria-controls="preview" id="view-preview" data-view="preview">Preview</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="exports" tabindex="-1" data-view="design">DESIGN.md</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="exports" tabindex="-1" data-view="tailwind">Tailwind v4</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="exports" tabindex="-1" data-view="css">CSS Variables</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="exports" tabindex="-1" data-view="tokens">Design Tokens</button>
+          </div>
+        </div>
+        <div id="preview">
+          <section class="intro">
+            <div class="title-row">
+              <h1>Apple iPhone 18 Pro</h1>
+              <img src="assets/mark-1.webp" alt="" width="64" height="64">
+            </div>
+            <p>A burgundy iPhone sits edge-on against black. A thin band of light picks out its metal frame. Oversized lettering and a small blue Buy button complete the scene.</p>
+            <p>The product page changes pace as it scrolls. Black gives the hardware room to stand alone. Charcoal panels bring the camera, display and performance figures closer together, and white comparison tables give the eye a rest. SF Pro Display carries the larger statements, with smaller SF Pro Text labels alongside each detail. Media frames share a 28px radius and sit flush against the background. On the dark surfaces, brighter blue links mark a route through the specifications. The deep red finish belongs to the phone itself.</p>
+            <a class="source-link" href="https://www.apple.com/iphone-18-pro" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#external"/></svg>https://www.apple.com/iphone-18-pro</a>
+          </section>
+          <div id="specimens"></div>
+        </div>
+        <div id="mobile-export-slot"></div>
+        <aside class="connect-card" aria-labelledby="connect-title">
+          <video class="connect-media" muted loop playsinline preload="none" poster="assets/connect-preview.webp" aria-label="Refero's design library connected to an AI assistant" data-src="https://styles.refero.design/mcp-promo.mp4"></video>
+          <div class="connect-body">
+            <h2 id="connect-title">Give your AI<br>design taste</h2>
+            <p>Explore the screens and flows behind real products with your design assistant.</p>
+            <a class="connect-link" href="https://refero.design/mcp" target="_blank" rel="noopener noreferrer">
+              Connect to <span class="ai-icon" aria-hidden="true"></span> your AI <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <small>Claude, ChatGPT, Cursor, Codex &amp; more</small>
+          </div>
+        </aside>
+        <section class="related" aria-labelledby="related-heading">
+          <h2 id="related-heading">More like this</h2>
+          <div class="related-grid"></div>
+        </section>
+      </div>
+    </div>
+    <div class="export-pane" id="desktop-export-slot"><section id="exports" aria-label="Design system exports"></section></div>
+  </main>
+</body>
+</html>

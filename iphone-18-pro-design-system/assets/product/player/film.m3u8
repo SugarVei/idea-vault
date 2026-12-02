@@ -1,0 +1,15 @@
+#EXTM3U
+#EXT-X-VERSION:7
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="2ch",NAME="English Audio",LANGUAGE="en",CHANNELS="2",AUTOSELECT=YES,DEFAULT=YES,URI="https://www.apple.com/105/media/us/iphone-18-pro/2026/591df885-5ee2-4173-86e6-401021249f7c/films/product/iphone-18-pro-product-tpl-us-2026_Main_Audio_aud_segments/prog_index.m3u8"
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="2ch",NAME="English Audio Descriptions",LANGUAGE="en",CHANNELS="2",AUTOSELECT=YES,CHARACTERISTICS="public.accessibility.describes-video",URI="https://www.apple.com/105/media/us/iphone-18-pro/2026/591df885-5ee2-4173-86e6-401021249f7c/films/product/iphone-18-pro-product-tpl-us-2026_AD_aud_segments/prog_index.m3u8"
+#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subtitles",NAME="English",LANGUAGE="en",AUTOSELECT=YES,DEFAULT=NO,FORCED=NO,URI="https://www.apple.com/105/media/us/iphone-18-pro/2026/591df885-5ee2-4173-86e6-401021249f7c/films/product/iphone-18-pro-product-tpl-us-2026_vtt_segments/prog_index.m3u8"
+#EXT-X-STREAM-INF:BANDWIDTH=4979035,AVERAGE-BANDWIDTH=3448617,VIDEO-RANGE=SDR,CODECS="avc1.64001f,mp4a.40.2",RESOLUTION=1280x720,FRAME-RATE=23.976,CLOSED-CAPTIONS=NONE,AUDIO="2ch",SUBTITLES="subtitles"
+https://www.apple.com/105/media/us/iphone-18-pro/2026/591df885-5ee2-4173-86e6-401021249f7c/films/product/iphone-18-pro-product-tpl-us-2026_1280x720h_avc_vid_segments/prog_index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=2772003,AVERAGE-BANDWIDTH=2001733,VIDEO-RANGE=SDR,CODECS="avc1.64001f,mp4a.40.2",RESOLUTION=960x540,FRAME-RATE=23.976,CLOSED-CAPTIONS=NONE,AUDIO="2ch",SUBTITLES="subtitles"
+https://www.apple.com/105/media/us/iphone-18-pro/2026/591df885-5ee2-4173-86e6-401021249f7c/films/product/iphone-18-pro-product-tpl-us-2026_960x540_avc_vid_segments/prog_index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=9120394,AVERAGE-BANDWIDTH=6503368,VIDEO-RANGE=SDR,CODECS="avc1.640028,mp4a.40.2",RESOLUTION=1920x1080,FRAME-RATE=23.976,CLOSED-CAPTIONS=NONE,AUDIO="2ch",SUBTITLES="subtitles"
+https://www.apple.com/105/media/us/iphone-18-pro/2026/591df885-5ee2-4173-86e6-401021249f7c/films/product/iphone-18-pro-product-tpl-us-2026_1920x1080l_avc_vid_segments/prog_index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1775039,AVERAGE-BANDWIDTH=1203731,VIDEO-RANGE=SDR,CODECS="avc1.64001e,mp4a.40.2",RESOLUTION=848x480,FRAME-RATE=23.976,CLOSED-CAPTIONS=NONE,AUDIO="2ch",SUBTITLES="subtitles"
+https://www.apple.com/105/media/us/iphone-18-pro/2026/591df885-5ee2-4173-86e6-401021249f7c/films/product/iphone-18-pro-product-tpl-us-2026_848x480_avc_vid_segments/prog_index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1162784,AVERAGE-BANDWIDTH=801637,VIDEO-RANGE=SDR,CODECS="avc1.64001e,mp4a.40.2",RESOLUTION=640x360,FRAME-RATE=23.976,CLOSED-CAPTIONS=NONE,AUDIO="2ch",SUBTITLES="subtitles"
+https://www.apple.com/105/media/us/iphone-18-pro/2026/591df885-5ee2-4173-86e6-401021249f7c/films/product/iphone-18-pro-product-tpl-us-2026_640x360_avc_vid_segments/prog_index.m3u8

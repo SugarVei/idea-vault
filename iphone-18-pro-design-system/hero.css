@@ -1,0 +1,99 @@
+#product-hero {
+  background: #000;
+  color: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.product-intro {
+  position: relative;
+  height: calc(100vh - var(--product-nav-height, 48px) + clamp(540px, 82vh, 1050px));
+  height: calc(100svh - var(--product-nav-height, 48px) + clamp(540px, 82svh, 1050px));
+  background: #000;
+}
+.product-intro__stage {
+  position: sticky;
+  top: var(--product-nav-height, 48px);
+  width: 100%;
+  height: calc(100vh - var(--product-nav-height, 48px));
+  height: calc(100svh - var(--product-nav-height, 48px));
+  overflow: hidden;
+  isolation: isolate;
+}
+.product-intro__hardware,
+.product-intro__lens,
+.product-intro__hardware picture,
+.product-intro__stage img,
+.product-intro__hardware video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.product-intro__hardware {
+  opacity: var(--hardware-opacity, 1);
+  transform: translate3d(var(--hardware-x, 0%), var(--hardware-y, 0%), 0) scale(var(--hardware-scale, 1));
+  transform-origin: 30% 44%;
+}
+.product-intro__stage img, .product-intro__hardware video {
+  object-fit: cover;
+  object-position: center;
+}
+.product-intro__hardware video { opacity: 0; }
+.product-intro__hardware video.is-ready { opacity: 1; }
+.product-intro__lens {
+  pointer-events: none;
+  opacity: var(--lens-opacity, 0);
+  transform: scale(var(--lens-scale, 1.12));
+}
+.product-intro__lockup {
+  position: absolute;
+  inset: auto 6.25% clamp(36px, 7.2vh, 86px);
+  z-index: 1;
+  transform: translateY(var(--lockup-y, 0));
+  opacity: var(--lockup-opacity, 1);
+}
+.product-intro__lockup h1, .product-intro__lockup p {
+  color: #f5f5f7;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 600;
+  margin: 0;
+  text-align: inherit;
+}
+.product-intro__lockup h1 {
+  font-size: clamp(23px, 2.23vw, 34px);
+  letter-spacing: -.032em;
+  line-height: 1.125;
+}
+.product-intro__lockup p {
+  margin-top: 4px;
+  font-size: clamp(56px, 5.58vw, 96px);
+  line-height: 1.04;
+  letter-spacing: -.052em;
+}
+@media (min-width: 735px) and (max-aspect-ratio: 1/1) {
+  .product-intro__hardware img, .product-intro__hardware video {
+    object-fit: contain;
+    transform: scale(1.32);
+  }
+}
+@media (max-width: 734px) and (orientation: portrait) {
+  .product-intro {
+    height: calc(100vh - var(--product-nav-height, 48px) + 66vh);
+    height: calc(100svh - var(--product-nav-height, 48px) + 66svh);
+  }
+  .product-intro__hardware { transform-origin: 50% 40%; }
+  .product-intro__lockup {
+    inset: auto 5% max(34px, 7vh, env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .product-intro__lockup h1 { font-size: clamp(20px, 5.1vw, 28px); }
+  .product-intro__lockup p { font-size: clamp(46px, 10.7vw, 66px); letter-spacing: -.05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-intro { height: auto; }
+  .product-intro__stage { position: relative; top: auto; }
+  .product-intro__hardware { transform: none; }
+  .product-intro__lens, .product-intro__hardware video { display: none; }
+  .product-intro__lockup { transform: none; opacity: 1; }
+}

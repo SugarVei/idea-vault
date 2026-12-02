@@ -2,80 +2,71 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Explore the colors, typography and interface details of Apple iPhone 18 Pro, with design tokens and CSS you can export.">
-  <title>Apple iPhone 18 Pro design system · Refero style study</title>
-  <link rel="icon" href="assets/refero.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Explore iPhone 18 Pro and iPhone 18 Pro Max in motion, from the aluminum unibody to the variable-aperture camera and A20 Pro chip.">
+  <title>iPhone 18 Pro — Pro further.</title>
+  <link rel="icon" href="assets/product/apple.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="specimens.css">
-  <link rel="stylesheet" href="exports.css">
-  <script defer src="related.js"></script>
-  <script defer src="specimens.js"></script>
-  <script defer src="exports.js"></script>
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="product-details.css">
+  <script defer src="hero.js"></script>
+  <script defer src="product-details.js"></script>
+  <script defer src="compare.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6m0-6L10 14"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></g></symbol>
-    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M7 7h10v10m0-10L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </svg>
-  <header class="page-head">
-    <nav aria-label="Breadcrumb">
-      <a class="wordmark" href="https://refero.design/" aria-label="Open Refero"><img src="assets/refero.svg" alt="" width="48" height="48"></a>
-      <span class="slash" aria-hidden="true">/</span>
-      <a class="styles-link" href="https://styles.refero.design/">Styles</a>
-      <span class="slash" aria-hidden="true">/</span>
-      <span class="current-page" aria-current="page">Apple iPhone 18 Pro</span>
+  <a class="skip" href="#highlights">Skip to product highlights</a>
+  <header class="product-bar">
+    <nav class="product-nav" aria-label="iPhone 18 Pro">
+      <a class="family" href="#top"><img src="assets/product/apple.svg" alt="" width="16" height="42">iPhone 18 Pro</a>
+      <div class="nav-end">
+        <div class="quick-links"><a href="#design">Design</a><a href="#cameras">Cameras</a><a href="#performance">Performance</a></div>
+        <button class="explore-toggle" type="button" aria-expanded="false" aria-controls="chapter-menu">Explore <span aria-hidden="true"></span></button>
+      </div>
+      <div class="chapter-menu" id="chapter-menu" hidden>
+        <a href="#highlights">Highlights</a><a href="#design">Design</a><a href="#cameras">Cameras</a>
+        <a href="#pro-video">Pro video</a><a href="#battery">Battery life</a><a href="#performance">Performance</a>
+        <a href="#compare">Compare iPhone</a><a href="#shared-features">Shared features</a><a href="#accessories">Accessories</a>
+      </div>
     </nav>
   </header>
-  <main class="page-layout">
-    <div class="reading-pane" id="reading-pane">
-      <div class="reading-column">
-        <button class="hero-media" type="button" aria-label="Play iPhone 18 Pro preview" aria-pressed="false">
-          <img src="assets/iphone-preview.webp" alt="A burgundy iPhone 18 Pro in front of metallic PRO lettering on a black stage" width="1600" height="1000" fetchpriority="high">
-          <video src="assets/iphone-preview.mp4" aria-hidden="true" preload="none" muted playsinline></video>
-        </button>
-        <div class="mobile-navigation">
-          <div class="mobile-tabs" role="tablist" aria-label="View format">
-            <button type="button" role="tab" aria-selected="true" aria-controls="preview" id="view-preview" data-view="preview">Preview</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="exports" tabindex="-1" data-view="design">DESIGN.md</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="exports" tabindex="-1" data-view="tailwind">Tailwind v4</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="exports" tabindex="-1" data-view="css">CSS Variables</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="exports" tabindex="-1" data-view="tokens">Design Tokens</button>
-          </div>
-        </div>
-        <div id="preview">
-          <section class="intro">
-            <div class="title-row">
-              <h1>Apple iPhone 18 Pro</h1>
-              <img src="assets/mark-1.webp" alt="" width="64" height="64">
-            </div>
-            <p>A burgundy iPhone sits edge-on against black. A thin band of light picks out its metal frame. Oversized lettering and a small blue Buy button complete the scene.</p>
-            <p>The product page changes pace as it scrolls. Black gives the hardware room to stand alone. Charcoal panels bring the camera, display and performance figures closer together, and white comparison tables give the eye a rest. SF Pro Display carries the larger statements, with smaller SF Pro Text labels alongside each detail. Media frames share a 28px radius and sit flush against the background. On the dark surfaces, brighter blue links mark a route through the specifications. The deep red finish belongs to the phone itself.</p>
-            <a class="source-link" href="https://www.apple.com/iphone-18-pro" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#external"/></svg>https://www.apple.com/iphone-18-pro</a>
-          </section>
-          <div id="specimens"></div>
-        </div>
-        <div id="mobile-export-slot"></div>
-        <aside class="connect-card" aria-labelledby="connect-title">
-          <video class="connect-media" muted loop playsinline preload="none" poster="assets/connect-preview.webp" aria-label="Refero's design library connected to an AI assistant" data-src="https://styles.refero.design/mcp-promo.mp4"></video>
-          <div class="connect-body">
-            <h2 id="connect-title">Give your AI<br>design taste</h2>
-            <p>Explore the screens and flows behind real products with your design assistant.</p>
-            <a class="connect-link" href="https://refero.design/mcp" target="_blank" rel="noopener noreferrer">
-              Connect to <span class="ai-icon" aria-hidden="true"></span> your AI <svg aria-hidden="true"><use href="#diagonal"/></svg>
-            </a>
-            <small>Claude, ChatGPT, Cursor, Codex &amp; more</small>
-          </div>
-        </aside>
-        <section class="related" aria-labelledby="related-heading">
-          <h2 id="related-heading">More like this</h2>
-          <div class="related-grid"></div>
-        </section>
+  <main id="top">
+    <div id="product-hero"></div>
+    <section class="highlights" id="highlights" aria-labelledby="highlights-heading">
+      <div class="highlight-heading">
+        <h2 id="highlights-heading">Get the highlights.</h2>
+        <button class="film-launch" type="button">Watch the film <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 7.7 6.1 4.3-6.1 4.3z" fill="currentColor"/></svg></button>
       </div>
-    </div>
-    <div class="export-pane" id="desktop-export-slot"><section id="exports" aria-label="Design system exports"></section></div>
+      <div class="highlight-track" tabindex="0" aria-label="Product highlights" aria-roledescription="carousel"></div>
+      <div class="highlight-controls">
+        <div class="highlight-dots" role="group" aria-label="Choose a highlight"></div>
+        <button class="highlight-play" type="button" aria-label="Pause highlights"></button>
+      </div>
+    </section>
+    <section id="upgrade" class="upgrade" aria-labelledby="upgrade-heading">
+      <div class="upgrade-text">
+        <p class="eyebrow">The ultimate upgrade</p>
+        <h2 id="upgrade-heading">Most wanted.</h2>
+        <p class="upgrade-body">A <strong>48MP Fusion Main camera</strong> changes its aperture with the light. Inside the aluminum unibody, a vapor chamber cools the <strong>A20 Pro chip</strong>. iPhone 18 Pro Max plays video for up to six hours longer than iPhone 17 Pro Max.</p>
+      </div>
+      <div class="compare-inline">
+        <label for="compare-primary">Compare with</label>
+        <select id="compare-primary" data-compare aria-controls="upgrade-stats"></select>
+        <dl class="stats" id="upgrade-stats" aria-live="polite">
+          <div><dt>Video playback on iPhone 18 Pro Max</dt><dd><small>Up to</small><strong data-value="hours"></strong></dd></div>
+          <div><dt>6-core CPU</dt><dd><small>Up to</small><strong data-value="cpu"></strong></dd></div>
+          <div><dt>7-core GPU</dt><dd><small>Up to</small><strong data-value="gpu"></strong></dd></div>
+        </dl>
+      </div>
+      <picture class="upgrade-device"><source media="(max-width: 734px)" srcset="assets/product/highlights/upgrade-portrait.webp"><img src="assets/product/highlights/upgrade-wide.webp" alt="Burgundy iPhone 18 Pro viewed from the back" width="748" height="494" loading="lazy"></picture>
+    </section>
+    <div id="product-details"></div>
   </main>
+  <dialog class="film-dialog" aria-label="iPhone 18 Pro product film">
+    <button class="film-close" type="button" aria-label="Close film">×</button>
+    <video class="film-player" controls playsinline preload="none" crossorigin="anonymous" aria-label="iPhone 18 Pro film"></video>
+    <a class="film-fallback" href="https://www.apple.com/iphone-18-pro/#highlights" hidden>Watch the film on Apple’s website ↗</a>
+  </dialog>
 </body>
 </html>

@@ -117,6 +117,16 @@ svg { display: block; flex: none; }
 .gallery-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .gallery-view-tools { display: flex; flex: none; align-items: center; gap: 17px; }
 .gallery-toolbar .chips { min-width: 0; }
+.screen-room-entry {
+  display: inline-flex; flex: none; align-items: center; gap: 8px; margin-left: auto; padding: 0 13px;
+  min-height: 36px; border-radius: 99px; color: var(--catalog-page); background: var(--catalog-type);
+  font-weight: 600; font-size: 13px;
+}
+.screen-room-entry:hover { background: var(--catalog-accent); }
+.catalog-mode .screen-room-entry + .gallery-view-tools { margin-left: 0; }
+@media (max-width: 760px) {
+  .catalog-mode .screen-room-entry { margin-left: 0; }
+}
 .view-switch {
   display: flex; flex: none; align-items: center; padding: 2px 5px; border-radius: 999px;
   border: 1px solid #ececef; background: #fff;
@@ -132,9 +142,9 @@ svg { display: block; flex: none; }
 .view-switch-button:hover > span { transform: scale(1.08); }
 .view-switch-button:active > span { transform: scale(.94); }
 .view-switch-button[aria-pressed="true"] > span { background: #000; box-shadow: 0 2px 4px rgb(0 0 0 / 16%); }
-.view-switch-button[data-view-mode="compact"] > span { display: grid; place-items: center; color: #555760; }
-.view-switch-button[data-view-mode="compact"][aria-pressed="true"] > span { color: #fff; }
-.view-switch-button[data-view-mode="compact"] svg { width: 13px; height: 13px; }
+.view-switch-button:is([data-view-mode="compact"], [data-view-mode="catalog"]) > span { display: grid; place-items: center; color: #555760; }
+.view-switch-button:is([data-view-mode="compact"], [data-view-mode="catalog"])[aria-pressed="true"] > span { color: #fff; }
+.view-switch-button:is([data-view-mode="compact"], [data-view-mode="catalog"]) svg { width: 13px; height: 13px; }
 .chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px; margin: -4px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; height: 35px; padding: 0 14px; border-radius: 999px; background: var(--hair); color: var(--ink-2); font-size: 13px; font-weight: 510; transition: color .16s, background .16s; }

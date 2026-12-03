@@ -2,7 +2,7 @@ export default {
   carouselRole: 'carrusel',
   description: 'Proyectos interactivos, experimentos de diseño y una selección de recursos de código abierto de SugarV.', languageError: 'No se pudo cargar el idioma. Vuelve a intentarlo.',
   title: 'El archivo de Sugar', rednoteProfile: 'SugarV en Xiaohongshu (se abre en otra pestaña)', githubProfile: 'SugarV en GitHub (se abre en otra pestaña)',
-  works: 'Proyectos', categories: 'Categorías de proyectos', viewMode: 'Vista de proyectos', gridView: 'Cuadrícula', panoramaView: 'Vista panorámica', arcView: 'Vista en arco', dissolveView: 'Vista con partículas', compactView: 'Tarjetas compactas',
+  works: 'Proyectos', categories: 'Categorías de proyectos', viewMode: 'Vista de proyectos', gridView: 'Cuadrícula', panoramaView: 'Vista panorámica', arcView: 'Vista en arco', dissolveView: 'Vista con partículas', compactView: 'Tarjetas compactas', catalogView: 'Catálogo de proyectos', screenRoomEntry: 'Entrar en la galería inmersiva', screenRoom: 'Galería inmersiva',
   arcRegion: 'Galería en arco', cardActions: 'Acciones del proyecto', dissolveRegion: 'Carrusel con partículas', dissolvePrevious: 'Proyecto anterior', dissolveNext: 'Proyecto siguiente',
   dissolveDesktopHelp: 'Arrastra, desplázate en horizontal o usa las flechas.', dissolveTouchHelp: 'Desliza a la izquierda o a la derecha.',
   panoramaRegion: 'Galería panorámica', panoramaShow: 'Ver proyecto', panoramaDetails: 'Ver detalles',

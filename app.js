@@ -5,11 +5,15 @@ import { Panorama } from './panorama.js?v=5';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=6';
 import { CompactGallery } from './compact-gallery.js?v=10';
+import { compactArtwork } from './compact-artwork.js?v=10';
+import { CatalogGallery } from './catalog.js?v=1';
+import { ScreenRoomViewer } from './screen-room-viewer.js?v=1';
+import { enhanceCatalogPreview } from './catalog-preview.js?v=1';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
-import ko from './locales/ko-ui.js?v=fruit-jelly';
-import ja from './locales/ja-ui.js?v=fruit-jelly';
-import es from './locales/es-ui.js?v=fruit-jelly';
+import ko from './locales/ko-ui.js?v=screen-room';
+import ja from './locales/ja-ui.js?v=screen-room';
+import es from './locales/es-ui.js?v=screen-room';
 
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
@@ -23,7 +27,7 @@ const UI = {
     rednoteProfile: 'SugarV 的小红书主页（在新标签页打开）',
     githubProfile: 'SugarV 的 GitHub 主页（在新标签页打开）',
     works: '作品', categories: '作品分类',
-    viewMode: '作品展示方式', gridView: '网格展示', panoramaView: '全景展示', arcView: '弧形展示', dissolveView: '粒子展示', compactView: '小卡片展示',
+    viewMode: '作品展示方式', gridView: '网格展示', panoramaView: '全景展示', arcView: '弧形展示', dissolveView: '粒子展示', compactView: '小卡片展示', catalogView: '作品目录', screenRoomEntry: '进入环幕展厅', screenRoom: '环幕展厅',
     arcRegion: '弧形作品画廊', cardActions: '作品操作',
     dissolveRegion: '粒子作品轮播', dissolvePrevious: '上一件作品', dissolveNext: '下一件作品',
     dissolveDesktopHelp: '拖动、横向滚动或按方向键切换', dissolveTouchHelp: '左右滑动切换',
@@ -80,7 +84,7 @@ const UI = {
     rednoteProfile: 'SugarV on Xiaohongshu (opens in a new tab)',
     githubProfile: 'SugarV on GitHub (opens in a new tab)',
     works: 'Work', categories: 'Project category',
-    viewMode: 'Project display mode', gridView: 'Grid view', panoramaView: 'Panorama view', arcView: 'Arc view', dissolveView: 'Dissolve view', compactView: 'Compact cards',
+    viewMode: 'Project display mode', gridView: 'Grid view', panoramaView: 'Panorama view', arcView: 'Arc view', dissolveView: 'Dissolve view', compactView: 'Compact cards', catalogView: 'Catalog view', screenRoomEntry: 'Enter immersive gallery', screenRoom: 'Immersive gallery',
     arcRegion: 'Arc project gallery', cardActions: 'Project actions',
     dissolveRegion: 'Dissolve project carousel', dissolvePrevious: 'Previous project', dissolveNext: 'Next project',
     dissolveDesktopHelp: 'Drag, scroll sideways or use the arrow keys', dissolveTouchHelp: 'Swipe to browse',
@@ -290,7 +294,7 @@ function readPins() {
   } catch { return []; }
 }
 let pins = readPins();
-let theme = store.get('vault-theme') === 'dark' ? 'dark' : 'light';
+let themePreference = store.get('vault-theme');
 const themeSwitch = $('#theme');
 mountThemeSwitch(themeSwitch);
 const languageButton = $('#language');
@@ -319,17 +323,22 @@ const updateLanguagePicker = mountLanguagePicker(languageButton, async lang => {
 let savedOnly = false;
 let indexedIdeas = [];
 const VIEW_MODE_STORAGE_KEY = 'vault-view-mode';
-const VIEW_MODES = ['grid', 'panorama', 'arc', 'dissolve', 'compact'];
+const VIEW_MODES = ['grid', 'panorama', 'arc', 'dissolve', 'compact', 'catalog'];
 function readViewMode() {
   const saved = store.get(VIEW_MODE_STORAGE_KEY);
   return VIEW_MODES.includes(saved) ? saved : 'grid';
 }
-let viewMode = readViewMode();
+const routeView = () => new URLSearchParams(location.search).get('view');
+const catalogInUrl = () => ['catalog', 'gallery'].includes(routeView());
+let openRoomOnLoad = routeView() === 'gallery';
+let viewMode = catalogInUrl() ? 'catalog' : readViewMode();
 let gridPreviewsPending = false;
 const panoramaHost = $('#panorama');
 const arcHost = $('#arc-coverflow');
 const dissolveHost = $('#dissolve-carousel');
 const compactHost = $('#compact-gallery');
+const catalogHost = $('#catalog-gallery');
+const catalogIntro = $('#catalog-intro');
 const carouselHosts = { panorama: panoramaHost, arc: arcHost, dissolve: dissolveHost };
 let centeredPreview = null;
 const galleryActions = {
@@ -354,11 +363,79 @@ const panorama = new Panorama(panoramaHost, galleryActions);
 const arc = new ArcCoverflow(arcHost, galleryActions);
 const dissolve = new DissolveCarousel(dissolveHost, galleryActions, icon);
 const compact = new CompactGallery(compactHost, galleryActions, icon);
+let catalogGallery;
+const screenRoomDialog = $('#screen-room');
+const screenRoomEntry = $('#screen-room-entry');
+let screenRoomViewer;
+let roomTrigger;
+
+function roomUrl(mode) {
+  const url = new URL(location.href);
+  url.searchParams.set('view', mode);
+  return url;
+}
+
+function openScreenRoom(index, trigger = screenRoomEntry) {
+  if (!screenRoomViewer || screenRoomDialog.open) return;
+  openRoomOnLoad = false;
+  roomTrigger = trigger;
+  if (routeView() !== 'gallery') {
+    history.pushState({ ...history.state, vaultScreenRoom: true }, '', roomUrl('gallery'));
+  }
+  screenRoomViewer.open(index, trigger);
+}
+
+function exitScreenRoom() {
+  openRoomOnLoad = false;
+  if (screenRoomDialog.open) screenRoomDialog.close();
+  if (!roomTrigger) return;
+  const trigger = roomTrigger.isConnected ? roomTrigger : screenRoomEntry;
+  roomTrigger = null;
+  if (routeView() === 'gallery') {
+    if (history.state?.vaultScreenRoom) history.back();
+    else history.replaceState(history.state, '', roomUrl('catalog'));
+  }
+  trigger.focus({ preventScroll: true });
+}
+
+screenRoomEntry.addEventListener('click', () => openScreenRoom());
+addEventListener('popstate', () => {
+  openRoomOnLoad = routeView() === 'gallery';
+  if (!openRoomOnLoad && screenRoomDialog.open) exitScreenRoom();
+  setViewMode(catalogInUrl() ? 'catalog' : readViewMode(), false);
+});
+const catalogFilms = new Map([
+  [DALA_HOMEPAGE_URL, 'catalog-media/dala-homepage.mp4'],
+  [FRUIT_JELLY_URL, 'catalog-media/fruit-jelly.mp4'],
+  ['https://works.sugarv.mom/agent-loading-states/', 'catalog-media/agent-loading-states.mp4'],
+  [CASE_STUDIO_URL, 'catalog-media/case-studio.mp4'],
+  [WEATHERGLASS_URL, 'catalog-media/weatherglass.mp4'],
+  [IPHONE_PRODUCT_URL, 'catalog-media/iphone-18-pro-design-system.mp4'],
+  [SLUSH_HOMEPAGE_URL, 'slush-homepage/assets/video/device-alpha.webm'],
+  ['https://sugarvei.github.io/idea-vault/assets/sugarv-promo.mp4', 'catalog-media/sugarv-promo.mp4'],
+  ['https://sugarvei.github.io/idea-vault/assets/pelican-ride.mp4', 'catalog-media/pelican-ride.mp4']
+]);
+
+function catalogItem(item) {
+  const idea = state.ideas[item.index];
+  const wallSrc = !item.locked && item.coverSrc.startsWith('assets/')
+    ? item.coverSrc : compactArtwork(item).src;
+  return {
+    ...item, wallSrc, coverSrc: item.locked ? wallSrc : item.coverSrc, category: idea.category || 'other',
+    roomFilm: idea.url === WEATHERGLASS_URL ? 'room-media/weather-film.mp4' : '',
+    roomPoster: idea.url === WEATHERGLASS_URL ? 'room-media/weather-still.webp' : '',
+    year: idea.year || '', date: idea.published_at || idea.created_at || '',
+    titleEn: idea.title_en || '', description: item.locked ? '' : pick(idea, 'line'),
+    motionSrc: item.locked ? '' : catalogFilms.get(idea.url) || ''
+  };
+}
 
 function renderViewSwitch() {
   const s = t();
-  const labels = { grid: s.gridView, panorama: s.panoramaView, arc: s.arcView, dissolve: s.dissolveView, compact: s.compactView };
+  const labels = { grid: s.gridView, panorama: s.panoramaView, arc: s.arcView, dissolve: s.dissolveView, compact: s.compactView, catalog: s.catalogView };
+  document.body.classList.toggle('catalog-mode', viewMode === 'catalog');
   $('#view-switch').setAttribute('aria-label', s.viewMode);
+  screenRoomDialog.setAttribute('aria-label', s.screenRoom);
   for (const button of document.querySelectorAll('[data-view-mode]')) {
     const label = labels[button.dataset.viewMode];
     button.setAttribute('aria-label', label);
@@ -527,7 +604,7 @@ function syncGalleryViews() {
     show: s.panoramaShow, details: s.panoramaDetails, carouselRole: s.carouselRole,
     bookmark: s.bookmark, unbookmark: s.unsave, pin: s.pin, unpin: s.unpin
   };
-  if (viewMode !== 'compact') {
+  if (viewMode !== 'compact' && viewMode !== 'catalog') {
     panorama.setItems(items, { ...labels, region: s.panoramaRegion });
     arc.setItems(items, { ...labels, region: s.arcRegion });
     dissolve.setItems(items, {
@@ -540,12 +617,34 @@ function syncGalleryViews() {
   dissolve.setActive(viewMode === 'dissolve' && items.length > 0);
   compactHost.hidden = viewMode !== 'compact' || !items.length;
   if (viewMode === 'compact') compact.setItems(items, { ...labels, actions: s.cardActions, region: s.compactView });
+  const browsingCatalog = viewMode === 'catalog';
+  catalogIntro.hidden = !browsingCatalog;
+  catalogHost.hidden = !browsingCatalog;
+  screenRoomEntry.hidden = !browsingCatalog;
+  screenRoomEntry.disabled = !items.length;
+  if (browsingCatalog) {
+    catalogGallery ??= new CatalogGallery(catalogHost, { onOpen: openScreenRoom, onBookmark: galleryActions.onBookmark });
+    screenRoomViewer ??= new ScreenRoomViewer(screenRoomDialog, { onDetails: galleryActions.onOpen, onExit: exitScreenRoom });
+    const projects = items.map(catalogItem);
+    catalogGallery.setItems(projects, state.lang);
+    screenRoomViewer.setItems(projects, state.lang);
+    if (openRoomOnLoad && projects.length) openScreenRoom();
+  }
+  catalogGallery?.setActive?.(browsingCatalog);
 }
 
 function setViewMode(mode, persist = true) {
   if (!VIEW_MODES.includes(mode)) return;
   viewMode = mode;
-  if (persist) store.set(VIEW_MODE_STORAGE_KEY, mode);
+  if (persist) {
+    openRoomOnLoad = false;
+    store.set(VIEW_MODE_STORAGE_KEY, mode);
+    const url = new URL(location.href);
+    if (mode === 'catalog') url.searchParams.set('view', 'catalog');
+    else if (catalogInUrl()) url.searchParams.delete('view');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+  renderTheme();
   if (mode !== 'grid') grid.querySelectorAll('video').forEach(video => video.pause());
   if (mode === 'grid' && gridPreviewsPending) mountGridPreviews();
   renderViewSwitch();
@@ -554,8 +653,8 @@ function setViewMode(mode, persist = true) {
 }
 
 function renderTheme() {
-  document.documentElement.dataset.theme = theme;
-  const dark = theme === 'dark';
+  const dark = themePreference === 'dark' || (themePreference !== 'light' && viewMode === 'catalog');
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   $('meta[name="theme-color"]').content = dark ? '#151516' : '#ffffff';
   themeSwitch.setAttribute('aria-checked', String(dark));
   themeSwitch.setAttribute('aria-label', t().darkMode);
@@ -657,7 +756,7 @@ function cardHtml(idea, index) {
   const experienceLink = SEED_PROJECT_URLS.includes(idea.url)
     ? '<a class="card-repo-link" href="' + esc(idea.url) + '" target="_blank" rel="noopener" aria-label="' + esc(title + ' · ' + s.open) + '">' + esc(s.open) + ' ↗</a>'
     : '';
-  const media = projectMediaHtml(preview, { lazy: index > 5 || viewMode === 'compact' });
+  const media = projectMediaHtml(preview, { lazy: index > 5 || viewMode === 'compact' || viewMode === 'catalog' });
   const hint = locked ? s.passwordRequired : idea.published === false ? s.draft : idea.category === 'factory' ? s.resource : demo ? demoHint(demo, s.demo) : kind === 'film' ? s.film : kind === 'site' ? s.preview : s.cover;
   const sourceLabel = idea.url === STILLROOM_URL ? 'GitHub' : s.source;
   const repoLink = !locked && isHttp(idea.repo)
@@ -682,7 +781,7 @@ function renderGrid() {
     (state.isAdmin ? '<button type="button" class="stage import-card" data-act="add"><span aria-hidden="true">+</span>' + esc(t().add) + '</button>' : '');
   grid.removeAttribute('aria-busy');
   applyPinOrder(false);
-  gridPreviewsPending = viewMode === 'compact';
+  gridPreviewsPending = viewMode === 'compact' || viewMode === 'catalog';
   if (gridPreviewsPending) livePreviews.reset([]);
   else mountGridPreviews();
   applyFilter();
@@ -980,6 +1079,11 @@ function showSheet(idea, origin) {
   sheet.querySelector('[data-delete]')?.addEventListener('click', () => deleteIdea(idea));
   sheet.querySelector('[data-tutorial]')?.addEventListener('click', () => openTutorial(idea.url));
   sheet.showModal();
+  if (viewMode === 'catalog') {
+    enhanceCatalogPreview(sheet, {
+      motionSrc: catalogFilms.get(idea.url) || '', type: pick(idea, 'kind'), previewLabel: s.preview
+    });
+  }
   if (origin) {
     const c = origin.getBoundingClientRect();
     sheet.style.transformOrigin = `${c.left + c.width / 2 - sheet.offsetLeft}px ${c.top + c.height / 2 - sheet.offsetTop}px`;
@@ -1023,7 +1127,7 @@ function openTutorial(url) {
   tutorialDlg.showModal();
 }
 
-for (const d of document.querySelectorAll('dialog')) {
+for (const d of document.querySelectorAll('dialog.sheet')) {
   d.addEventListener('click', e => { if (e.target === d && d.id !== 'editor' && d.id !== 'memory-access') d.close(); });
 }
 sheet.addEventListener('close', () => sheet.querySelector('video')?.pause());
@@ -1410,8 +1514,12 @@ document.addEventListener('click', event => {
 });
 addEventListener('hashchange', renderAdminBar);
 addEventListener('storage', event => {
+  if (event.key === 'vault-theme' || event.key === null) {
+    themePreference = store.get('vault-theme');
+    renderTheme();
+  }
   if (event.key === VIEW_MODE_STORAGE_KEY || event.key === null) {
-    setViewMode(readViewMode(), false);
+    setViewMode(catalogInUrl() ? 'catalog' : readViewMode(), false);
   }
   if (event.key !== PIN_STORAGE_KEY && event.key !== null) return;
   pins = readPins();
@@ -1444,8 +1552,8 @@ $('#saved').addEventListener('click', () => {
   $('#works').scrollIntoView({ block: 'start' });
 });
 themeSwitch.addEventListener('click', () => {
-  theme = theme === 'light' ? 'dark' : 'light';
-  store.set('vault-theme', theme);
+  themePreference = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  store.set('vault-theme', themePreference);
   renderTheme();
 });
 $('#shortcut').textContent = navigator.platform.toLowerCase().includes('mac') ? '⌘ K' : 'Ctrl K';
@@ -1465,7 +1573,7 @@ let loaded = false;
 const early = setTimeout(async () => {
   const seed = await loadSeed();
   if (!loaded && seed.length) { state.ideas = seed; renderAll(); }
-}, 1500);
+}, openRoomOnLoad ? 0 : 1500);
 const authReady = sb
   ? sb.auth.getSession().then(({ data }) => refreshAuth(data.session))
   : Promise.resolve();

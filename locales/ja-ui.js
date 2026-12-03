@@ -2,7 +2,7 @@ export default {
   carouselRole: 'カルーセル',
   description: 'SugarVのインタラクティブ作品、デザイン実験、オープンソースのコレクション。', languageError: 'この言語を読み込めませんでした。もう一度お試しください。',
   title: 'Sugarの作品庫', rednoteProfile: 'SugarVの小紅書プロフィール（新しいタブで開く）', githubProfile: 'SugarVのGitHubプロフィール（新しいタブで開く）',
-  works: '作品', categories: '作品のカテゴリー', viewMode: '作品の表示形式', gridView: 'グリッド表示', panoramaView: 'パノラマ表示', arcView: 'アーチ表示', dissolveView: '粒子で切り替え', compactView: '小さなカードで表示',
+  works: '作品', categories: '作品のカテゴリー', viewMode: '作品の表示形式', gridView: 'グリッド表示', panoramaView: 'パノラマ表示', arcView: 'アーチ表示', dissolveView: '粒子で切り替え', compactView: '小さなカードで表示', catalogView: '作品カタログ', screenRoomEntry: 'パノラマ展示室に入る', screenRoom: 'パノラマ展示室',
   arcRegion: 'アーチ型ギャラリー', cardActions: '作品メニュー', dissolveRegion: '粒子で切り替わるギャラリー', dissolvePrevious: '前の作品', dissolveNext: '次の作品',
   dissolveDesktopHelp: 'ドラッグ、横スクロール、または矢印キーで切り替えられます。', dissolveTouchHelp: '左右にスワイプして作品を切り替えます。',
   panoramaRegion: 'パノラマギャラリー', panoramaShow: '作品を見る', panoramaDetails: '詳細を見る',

@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/jelly-clothesline/": {
+    "title": "Tendedero de gelatina",
+    "kind": "Exposición interactiva de prendas de gelatina",
+    "line": "Tira del dobladillo y mira cómo la prenda de gelatina recupera su forma en el tendedero.",
+    "lead": "Inspirado en la exposición de Hangline, el tendedero reúne cuatro prendas superiores y cuatro pares de pantalones en dos cuerdas. Arrastra una prenda para estirarla y suéltala, o amplíala para ver las costuras, los pliegues y las pequeñas burbujas.",
+    "tags": [
+      "Deformación en WebGL",
+      "Material de gelatina",
+      "Interacción táctil"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/fruit-jelly/": {
     "title": "Gelatina de sandía",
     "kind": "Interacción 3D con física de cuerpos blandos",

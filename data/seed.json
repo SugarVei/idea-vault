@@ -1,5 +1,40 @@
 [
   {
+    "sort": -5,
+    "published": true,
+    "published_at": "2026-12-03",
+    "category": "2d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#b1776b",
+    "url": "https://works.sugarv.mom/jelly-clothesline/",
+    "repo": "https://github.com/SugarVei/idea-vault/tree/main/jelly-clothesline",
+    "images": [
+      "assets/jelly-clothesline-cover.webp"
+    ],
+    "title_zh": "晾晒实验",
+    "title_en": "Jelly Clothesline",
+    "kind_zh": "果冻衣物互动展",
+    "kind_en": "Interactive jelly garment exhibit",
+    "line_zh": "拽一拽衣摆，看果冻衣物在晾衣绳上回弹。",
+    "line_en": "Tug a hem and watch the jelly garment spring back on the line.",
+    "lead_zh": "以 Hangline 的挂衣展示为灵感，上排挂四件上衣，下排挂四条裤子。拖动衣物可以看它变形回弹，点开大图可以细看缝线、褶皱和透光的小气泡。",
+    "lead_en": "Inspired by Hangline’s hanging display, four tops and four pairs of trousers share two lines. Drag a garment to stretch it and watch it spring back, or open a close-up to see the stitching, folds, and tiny bubbles.",
+    "tags_zh": [
+      "WebGL 形变",
+      "果冻材质",
+      "触控互动"
+    ],
+    "tags_en": [
+      "WebGL deformation",
+      "Jelly material",
+      "Touch interaction"
+    ],
+    "facts": [],
+    "tech": "WebGL · HTML · CSS · JavaScript",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -4,
     "published": true,
     "published_at": "2026-12-03",

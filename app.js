@@ -4,7 +4,7 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=5';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=6';
-import { CompactGallery } from './compact-gallery.js?v=10';
+import { CompactGallery } from './compact-gallery.js?v=11';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
 import ko from './locales/ko-ui.js?v=fruit-jelly';
@@ -157,9 +157,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=fruit-jelly'),
-  ja: () => import('./locales/ja-content.js?v=fruit-jelly'),
-  es: () => import('./locales/es-content.js?v=fruit-jelly')
+  ko: () => import('./locales/ko-content.js?v=jelly-clothesline'),
+  ja: () => import('./locales/ja-content.js?v=jelly-clothesline'),
+  es: () => import('./locales/es-content.js?v=jelly-clothesline')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -192,6 +192,7 @@ function pick(idea, field) {
 
 /* ---------------- 数据 ---------------- */
 
+const JELLY_CLOTHESLINE_URL = 'https://works.sugarv.mom/jelly-clothesline/';
 const FRUIT_JELLY_URL = 'https://works.sugarv.mom/fruit-jelly/';
 const IPHONE_PRODUCT_URL = 'https://works.sugarv.mom/iphone-18-pro-design-system/';
 const DALA_HOMEPAGE_URL = 'https://works.sugarv.mom/dala-homepage/';
@@ -201,8 +202,8 @@ const PROCEDURAL_BUILDINGS_URL = 'https://sugarvei.github.io/procedural-building
 const PUNCH_DRIVE_URL = 'https://works.sugarv.mom/sumo-cars/';
 const STILLROOM_URL = 'https://stillroom-studio-1.vercel.app/';
 const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
-const GRID_COVER_URLS = new Set([FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
-const SEED_PROJECT_URLS = [FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
+const GRID_COVER_URLS = new Set([JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
+const SEED_PROJECT_URLS = [JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
 const PUNCH_DRIVE_DEFAULTS = {
   repo: 'https://github.com/SugarVei/sumo-cars',
   images: ['assets/punch-drive-menu.webp', 'assets/punch-drive-garage.webp', 'assets/punch-drive-sumo.webp', 'assets/punch-drive-race.webp']
@@ -240,7 +241,7 @@ let tutorials = {};
 fetch('data/tutorials.json').then(r => r.ok ? r.json() : {}).then(d => { tutorials = d || {}; }).catch(() => {});
 
 async function loadSeed() {
-  try { return await (await fetch('data/seed.json?v=fruit-jelly')).json(); } catch { return []; }
+  try { return await (await fetch('data/seed.json?v=jelly-clothesline')).json(); } catch { return []; }
 }
 
 async function refreshAuth(session) {

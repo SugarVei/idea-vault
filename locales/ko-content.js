@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/jelly-clothesline/": {
+    "title": "젤리 빨랫줄",
+    "kind": "젤리 의상 인터랙티브 전시",
+    "line": "옷자락을 당겨 빨랫줄에 걸린 젤리 옷이 제자리로 돌아가는 모습을 보세요.",
+    "lead": "Hangline의 의류 전시에서 영감을 받아 두 줄에 상의 네 벌과 바지 네 벌을 걸었습니다. 의상을 끌어 늘였다 놓거나, 확대해 바느질과 주름, 작은 기포를 살펴볼 수 있습니다.",
+    "tags": [
+      "WebGL 변형",
+      "젤리 소재",
+      "터치 인터랙션"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/fruit-jelly/": {
     "title": "수박 젤리",
     "kind": "3D 연체 물리 인터랙션",

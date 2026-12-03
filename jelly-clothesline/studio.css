@@ -169,7 +169,8 @@ h1 {
   inline-size: 100%;
   block-size: auto;
   transform-origin: 50% var(--pin-y);
-  transform: skewX(var(--sway, 0deg)) scaleY(var(--stretch, 1));
+  transform: perspective(var(--focal, 640px)) rotateY(var(--yaw, var(--rest-yaw)))
+    skewX(var(--sway, 0deg)) scaleY(var(--stretch, 1));
   filter: var(--shadow);
 }
 
@@ -198,8 +199,8 @@ h1 {
   border-radius: 2px;
 }
 
-.peg-left { inset-inline-start: var(--pin-left); rotate: -2deg; }
-.peg-right { inset-inline-start: var(--pin-right); rotate: 3deg; }
+.peg-left { inset-inline-start: var(--projected-left, var(--pin-left)); rotate: -2deg; }
+.peg-right { inset-inline-start: var(--projected-right, var(--pin-right)); rotate: 3deg; }
 
 .cloth-surface {
   position: absolute;

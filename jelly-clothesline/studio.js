@@ -1,9 +1,9 @@
-import { createClothSurface } from './mesh.js';
+import { createClothSurface, focalLength } from './mesh.js?v=volume';
 
 const gallery = document.querySelector('.gallery');
 const canvas = document.querySelector('.cloth-surface');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const pointerCanHover = matchMedia('(hover: hover)');
+const pointerCanHover = matchMedia('(any-hover: hover)');
 const detail = document.querySelector('.inspection');
 const detailImage = detail.querySelector('.inspection-art');
 const detailName = detail.querySelector('figcaption');
@@ -13,21 +13,30 @@ const next = detail.querySelector('.next');
 const axis = () => ({ x: 0, y: 0 });
 const fraction = (element, name) => parseFloat(element.style.getPropertyValue(name)) / 100;
 const damping = 5.25;
+const turnDamping = 14;
 const frequency = Math.sqrt(125 - damping * damping);
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-const garments = [...gallery.querySelectorAll('.garment')].map(button => ({
-  button,
-  image: button.querySelector('.garment-art'),
-  pins: { left: fraction(button, '--pin-left'), right: fraction(button, '--pin-right'), y: fraction(button, '--pin-y') },
-  grab: { x: 0.5, y: 0.6 },
-  target: axis(),
-  pull: axis(),
-  velocity: axis(),
-  box: null,
-  texture: null,
-  pointer: null,
-  dragged: false,
-}));
+const garments = [...gallery.querySelectorAll('.garment')].map(button => {
+  const restYaw = parseFloat(button.style.getPropertyValue('--rest-yaw')) * Math.PI / 180;
+  return {
+    button,
+    image: button.querySelector('.garment-art'),
+    pins: { left: fraction(button, '--pin-left'), right: fraction(button, '--pin-right'), y: fraction(button, '--pin-y') },
+    restYaw,
+    yaw: restYaw,
+    turnVelocity: 0,
+    rotation: null,
+    hovered: false,
+    grab: { x: 0.5, y: 0.6 },
+    target: axis(),
+    pull: axis(),
+    velocity: axis(),
+    box: null,
+    model: null,
+    pointer: null,
+    dragged: false,
+  };
+});
 
 let surface = null;
 let needsLayout = true;
@@ -49,7 +58,9 @@ function layout() {
 }
 
 function requestFrame() {
-  if (!frame) frame = requestAnimationFrame(paint);
+  if (frame) return;
+  lastTime ??= performance.now();
+  frame = requestAnimationFrame(paint);
 }
 
 function layoutChanged() {
@@ -57,10 +68,11 @@ function layoutChanged() {
   requestFrame();
 }
 
-function markTexture(garment) {
-  if (!surface || !garment.image.complete || !garment.image.naturalWidth || garment.texture) return;
-  garment.texture = surface.load(garment.image);
-  if (garment.texture) garment.button.classList.add('is-rendered');
+function markModel(garment) {
+  const { image, button, pins } = garment;
+  if (!surface || !image.complete || !image.naturalWidth || garment.model) return;
+  garment.model = surface.load(image, Number(button.dataset.depth), pins, button.dataset.tint);
+  if (garment.model) button.classList.add('is-rendered');
 }
 
 function clearPull(garment) {
@@ -71,23 +83,16 @@ function clearPull(garment) {
 function configureSurface() {
   surface?.dispose();
   surface = null;
-  if (!motion.matches) {
-    try {
-      surface = createClothSurface(canvas);
-    } catch {
-      // The image elements provide a fallback for devices without WebGL.
-    }
+  try {
+    surface = createClothSurface(canvas);
+  } catch {
+    // The image elements provide a fallback for devices without WebGL.
   }
   canvas.classList.toggle('is-unavailable', !surface);
   for (const garment of garments) {
-    garment.texture = null;
+    garment.model = null;
     garment.button.classList.remove('is-rendered');
-    if (motion.matches) {
-      clearPull(garment);
-      garment.pull = axis();
-      garment.velocity = axis();
-    }
-    markTexture(garment);
+    markModel(garment);
   }
   layoutChanged();
 }
@@ -112,10 +117,49 @@ function advance(garment, { cosine, sine, decay }) {
   return moving;
 }
 
+function advanceTurn(garment, elapsed) {
+  const facing = garment.hovered || garment.pointer || garment.button.matches(':focus-visible');
+  const target = facing ? 0 : garment.restYaw;
+  const gap = garment.yaw - target;
+  if (motion.matches || (Math.abs(gap) < 0.0008 && Math.abs(garment.turnVelocity) < 0.01)) {
+    garment.yaw = target;
+    garment.turnVelocity = 0;
+    return false;
+  }
+  // Critical damping lets the garment change direction when the pointer leaves mid-turn.
+  const momentum = garment.turnVelocity + turnDamping * gap;
+  const decay = Math.exp(-turnDamping * elapsed);
+  garment.yaw = target + (gap + momentum * elapsed) * decay;
+  garment.turnVelocity = (garment.turnVelocity - turnDamping * momentum * elapsed) * decay;
+  return true;
+}
+
+function projectPegs(garment) {
+  const { box, button, image, model, pins, yaw } = garment;
+  if (!box.width || !box.height) return;
+  const focal = focalLength(box);
+  const sin = Math.sin(yaw);
+  const cos = Math.cos(yaw);
+  garment.rotation = { sin, cos, focal };
+
+  for (const [i, side] of ['left', 'right'].entries()) {
+    const x = (pins[side] - 0.5) * box.width;
+    const z = (model?.pinDepth[i] ?? 0) * Math.min(box.width, box.height);
+    const perspective = focal / (focal - (z * cos - x * sin));
+    const projected = 0.5 + (x * cos + z * sin) * perspective / box.width;
+    button.style.setProperty('--projected-' + side, projected * 100 + '%');
+  }
+  if (!model) {
+    image.style.setProperty('--yaw', yaw + 'rad');
+    image.style.setProperty('--focal', focal + 'px');
+  }
+}
+
 function paint(time) {
   frame = 0;
-  if (needsLayout) layout();
-  const elapsed = lastTime === null ? 1 / 60 : (time - lastTime) / 1000;
+  const resized = needsLayout;
+  if (resized) layout();
+  const elapsed = Math.max(0, (time - lastTime) / 1000);
   const spring = {
     cosine: Math.cos(frequency * elapsed),
     sine: Math.sin(frequency * elapsed),
@@ -123,8 +167,11 @@ function paint(time) {
   };
   let moving = false;
   for (const garment of garments) {
+    const previousYaw = garment.yaw;
+    if (advanceTurn(garment, elapsed)) moving = true;
     if (advance(garment, spring)) moving = true;
-    if (!garment.texture && garment.box.height) {
+    if (resized || previousYaw !== garment.yaw) projectPegs(garment);
+    if (!garment.model && garment.box.height) {
       const angle = -26 * garment.pull.x / garment.box.height;
       const scale = 1 + 0.52 * garment.pull.y / garment.box.height;
       garment.image.style.setProperty('--sway', angle + 'deg');
@@ -172,6 +219,7 @@ function press(garment, event) {
   garment.grab.x = clamp((event.clientX - box.left) / box.width, 0, 1);
   garment.grab.y = clamp((event.clientY - box.top) / box.height, 0, 1);
   garment.button.setPointerCapture(event.pointerId);
+  requestFrame();
 }
 
 function release(garment, event) {
@@ -201,19 +249,26 @@ function showGarment(index) {
 for (const [index, garment] of garments.entries()) {
   const { button, image } = garment;
   image.addEventListener('load', () => {
-    markTexture(garment);
+    markModel(garment);
     layoutChanged();
   });
 
   button.addEventListener('pointerdown', event => press(garment, event));
   button.addEventListener('pointermove', event => follow(garment, event));
-  button.addEventListener('pointerenter', event => follow(garment, event));
-  button.addEventListener('pointerleave', () => {
-    if (!garment.pointer) {
-      clearPull(garment);
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch' && pointerCanHover.matches) {
+      garment.hovered = true;
       requestFrame();
     }
+    follow(garment, event);
   });
+  button.addEventListener('pointerleave', () => {
+    garment.hovered = false;
+    if (!garment.pointer) clearPull(garment);
+    requestFrame();
+  });
+  button.addEventListener('focus', requestFrame);
+  button.addEventListener('blur', requestFrame);
   button.addEventListener('pointerup', event => {
     const wasPressed = release(garment, event);
     if (wasPressed && event.pointerType === 'touch' && !garment.dragged) {
@@ -246,13 +301,20 @@ canvas.addEventListener('webglcontextlost', event => {
   surface = null;
   canvas.classList.add('is-unavailable');
   for (const garment of garments) {
-    garment.texture = null;
+    garment.model = null;
     garment.button.classList.remove('is-rendered');
+  }
+  layoutChanged();
+});
+canvas.addEventListener('webglcontextrestored', configureSurface);
+motion.addEventListener('change', () => {
+  for (const garment of garments) {
+    clearPull(garment);
+    garment.pull = axis();
+    garment.velocity = axis();
   }
   requestFrame();
 });
-canvas.addEventListener('webglcontextrestored', configureSurface);
-motion.addEventListener('change', configureSurface);
 new ResizeObserver(layoutChanged).observe(gallery);
 window.addEventListener('resize', layoutChanged);
 configureSurface();

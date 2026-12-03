@@ -4,12 +4,12 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=5';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=6';
-import { CompactGallery } from './compact-gallery.js?v=9';
+import { CompactGallery } from './compact-gallery.js?v=10';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
-import ko from './locales/ko-ui.js';
-import ja from './locales/ja-ui.js';
-import es from './locales/es-ui.js';
+import ko from './locales/ko-ui.js?v=fruit-jelly';
+import ja from './locales/ja-ui.js?v=fruit-jelly';
+import es from './locales/es-ui.js?v=fruit-jelly';
 
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
@@ -43,6 +43,7 @@ const UI = {
     filters: { all: '全部', '3d': '3D 场景', '2d': '2D 交互', video: '视频', factory: '工厂模型设计', other: '其它' },
     status: { live: '已上线', wip: '制作中', idea: '点子' },
     count: n => `${n} 件作品`, play: '去玩', open: '在线体验', view: '查看', openResource: '查看资源', source: '源码', watch: '观看', openVideo: '新窗口播放', tutorial: '教程',
+    downloadHtml: '下载 HTML',
     type: '类型', tech: '技术', host: '托管', year: '年份', close: '关闭', details: '查看详情：',
     add: '导入新创意',
     offline: '暂时连不上数据库，显示的是内置数据',
@@ -99,6 +100,7 @@ const UI = {
     filters: { all: 'All', '3d': '3D scenes', '2d': '2D interaction', video: 'Films', factory: 'Factory Model Design', other: 'Other' },
     status: { live: 'Live', wip: 'In progress', idea: 'Idea' },
     count: n => `${n} ${n === 1 ? 'project' : 'projects'}`, play: 'Play', open: 'Play online', view: 'View', openResource: 'View resource', source: 'Source', watch: 'Watch', openVideo: 'Open in new tab', tutorial: 'Tutorial',
+    downloadHtml: 'Download HTML',
     type: 'Type', tech: 'Tech', host: 'Hosting', year: 'Year', close: 'Close', details: 'View details: ',
     add: 'Import a new idea',
     offline: 'Database unreachable — showing built-in data',
@@ -155,9 +157,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=iphone-18-pro-showcase'),
-  ja: () => import('./locales/ja-content.js?v=iphone-18-pro-showcase'),
-  es: () => import('./locales/es-content.js?v=iphone-18-pro-showcase')
+  ko: () => import('./locales/ko-content.js?v=fruit-jelly'),
+  ja: () => import('./locales/ja-content.js?v=fruit-jelly'),
+  es: () => import('./locales/es-content.js?v=fruit-jelly')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -190,6 +192,7 @@ function pick(idea, field) {
 
 /* ---------------- 数据 ---------------- */
 
+const FRUIT_JELLY_URL = 'https://works.sugarv.mom/fruit-jelly/';
 const IPHONE_PRODUCT_URL = 'https://works.sugarv.mom/iphone-18-pro-design-system/';
 const DALA_HOMEPAGE_URL = 'https://works.sugarv.mom/dala-homepage/';
 const SLUSH_HOMEPAGE_URL = 'https://works.sugarv.mom/slush-homepage/';
@@ -198,8 +201,8 @@ const PROCEDURAL_BUILDINGS_URL = 'https://sugarvei.github.io/procedural-building
 const PUNCH_DRIVE_URL = 'https://works.sugarv.mom/sumo-cars/';
 const STILLROOM_URL = 'https://stillroom-studio-1.vercel.app/';
 const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
-const GRID_COVER_URLS = new Set([DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
-const SEED_PROJECT_URLS = [DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
+const GRID_COVER_URLS = new Set([FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
+const SEED_PROJECT_URLS = [FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
 const PUNCH_DRIVE_DEFAULTS = {
   repo: 'https://github.com/SugarVei/sumo-cars',
   images: ['assets/punch-drive-menu.webp', 'assets/punch-drive-garage.webp', 'assets/punch-drive-sumo.webp', 'assets/punch-drive-race.webp']
@@ -237,7 +240,7 @@ let tutorials = {};
 fetch('data/tutorials.json').then(r => r.ok ? r.json() : {}).then(d => { tutorials = d || {}; }).catch(() => {});
 
 async function loadSeed() {
-  try { return await (await fetch('data/seed.json?v=iphone-18-pro-showcase')).json(); } catch { return []; }
+  try { return await (await fetch('data/seed.json?v=fruit-jelly')).json(); } catch { return []; }
 }
 
 async function refreshAuth(session) {
@@ -960,6 +963,7 @@ function showSheet(idea, origin) {
       ${meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
       <div class="actions">
         ${isHttp(idea.url) ? `<a class="btn primary" href="${esc(idea.url)}" target="_blank" rel="noopener">${video ? s.openVideo : ['other', 'factory'].includes(idea.category) ? s.openResource : s.open} ↗</a>` : ''}
+        ${idea.url === FRUIT_JELLY_URL ? `<a class="btn ghost" href="./fruit-jelly/fruit-jelly.html" download="fruit-jelly.html">${s.downloadHtml}</a>` : ''}
         ${isHttp(idea.repo) ? `<a class="btn ghost" href="${esc(idea.repo)}" target="_blank" rel="noopener">${s.source} ↗</a>` : ''}
         ${tutorials[idea.url] ? `<button type="button" class="btn ghost" data-tutorial>${s.tutorial}</button>` : ''}
         ${state.isAdmin && idea.id ? `<span class="admin-actions"><button type="button" class="btn ghost" data-edit>${s.edit}</button><button type="button" class="btn danger" data-delete>${s.remove}</button></span>` : ''}

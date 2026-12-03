@@ -1,4 +1,19 @@
 export const projects = {
+  "https://works.sugarv.mom/fruit-jelly/": {
+    "title": "수박 젤리",
+    "kind": "3D 연체 물리 인터랙션",
+    "line": "수박 젤리를 잡고, 자르거나 한 입 베어 물면서 어떻게 흔들리는지 보세요.",
+    "lead": "젤리를 끌어서 모양이 변했다 돌아오는 모습을 보세요. 칼로 자르거나 한 입 베어 물고, 도구 모음에서 늘리기, 떨어뜨리기, 초기화를 할 수 있습니다. HTML 파일을 내려받으면 오프라인에서도 체험할 수 있습니다.",
+    "tags": [
+      "연체 물리",
+      "3D 인터랙션",
+      "오프라인 HTML"
+    ],
+    "facts": [
+      "가지 조작 도구",
+      "개의 HTML 파일"
+    ]
+  },
   "https://works.sugarv.mom/dala-homepage/": {
     "title": "Dala · 입자로 그린 홈페이지",
     "kind": "WebGL 홈페이지 재현",

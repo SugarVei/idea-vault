@@ -1,5 +1,50 @@
 [
   {
+    "sort": -4,
+    "published": true,
+    "published_at": "2026-12-03",
+    "category": "3d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#506a55",
+    "url": "https://works.sugarv.mom/fruit-jelly/",
+    "images": [
+      "assets/fruit-jelly-cover.webp"
+    ],
+    "title_zh": "西瓜果冻",
+    "title_en": "Melon Jelly",
+    "kind_zh": "3D 软体物理互动",
+    "kind_en": "3D soft-body interaction",
+    "line_zh": "抓起、切开或咬一口，看看西瓜果冻怎么晃。",
+    "line_en": "Grab, slice, or take a bite and watch a watermelon jelly wobble.",
+    "lead_zh": "拖动果冻，观察它变形和回弹。用刀切开，或咬掉一块，也可以用工具栏直接拉伸、落下和重置。下载单文件 HTML 后可离线体验。",
+    "lead_en": "Drag the jelly to see it deform and spring back. Slice it with the knife, take a bite, or use the toolbar to stretch, drop, and reset it. Download the single HTML file to play offline.",
+    "tags_zh": [
+      "软体物理",
+      "三维交互",
+      "离线 HTML"
+    ],
+    "tags_en": [
+      "Soft-body physics",
+      "3D interaction",
+      "Offline HTML"
+    ],
+    "facts": [
+      {
+        "n": "3",
+        "zh": "种互动工具",
+        "en": "interaction tools"
+      },
+      {
+        "n": "1",
+        "zh": "个 HTML 文件",
+        "en": "HTML file"
+      }
+    ],
+    "tech": "Three.js · WebGL · JavaScript",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -3,
     "published": true,
     "published_at": "2026-12-02",

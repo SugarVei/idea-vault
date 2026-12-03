@@ -15,6 +15,7 @@ export default {
   filters: { all: 'すべて', '3d': '3Dシーン', '2d': '2Dインタラクション', video: '映像', factory: '工場モデル', other: 'その他' },
   status: { live: '公開中', wip: '制作中', idea: 'アイデア' },
   count: n => `作品${n}件`, play: 'プレイ', open: '体験する', view: '見る', openResource: '資料を開く', source: 'ソースコード', watch: '再生', openVideo: '新しいウィンドウで再生', tutorial: '制作手順',
+  downloadHtml: 'HTMLをダウンロード',
   type: '種類', tech: '使用技術', host: '公開先', year: '制作年', close: '閉じる', details: '詳細を見る：', add: '新しいアイデアを追加',
   offline: 'データベースに接続できないため、同梱の作品を表示しています。', login: '管理者ログイン', signOut: 'ログアウト', notAdmin: '権限がありません', importBtn: 'インポート',
   edit: '編集', remove: '削除', confirmDelete: name => `「${name}」を削除しますか？ 画像も削除され、元に戻せません。`, deleted: '削除しました。', saved: '公開しました。', savedDraft: '下書きとして保存しました。',

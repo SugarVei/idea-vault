@@ -1,4 +1,19 @@
 export const projects = {
+  "https://works.sugarv.mom/fruit-jelly/": {
+    "title": "Gelatina de sandía",
+    "kind": "Interacción 3D con física de cuerpos blandos",
+    "line": "Agarra, corta o muerde una gelatina de sandía y observa cómo tiembla.",
+    "lead": "Arrastra la gelatina para ver cómo se deforma y recupera su forma. Córtala con el cuchillo, dale un mordisco o usa la barra de herramientas para estirarla, soltarla y reiniciarla. Descarga el archivo HTML para jugar sin conexión.",
+    "tags": [
+      "Física de cuerpos blandos",
+      "Interacción 3D",
+      "HTML sin conexión"
+    ],
+    "facts": [
+      "herramientas de interacción",
+      "archivo HTML"
+    ]
+  },
   "https://works.sugarv.mom/dala-homepage/": {
     "title": "Dala · Portada de partículas",
     "kind": "Recreación de una web en WebGL",

@@ -15,6 +15,7 @@ export default {
   filters: { all: 'Todos', '3d': 'Escenas 3D', '2d': 'Interacción 2D', video: 'Vídeos', factory: 'Modelos de fábrica', other: 'Otros' },
   status: { live: 'Publicado', wip: 'En desarrollo', idea: 'Idea' },
   count: n => n === 1 ? '1 proyecto' : `${n} proyectos`, play: 'Jugar', open: 'Abrir proyecto', view: 'Ver', openResource: 'Ver recurso', source: 'Código fuente', watch: 'Reproducir', openVideo: 'Reproducir en otra ventana', tutorial: 'Cómo se hizo',
+  downloadHtml: 'Descargar HTML',
   type: 'Tipo', tech: 'Tecnologías', host: 'Alojamiento', year: 'Año', close: 'Cerrar', details: 'Ver detalles de ', add: 'Importar una idea',
   offline: 'No se pudo conectar con la base de datos. Se muestran los proyectos incluidos en el sitio.', login: 'Acceso de administrador', signOut: 'Cerrar sesión', notAdmin: 'Sin autorización', importBtn: 'Importar',
   edit: 'Editar', remove: 'Eliminar', confirmDelete: name => `¿Eliminar «${name}»? También se eliminarán sus imágenes. Esta acción es irreversible.`, deleted: 'Proyecto eliminado.', saved: 'Publicado.', savedDraft: 'Borrador guardado.',

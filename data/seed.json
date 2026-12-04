@@ -1,5 +1,40 @@
 [
   {
+    "sort": -8,
+    "published": true,
+    "published_at": "2026-12-04",
+    "category": "2d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#304fe9",
+    "url": "https://works.sugarv.mom/sugarv-canvas/",
+    "repo": "https://github.com/SugarVei/sugarv-canvas-studio",
+    "images": [
+      "assets/sugarv-canvas-cover.webp"
+    ],
+    "title_zh": "SugarV Canvas",
+    "title_en": "SugarV Canvas",
+    "kind_zh": "交互网页设计工作台",
+    "kind_en": "Interactive website editor",
+    "line_zh": "把 47 个交互组件拖进画布，搭出自己的网页。",
+    "line_en": "Build a web page by dragging from a library of 47 interactive components.",
+    "lead_zh": "把组件、文字和图片自由摆放在画布上，分别调整桌面和手机布局。切换到预览即可试玩。草稿保存在当前浏览器，完成后可导出一个离线也能交互的 HTML 文件。",
+    "lead_en": "Arrange components, text and images on a freeform canvas, then adjust the desktop and mobile layouts separately. Switch to preview to try the page. Drafts are saved in your browser, and the finished page exports as a single HTML file that works offline.",
+    "tags_zh": [
+      "自由画布",
+      "网页设计",
+      "离线导出"
+    ],
+    "tags_en": [
+      "Freeform canvas",
+      "Web design",
+      "Offline export"
+    ],
+    "facts": [],
+    "tech": "React · TypeScript · Vite",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -7,
     "published": true,
     "published_at": "2026-12-04",

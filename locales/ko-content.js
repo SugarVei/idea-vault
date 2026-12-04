@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/sugarv-canvas/": {
+    "title": "SugarV Canvas",
+    "kind": "인터랙티브 웹페이지 편집기",
+    "line": "47가지 인터랙티브 컴포넌트를 캔버스로 끌어와 나만의 웹페이지를 만드세요.",
+    "lead": "캔버스에 컴포넌트와 글, 이미지를 자유롭게 배치하고 데스크톱과 모바일 레이아웃을 따로 조정할 수 있습니다. 미리보기에서 동작을 확인하세요. 초안은 브라우저에 저장되며 완성된 페이지는 오프라인에서도 동작하는 HTML 파일 하나로 내보낼 수 있습니다.",
+    "tags": [
+      "자유 배치",
+      "웹 디자인",
+      "오프라인 내보내기"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/mire/": {
     "title": "MIRÉ · After Hours",
     "kind": "인터랙티브 패션 룩북",

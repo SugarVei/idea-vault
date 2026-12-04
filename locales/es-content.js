@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/sugarv-canvas/": {
+    "title": "SugarV Canvas",
+    "kind": "Editor de páginas web interactivas",
+    "line": "Arrastra los componentes de una biblioteca de 47 piezas interactivas para crear tu propia página web.",
+    "lead": "Coloca componentes, texto e imágenes libremente y ajusta por separado las versiones para escritorio y móvil. Prueba las interacciones en la vista previa. El borrador se guarda en tu navegador y puedes exportar la página como un único archivo HTML que funciona sin conexión.",
+    "tags": [
+      "Lienzo libre",
+      "Diseño web",
+      "Exportación sin conexión"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/mire/": {
     "title": "MIRÉ · After Hours",
     "kind": "Lookbook de moda interactivo",

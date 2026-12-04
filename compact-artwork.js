@@ -1,4 +1,4 @@
-import { compactSamples } from './compact-samples.js?v=14';
+import { compactSamples } from './compact-samples.js?v=15';
 
 // A replacement cover takes effect immediately. Locally hosted covers and posters
 // share a basename. These projects use remote cover URLs in the portfolio catalog.

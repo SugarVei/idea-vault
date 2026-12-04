@@ -7,7 +7,7 @@ import { DissolveCarousel } from './dissolve-carousel.js?v=6';
 import { CompactGallery } from './compact-gallery.js?v=10';
 import { compactArtwork } from './compact-artwork.js?v=10';
 import { CatalogGallery } from './catalog.js?v=1';
-import { ScreenRoomViewer } from './screen-room-viewer.js?v=2';
+import { ScreenRoomViewer } from './screen-room-viewer.js?v=3';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
@@ -435,7 +435,8 @@ function catalogItem(item) {
     roomFilm: idea.url === WEATHERGLASS_URL ? 'room-media/weather-film.mp4' : '',
     roomPoster: idea.url === WEATHERGLASS_URL ? 'room-media/weather-still.webp' : '',
     year: idea.year || '', date: idea.published_at || idea.created_at || '',
-    titleEn: idea.title_en || '', description: item.locked ? '' : pick(idea, 'line'),
+    titleZh: idea.title_zh || '', titleEn: idea.title_en || '', description: item.locked ? '' : pick(idea, 'line'),
+    kindZh: idea.kind_zh, kindEn: idea.kind_en, tagsZh: idea.tags_zh, tagsEn: idea.tags_en,
     motionSrc: item.locked ? '' : catalogFilms.get(idea.url) || ''
   };
 }

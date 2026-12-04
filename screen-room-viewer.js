@@ -1,4 +1,5 @@
 import { createScreenRoom } from './screen-room.js?v=2';
+import { RoomSearch } from './room-search.js?v=1';
 
 const strings = {
   zh:{room:'环幕展厅',index:'展厅作品',close:'退出展厅',prev:'上一件作品',next:'下一件作品',enter:'进入作品',details:'作品详情',unlock:'输入密码',pause:'暂停屏幕',play:'播放屏幕',types:{'3d':'3D 作品','2d':'交互网站',video:'影像作品',factory:'工业资源',other:'收藏'}},
@@ -8,11 +9,11 @@ const strings = {
   es:{room:'Sala de proyección',index:'Índice de obras',close:'Salir de la sala',prev:'Obra anterior',next:'Obra siguiente',enter:'Abrir proyecto',details:'Ver detalles',unlock:'Introducir contraseña',pause:'Pausar pantalla',play:'Reproducir pantalla',types:{'3d':'Obra 3D','2d':'Web interactiva',video:'Vídeo',factory:'Industria',other:'Colección'}}
 };
 const overviewLabels = {
-  zh: {back:'返回展台总览', choose:'按名称选作品', hint:'点击墙上的屏幕查看作品', left:'向左转', right:'向右转'},
-  en: {back:'Back to the wall', choose:'Choose a work', hint:'Select a screen to view a work', left:'Turn left', right:'Turn right'},
-  ja: {back:'全景に戻る', choose:'名前で作品を選ぶ', hint:'スクリーンを選んで作品を表示', left:'左に回す', right:'右に回す'},
-  ko: {back:'전경으로 돌아가기', choose:'이름으로 작품 선택', hint:'벽면 스크린을 선택해 작품을 보세요', left:'왼쪽으로 회전', right:'오른쪽으로 회전'},
-  es: {back:'Volver al muro', choose:'Elegir una obra', hint:'Selecciona una pantalla para ver la obra', left:'Girar a la izquierda', right:'Girar a la derecha'}
+  zh: {back:'返回展台总览', dismiss:'关闭作品预览，返回展台总览', hint:'点击墙上的屏幕查看作品', left:'向左转', right:'向右转'},
+  en: {back:'Back to the wall', dismiss:'Close preview and return to the wall', hint:'Select a screen to view a work', left:'Turn left', right:'Turn right'},
+  ja: {back:'全景に戻る', dismiss:'プレビューを閉じて全景に戻る', hint:'スクリーンを選んで作品を表示', left:'左に回す', right:'右に回す'},
+  ko: {back:'전경으로 돌아가기', dismiss:'미리 보기를 닫고 전경으로 돌아가기', hint:'벽면 스크린을 선택해 작품을 보세요', left:'왼쪽으로 회전', right:'오른쪽으로 회전'},
+  es: {back:'Volver al muro', dismiss:'Cerrar la vista previa y volver al muro', hint:'Selecciona una pantalla para ver la obra', left:'Girar a la izquierda', right:'Girar a la derecha'}
 };
 const symbols = {
   close:'<path d="m6 6 12 12M18 6 6 18"/>', prev:'<path d="m14 6-6 6 6 6"/>',next:'<path d="m10 6 6 6-6 6"/>',
@@ -27,6 +28,27 @@ function projectURL(item) {
   if (item.locked) return '';
   try { const url = new URL(item.url || item.key); return /^https?:$/.test(url.protocol) ? url.href : ''; }
   catch { return ''; }
+}
+
+function bindCloseButton(button, action) {
+  button.addEventListener('click', action);
+  // Some touch browsers omit the click for a tap immediately after a swipe.
+  let start;
+  button.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.changedTouches[0] : null;
+  }, {passive:true});
+  button.addEventListener('touchcancel', () => { start = null; });
+  button.addEventListener('touchend', event => {
+    const first = start;
+    start = null;
+    const end = event.changedTouches[0];
+    if (!first || !end || first.identifier !== end.identifier ||
+        Math.hypot(end.clientX - first.clientX, end.clientY - first.clientY) > 12) return;
+    const box = button.getBoundingClientRect();
+    if (end.clientX < box.left || end.clientX > box.right || end.clientY < box.top || end.clientY > box.bottom) return;
+    event.preventDefault();
+    action();
+  }, {passive:false});
 }
 
 export class ScreenRoomViewer {
@@ -47,6 +69,7 @@ export class ScreenRoomViewer {
         <div class="room-optics" aria-hidden="true"></div>
         <div class="room-projection" hidden>
           <div class="room-picture"><img class="room-poster" alt=""><span class="room-initial" aria-hidden="true"></span></div>
+          <button class="room-card-close" type="button">${svg('close')}</button>
           <a class="room-enter" target="_blank" rel="noopener noreferrer"><span></span>${svg('ext')}</a>
         </div>
         <div class="room-contact" aria-hidden="true"></div>
@@ -54,7 +77,7 @@ export class ScreenRoomViewer {
         <div class="room-legibility" aria-hidden="true"></div>
         <div class="room-top"><button type="button" class="room-back" hidden>${svg('prev')}<span></span></button><span class="room-label" tabindex="-1"></span><button class="room-close" type="button">${svg('close')}</button></div>
         <nav class="room-index" hidden></nav>
-        <div class="room-browse"><p class="room-hint"></p><select class="room-chooser"></select></div>
+        <div class="room-browse"><p class="room-hint"></p><div class="room-search-host"></div></div>
         <section class="room-caption" hidden aria-live="polite" aria-atomic="true">
           <div class="room-sequence"><strong></strong><i aria-hidden="true"></i><span></span></div>
           <h2 class="room-name"></h2><p class="room-subtitle"></p><p class="room-description"></p>
@@ -70,33 +93,21 @@ export class ScreenRoomViewer {
     this.name.tabIndex=-1;
     this.subtitle=get('subtitle'); this.desc=get('description'); this.index=get('index');
     this.details=get('details'); this.closeBtn=get('close'); this.prev=get('prev'); this.next=get('next'); this.motion=get('motion');
-    this.back = get('back'); this.browse = get('browse'); this.hint = get('hint'); this.chooser = get('chooser');
+    this.back = get('back'); this.browse = get('browse'); this.hint = get('hint');
+    this.cardClose = get('card-close');
+    this.search = new RoomSearch(get('search-host'), {onSelect: index => this.present(index)});
     this.back.addEventListener('click', () => this.returnToOverview());
-    this.chooser.addEventListener('change', () => {
-      if (this.chooser.value !== '') this.present(Number(this.chooser.value));
-    });
+    bindCloseButton(this.cardClose, () => this.returnToOverview());
+    bindCloseButton(this.closeBtn, () => dialog.close());
     dialog.addEventListener('cancel', event => {
+      if (this.search.deactivate()) {
+        event.preventDefault();
+        return;
+      }
       if (!this.isPresenting()) return;
       event.preventDefault();
       this.returnToOverview();
     });
-    this.closeBtn.addEventListener('click', () => dialog.close());
-    // A tap immediately after a swipe can finish without a synthesized click.
-    // Handle that tap here and suppress the delayed click through to the catalog.
-    let closeTouch;
-    this.closeBtn.addEventListener('touchstart', event => {
-      closeTouch=event.touches.length===1 ? event.changedTouches[0] : null;
-    },{passive:true});
-    this.closeBtn.addEventListener('touchcancel',()=>{closeTouch=null;});
-    this.closeBtn.addEventListener('touchend', event => {
-      const end=event.changedTouches[0], start=closeTouch;
-      closeTouch=null;
-      if (!start || !end || start.identifier!==end.identifier || Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)>12) return;
-      const box=this.closeBtn.getBoundingClientRect();
-      if (end.clientX<box.left || end.clientX>box.right || end.clientY<box.top || end.clientY>box.bottom) return;
-      event.preventDefault();
-      if (dialog.open) dialog.close();
-    },{passive:false});
     this.prev.addEventListener('click', () => this.step(-1));
     this.next.addEventListener('click', () => this.step(1));
     this.details.addEventListener('click', () => this.openDetails(this.details));
@@ -114,7 +125,7 @@ export class ScreenRoomViewer {
       if (button) this.present(Number(button.dataset.position));
     });
     dialog.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.target === this.chooser) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || this.search.contains(event.target)) return;
       if (event.key==='ArrowLeft' || event.key==='ArrowUp') { event.preventDefault(); this.step(-1); }
       if (event.key==='ArrowRight' || event.key==='ArrowDown') { event.preventDefault(); this.step(1); }
       if (event.key==='Home' || event.key==='End') {
@@ -125,7 +136,7 @@ export class ScreenRoomViewer {
       }
     });
     dialog.addEventListener('wheel', event => {
-      if (event.ctrlKey || event.target===this.chooser || Math.max(Math.abs(event.deltaY), Math.abs(event.deltaX))<7) return;
+      if (event.ctrlKey || this.search.contains(event.target) || Math.max(Math.abs(event.deltaY), Math.abs(event.deltaX))<7) return;
       event.preventDefault();
       const now=performance.now();
       if (now<(this.nextWheel || 0)) return;
@@ -134,7 +145,7 @@ export class ScreenRoomViewer {
       this.step(Math.sign(delta));
     },{passive:false});
     this.stage.addEventListener('pointerdown', event => {
-      if (event.target.closest('a,button,select')) return;
+      if (event.target.closest('a,button') || this.search.contains(event.target)) return;
       this.pointer={x:event.clientX,y:event.clientY,id:event.pointerId};
     });
     this.stage.addEventListener('pointercancel',()=>{this.pointer=null;});
@@ -167,6 +178,7 @@ export class ScreenRoomViewer {
       if (dialog.open) return;
       cancelAnimationFrame(this.raf); this.raf=0; this.pointer=null;
       this.chosen = -1;
+      this.search.deactivate();
       this.clearFilm();
       this.scene?.destroy(); this.scene=null;
       actions.onExit?.();
@@ -179,6 +191,7 @@ export class ScreenRoomViewer {
     const old = this.items;
     const previous = old[this.chosen];
     this.items = items;
+    this.search.setItems(items, lang);
     this.txt = strings[lang] || strings.en;
     this.overviewText = overviewLabels[lang] || overviewLabels.en;
     if (!this.dialog.open) return;
@@ -205,6 +218,7 @@ export class ScreenRoomViewer {
 
   open(originalIndex, trigger) {
     if (!this.items.length) return;
+    this.search.reset();
     this.trigger = trigger;
     if (!this.dialog.open) this.dialog.showModal();
     if (!this.scene) {
@@ -226,12 +240,9 @@ export class ScreenRoomViewer {
     this.index.setAttribute('aria-label', txt.index);
     this.closeBtn.title = txt.close; this.closeBtn.setAttribute('aria-label', txt.close);
     this.back.lastElementChild.textContent = overview.back;
+    this.cardClose.setAttribute('aria-label', overview.dismiss);
+    this.cardClose.title = overview.dismiss;
     this.hint.textContent = overview.hint;
-    this.chooser.setAttribute('aria-label', overview.choose);
-    const options = document.createDocumentFragment();
-    options.append(new Option(overview.choose, ''));
-    this.items.forEach((item, index) => options.append(new Option(item.title, String(index))));
-    this.chooser.replaceChildren(options);
     this.prev.disabled = this.next.disabled = this.items.length < 2;
   }
 
@@ -239,6 +250,7 @@ export class ScreenRoomViewer {
     this.stage.classList.toggle('room-overview', !presenting);
     this.projection.hidden = this.caption.hidden = this.index.hidden = this.back.hidden = !presenting;
     this.browse.hidden = presenting;
+    if (presenting) this.search.deactivate();
     this.prev.title = presenting ? this.txt.prev : this.overviewText.left;
     this.next.title = presenting ? this.txt.next : this.overviewText.right;
     this.prev.setAttribute('aria-label', this.prev.title);
@@ -254,7 +266,6 @@ export class ScreenRoomViewer {
     this.motion.hidden = true;
     this.index.replaceChildren();
     this.name.textContent = this.subtitle.textContent = this.desc.textContent = '';
-    this.chooser.value = '';
     this.label.textContent = this.txt.room;
     if (focus) this.label.focus({preventScroll:true});
     this.invalidate();

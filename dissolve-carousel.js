@@ -129,6 +129,9 @@ export class DissolveCarousel {
     this.host.querySelector('.dissolve-desktop-help').textContent = labels.desktopHelp;
     this.host.querySelector('.dissolve-touch-help').textContent = labels.touchHelp;
 
+    for (const item of items) {
+      if (item.locked && this.cards.has(item.key)) this.coverCard(item);
+    }
     if (!sameOrder) {
       this.releaseDrag();
       this.stopAnimation();

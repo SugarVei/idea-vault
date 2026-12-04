@@ -1,19 +1,20 @@
 import { SUPABASE_URL, SUPABASE_KEY, BUCKET } from './config.js';
 import { LivePreviews, previewUrl } from './live-previews.js?v=sugar-vault-3';
 import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-demos.js?v=4';
-import { Panorama } from './panorama.js?v=5';
+import { Panorama } from './panorama.js?v=6';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
-import { DissolveCarousel } from './dissolve-carousel.js?v=6';
-import { CompactGallery } from './compact-gallery.js?v=16';
-import { compactArtwork } from './compact-artwork.js?v=16';
-import { CatalogGallery } from './catalog.js?v=1';
-import { ScreenRoomViewer } from './screen-room-viewer.js?v=3';
+import { DissolveCarousel } from './dissolve-carousel.js?v=7';
+import { CompactGallery } from './compact-gallery.js?v=17';
+import { compactArtwork } from './compact-artwork.js?v=17';
+import { CatalogGallery } from './catalog.js?v=2';
+import { ScreenRoomViewer } from './screen-room-viewer.js?v=4';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
-import ko from './locales/ko-ui.js?v=mire-after-hours';
-import ja from './locales/ja-ui.js?v=mire-after-hours';
-import es from './locales/es-ui.js?v=mire-after-hours';
+import { workPasswordLabels, openWorkPasswordSettings } from './work-password-admin.js';
+import ko from './locales/ko-ui.js?v=work-passwords';
+import ja from './locales/ja-ui.js?v=work-passwords';
+import es from './locales/es-ui.js?v=work-passwords';
 
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
@@ -40,7 +41,7 @@ const UI = {
     darkMode: '深色模式', dark: '切换深色模式', light: '切换浅色模式',
     preview: '实时预览', film: '视频', draft: '草稿', resource: '资源',
     passwordRequired: '需要密码', enterPassword: '输入密码', unlock: '解锁', checkingPassword: '验证中…',
-    memoryPasswordHint: '输入密码后查看 Sugar\' memory。',
+    workPasswordHint: title => `输入密码即可查看「${title}」。`, passwordRateLimit: '尝试次数过多，请稍后再试。',
     passwordEmpty: '请输入密码', passwordIncorrect: '密码不正确，请重试', passwordUnavailable: '暂时无法验证，请刷新后重试',
     coverToggle: '切换实时预览和封面', inlinePreview: '互动预览', inlineCover: '返回封面',
     previewLoading: '正在加载预览…', previewUnavailable: '预览暂不可用',
@@ -50,7 +51,7 @@ const UI = {
     downloadHtml: '下载 HTML', downloadSourceZip: '下载源码 ZIP',
     type: '类型', tech: '技术', host: '托管', year: '年份', close: '关闭', details: '查看详情：',
     add: '导入新创意',
-    offline: '暂时连不上数据库，显示的是内置数据',
+    offline: '暂时无法加载作品，请检查网络后重试。', retryCatalog: '重新加载',
     login: '管理员登录', signOut: '退出', notAdmin: '未授权', importBtn: '导入',
     edit: '编辑', remove: '删除', confirmDelete: name => `确定删除「${name}」吗？图片也会一起删除，无法恢复。`,
     deleted: '已删除', saved: '已发布', savedDraft: '已保存为草稿',
@@ -97,7 +98,7 @@ const UI = {
     darkMode: 'Dark mode', dark: 'Switch to dark mode', light: 'Switch to light mode',
     preview: 'Live preview', film: 'Video', draft: 'Draft', resource: 'Resource',
     passwordRequired: 'Password required', enterPassword: 'Enter password', unlock: 'Unlock', checkingPassword: 'Checking…',
-    memoryPasswordHint: 'Enter the password to view Sugar\' memory.',
+    workPasswordHint: title => `Enter the password to view “${title}”.`, passwordRateLimit: 'Too many attempts. Please try again later.',
     passwordEmpty: 'Enter the password', passwordIncorrect: 'Incorrect password. Try again.', passwordUnavailable: 'Password check unavailable. Reload and try again.',
     coverToggle: 'Switch between live preview and cover', inlinePreview: 'Try in card', inlineCover: 'Back to cover',
     previewLoading: 'Loading preview…', previewUnavailable: 'Preview unavailable',
@@ -107,7 +108,7 @@ const UI = {
     downloadHtml: 'Download HTML', downloadSourceZip: 'Download source ZIP',
     type: 'Type', tech: 'Tech', host: 'Hosting', year: 'Year', close: 'Close', details: 'View details: ',
     add: 'Import a new idea',
-    offline: 'Database unreachable — showing built-in data',
+    offline: 'The catalog could not be loaded. Check your connection and try again.', retryCatalog: 'Reload works',
     login: 'Admin sign in', signOut: 'Sign out', notAdmin: 'Not authorised', importBtn: 'Import',
     edit: 'Edit', remove: 'Delete', confirmDelete: name => `Delete "${name}"? Its images go too, and this can't be undone.`,
     deleted: 'Deleted', saved: 'Published', savedDraft: 'Saved as draft',
@@ -149,15 +150,8 @@ const imgSrc = p => (isHttp(p) || /^assets\/[\w./-]+$/.test(p || '')) ? p : '';
 // 在线地址是 mp4 时当作视频作品：详情里直接播放，封面用同名的 .jpg
 const isVideo = u => isHttp(u) && /\.mp4(?=$|[?#])/i.test(u);
 
-// This protects the portfolio entry only. The linked album remains public.
-const MEMORY_ID = '5914c38f-84a4-41c4-ba4f-beb47aac1036';
-const MEMORY_PASSWORD_SHA256 = 'f689fad284417164090470b69943bc5387fac170e4da922dce2d01089b307a84';
 function requiresCardPassword(idea) {
-  if (idea.id === MEMORY_ID) return true;
-  try {
-    const url = new URL(idea.url);
-    return url.origin === 'https://sugarvei.github.io' && url.pathname.replace(/\/+$/, '') === '/column-drift-gallery';
-  } catch { return false; }
+  return !!idea.password_required && !state.isAdmin;
 }
 
 const catalogLoaders = {
@@ -230,39 +224,35 @@ function enrichIdea(item) {
   };
 }
 
+let catalogRequest = 0;
 async function loadIdeas() {
-  if (sb) {
-    const { data, error } = await sb.from('vault_ideas').select('*').order('sort').order('created_at');
-    if (!error) { const featured = {"sort":5,"published":true,"category":"2d","status":"live","year":2026,"hue":"#628e85","url":"https://sugarvei.github.io/idea-vault/qinglian/","repo":"https://github.com/SugarVei/idea-vault/tree/main/qinglian","images":["assets/qinglian-cover.svg"],"title_zh":"轻练 · 四日训练","title_en":"Qinglian · Four-Day Training","kind_zh":"健身计划与记录","kind_en":"Workout Planner","line_zh":"按自己的节奏，安排训练、记录每一次进步。","line_en":"Plan your week and track your progress at your own pace.","lead_zh":"适合不同性别与训练基础的四日分化训练工具，支持拖拽安排一周、查看动作示范、调整训练组数、记录训练与备份数据。","lead_en":"A flexible four-day workout planner for different experience levels, with a draggable weekly schedule, exercise demonstrations, adjustable sets, training records and backups.","tags_zh":["训练计划","动作示范","记录与统计"],"tags_en":["Weekly plan","Exercise demos","Progress tracking"],"facts":[{"n":"4","zh":"个训练日","en":"training days"},{"n":"14","zh":"个动作示范","en":"exercise demos"},{"n":"1–4","zh":"组可调","en":"sets per exercise"}],"tech":"HTML · CSS · JavaScript","host":"GitHub Pages"}; const list = data.some(item => item.url === featured.url) ? [...data] : [featured, ...data];
-      const missingUrls = SEED_PROJECT_URLS.filter(url => !list.some(item => item.url === url));
-      if (missingUrls.length) {
-        const featuredSeed = (await loadSeed()).filter(item => missingUrls.includes(item.url));
-        list.unshift(...featuredSeed);
-      }
-      state.ideas = list.map(enrichIdea);
-      state.source = 'db';
-      return;
-    }
-    console.warn('vault: load failed', error);
+  const request = ++catalogRequest;
+  try {
+    if (!sb) throw new Error('Supabase unavailable');
+    const { data, error } = await sb.rpc('vault_list_works');
+    if (error || !Array.isArray(data)) throw error || new Error('Invalid catalog response');
+    if (request !== catalogRequest) return;
+    await migrateSavedWorks(data);
+    if (request !== catalogRequest) return;
+    state.ideas = data.map(enrichIdea);
+    state.source = 'db';
+  } catch {
+    if (request !== catalogRequest) return;
+    state.ideas = [];
+    state.source = 'unavailable';
   }
-  state.ideas = (await loadSeed()).map(enrichIdea);
-  state.source = 'seed';
 }
 
 // 作品教程：按作品链接对应，放在 data/tutorials.json，有教程的作品详情里才出现“教程”按钮
 let tutorials = {};
 fetch('data/tutorials.json').then(r => r.ok ? r.json() : {}).then(d => { tutorials = d || {}; }).catch(() => {});
 
-async function loadSeed() {
-  try { return await (await fetch('data/seed.json?v=try-on-orbit')).json(); } catch { return []; }
-}
-
 async function refreshAuth(session) {
   state.user = session?.user ?? null;
   state.isAdmin = false;
   if (state.user && sb) {
     const { data } = await sb.from('vault_admins').select('user_id').eq('user_id', state.user.id).maybeSingle();
-    state.isAdmin = !!data;
+    if (state.user?.id === session.user.id) state.isAdmin = !!data;
   }
 }
 
@@ -281,7 +271,27 @@ const grid = $('#grid');
 const livePreviews = new LivePreviews();
 const carouselLivePreviews = new LivePreviews({ loadTimeout: 22000 });
 const searchText = value => String(value ?? '').normalize('NFKC').toLowerCase();
-const bookmarkKey = idea => idea.url || idea.id || idea.title_zh;
+const bookmarkKey = idea => idea.id || idea.url || idea.title_zh;
+
+// Older versions saved live URLs. Match them locally without exposing a locked URL in the catalog.
+async function migrateSavedWorks(ideas) {
+  const savedUrls = [...new Set([...bookmarks, ...pins])].filter(isHttp);
+  if (!savedUrls.length || !globalThis.crypto?.subtle) return;
+  const ids = new Map(ideas.filter(idea => idea.seed_key).map(idea => [idea.seed_key, idea.id]));
+  const replacements = new Map();
+  for (const url of savedUrls) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(url));
+    const key = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    if (ids.has(key)) replacements.set(url, ids.get(key));
+  }
+  if (!replacements.size) return;
+  for (const [url, id] of replacements) {
+    if (bookmarks.delete(url)) bookmarks.add(id);
+  }
+  pins = [...new Set(pins.map(key => replacements.get(key) || key))];
+  store.set('vault-bookmarks', JSON.stringify([...bookmarks]));
+  store.set(PIN_STORAGE_KEY, JSON.stringify(pins));
+}
 const searchIndex = idea => searchText([
   idea.title_zh, idea.title_en, idea.kind_zh, idea.kind_en,
   idea.line_zh, idea.line_en, idea.lead_zh, idea.lead_en,
@@ -438,12 +448,12 @@ const catalogFilms = new Map([
 
 function catalogItem(item) {
   const idea = state.ideas[item.index];
-  const wallSrc = !item.locked && item.coverSrc.startsWith('assets/')
-    ? item.coverSrc : compactArtwork(item).src;
+  const wallSrc = item.coverSrc.startsWith('assets/') ? item.coverSrc : compactArtwork(item).src;
+  const weatherPreview = !item.locked && idea.url === WEATHERGLASS_URL;
   return {
-    ...item, wallSrc, coverSrc: item.locked ? wallSrc : item.coverSrc, category: idea.category || 'other',
-    roomFilm: idea.url === WEATHERGLASS_URL ? 'room-media/weather-film.mp4' : '',
-    roomPoster: idea.url === WEATHERGLASS_URL ? 'room-media/weather-still.webp' : '',
+    ...item, wallSrc, url: item.locked ? '' : idea.url, category: idea.category || 'other',
+    roomFilm: weatherPreview ? 'room-media/weather-film.mp4' : '',
+    roomPoster: weatherPreview ? 'room-media/weather-still.webp' : '',
     year: idea.year || '', date: idea.published_at || idea.created_at || '',
     titleZh: idea.title_zh || '', titleEn: idea.title_en || '', description: item.locked ? '' : pick(idea, 'line'),
     kindZh: idea.kind_zh, kindEn: idea.kind_en, tagsZh: idea.tags_zh, tagsEn: idea.tags_en,
@@ -478,7 +488,7 @@ function updateCenteredPreview(view, card, index) {
   const preview = idea && projectPreview(idea, true);
   const identity = preview && JSON.stringify(preview);
   const language = state.lang;
-  // The live catalog can replace seed entries while a visitor is using an identical preview.
+  // Keep the current preview when a catalog refresh returns the same content.
   if (card && centeredPreview?.card === card && centeredPreview.identity === identity && centeredPreview.lang === language) return;
   removeCenteredPreview();
   if (!preview || preview.locked || (preview.kind === 'cover' && !preview.demo && preview.photos.length < 2)) return;
@@ -607,20 +617,21 @@ function syncGalleryViews() {
   const items = [...grid.querySelectorAll('.project-card:not([hidden])')].map(card => {
     const index = Number(card.dataset.index);
     const idea = state.ideas[index];
-    const key = bookmarkKey(idea);
+    const bookmark = bookmarkKey(idea);
+    const key = idea.id || idea.seed_key || 'item-' + index;
     const locked = requiresCardPassword(idea);
     const accent = previewAccent(idea);
-    const coverSrc = (idea.images || []).map(imgSrc).find(Boolean) || '';
+    const coverSrc = locked ? '' : (idea.images || []).map(imgSrc).find(Boolean) || '';
     return {
       key, index, title: pick(idea, 'title'), locked, accent: accent.startsWith('#') ? accent : '',
       coverSrc,
       subtitle: locked ? s.passwordRequired : pick(idea, 'kind') || pick(idea, 'line'),
-      coverHtml: galleryCoverHtml(idea, locked, accent, coverSrc), bookmarked: bookmarks.has(key), pinned: pins.includes(key)
+      coverHtml: galleryCoverHtml(idea, locked, accent, coverSrc), bookmarked: bookmarks.has(bookmark), pinned: pins.includes(bookmark)
     };
   });
   grid.hidden = viewMode !== 'grid';
   const showsImportCard = !grid.hidden && grid.querySelector('.import-card:not([hidden])');
-  $('#empty-results').hidden = grid.hasAttribute('aria-busy') || items.length > 0 || Boolean(showsImportCard);
+  $('#empty-results').hidden = grid.hasAttribute('aria-busy') || items.length > 0 || (Boolean(showsImportCard) && state.source !== 'unavailable');
   const labels = {
     show: s.panoramaShow, details: s.panoramaDetails, carouselRole: s.carouselRole,
     bookmark: s.bookmark, unbookmark: s.unsave, pin: s.pin, unpin: s.unpin
@@ -728,16 +739,17 @@ function renderAdminBar() {
 function projectPreview(idea, carousel = false) {
   const title = pick(idea, 'title');
   const locked = requiresCardPassword(idea);
+  if (locked) return { title, locked, photos: [], url: '', kind: 'cover' };
   const photos = (idea.images || []).map(imgSrc).filter(Boolean);
-  const film = !locked && isVideo(idea.url);
+  const film = isVideo(idea.url);
   // Resource pages use their official covers; their hosts may disallow embedding.
   // These works use dedicated covers in the grid and live previews in carousels.
-  const showCover = locked || idea.category === 'factory' || idea.url === STILLROOM_URL || (!carousel && GRID_COVER_URLS.has(idea.url));
+  const showCover = idea.category === 'factory' || idea.url === STILLROOM_URL || (!carousel && GRID_COVER_URLS.has(idea.url));
   const preview = showCover ? '' : previewUrl(idea.url, film);
   // This workspace requires sign-in; show its demo screenshots in the gallery.
   const resumeWorkspace = preview && ['sugarv.mom', 'www.sugarv.mom', 'sugar-job-system.vercel.app'].includes(new URL(preview).hostname);
   const url = resumeWorkspace ? '' : preview;
-  const demo = locked || film ? undefined : cardDemo(url);
+  const demo = film ? undefined : cardDemo(url);
   const kind = url ? (film ? 'film' : 'site') : 'cover';
   return { title, locked, photos, url, demo, kind };
 }
@@ -772,7 +784,7 @@ function cardHtml(idea, index) {
   const bookmarkLabel = esc((active ? s.unsave : s.bookmark) + ' · ' + title);
   const pinned = pins.includes(bookmarkKey(idea));
   const pinLabel = esc((pinned ? s.unpin : s.pin) + ' · ' + title);
-  const experienceLink = SEED_PROJECT_URLS.includes(idea.url)
+  const experienceLink = !locked && SEED_PROJECT_URLS.includes(idea.url)
     ? '<a class="card-repo-link" href="' + esc(idea.url) + '" target="_blank" rel="noopener" aria-label="' + esc(title + ' · ' + s.open) + '">' + esc(s.open) + ' ↗</a>'
     : '';
   const media = projectMediaHtml(preview, { lazy: index > 5 || viewMode === 'compact' || viewMode === 'catalog' });
@@ -795,6 +807,13 @@ function cardHtml(idea, index) {
 
 function renderGrid() {
   grid.hidden = viewMode !== 'grid';
+  // Reconcile previously mounted views after a catalog or account refresh.
+  if (viewMode !== 'compact' && compact.cards.size) compact.setItems([], { region: t().compactView });
+  if (viewMode !== 'catalog' && catalogGallery?.items.length) catalogGallery.setItems([], state.lang);
+  if (viewMode === 'compact' || viewMode === 'catalog') {
+    if (arc.items.length) arc.setItems([], arc.labels);
+    if (dissolve.items.length) dissolve.setItems([], dissolve.labels);
+  }
   indexedIdeas = state.ideas.map(searchIndex);
   grid.innerHTML = state.ideas.map(cardHtml).join('') +
     (state.isAdmin ? '<button type="button" class="stage import-card" data-act="add"><span aria-hidden="true">+</span>' + esc(t().add) + '</button>' : '');
@@ -849,7 +868,8 @@ function applyFilter() {
   });
   const ready = !grid.hasAttribute('aria-busy');
   $('#count').textContent = ready ? t().count(count) : '';
-  $('#empty-message').textContent = savedOnly && !bookmarks.size ? t().noSaved : t().noResults;
+  $('#empty-message').textContent = state.source === 'unavailable' ? t().offline : savedOnly && !bookmarks.size ? t().noSaved : t().noResults;
+  $('#reset-filters').textContent = state.source === 'unavailable' ? t().retryCatalog : t().showAll;
   syncGalleryViews();
   livePreviews.schedule();
 }
@@ -964,10 +984,10 @@ function openMemoryAccess(idea, origin) {
   memoryAccess.innerHTML = `<form class="form" novalidate>
     <button type="button" class="close" data-memory-close aria-label="${s.close}">×</button>
     <h2 id="memory-access-title">${s.enterPassword}</h2>
-    <p class="hint" id="memory-access-hint">${s.memoryPasswordHint}</p>
+    <p class="hint" id="memory-access-hint">${esc(s.workPasswordHint(pick(idea, 'title')))}</p>
     <section class="memory-access-field">
       <label class="field" for="memory-password"><span>${s.password}</span>
-        <input id="memory-password" name="password" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="memory-access-error" required autofocus>
+        <input id="memory-password" name="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="memory-access-error" required autofocus>
       </label>
     </section>
     <p class="form-msg" id="memory-access-error" aria-live="polite"></p>
@@ -1013,14 +1033,15 @@ function openMemoryAccess(idea, origin) {
     request.error.textContent = '';
     request.input.removeAttribute('aria-invalid');
     try {
-      const bytes = new TextEncoder().encode(request.input.value);
-      const digest = await crypto.subtle.digest('SHA-256', bytes);
-      bytes.fill(0);
+      const { data, error } = await sb.rpc('vault_unlock_work', { p_id: idea.id, p_password: request.input.value });
       if (!current()) return;
-      const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-      if (hash === MEMORY_PASSWORD_SHA256) {
+      if (error) {
+        if (error.code === 'PT429') { sayError(s.passwordRateLimit); return; }
+        throw error;
+      }
+      if (data && data.id === idea.id) {
         dismissMemoryAccess(false);
-        showSheet(idea, origin);
+        showSheet(enrichIdea(data), origin);
         return;
       }
       sayError(s.passwordIncorrect);
@@ -1052,6 +1073,7 @@ memoryAccess.addEventListener('close', () => {
 });
 
 function showSheet(idea, origin) {
+  sheet.dataset.workId = idea.id;
   const download = PROJECT_DOWNLOADS.get(idea.url);
   grid.querySelectorAll('video').forEach(video => video.pause());
   const s = t();
@@ -1085,7 +1107,10 @@ function showSheet(idea, origin) {
         ${download ? `<a class="btn ghost" href="${download.path}" download="${download.name}">${s[download.label]}</a>` : ''}
         ${isHttp(idea.repo) ? `<a class="btn ghost" href="${esc(idea.repo)}" target="_blank" rel="noopener">${s.source} ↗</a>` : ''}
         ${tutorials[idea.url] ? `<button type="button" class="btn ghost" data-tutorial>${s.tutorial}</button>` : ''}
-        ${state.isAdmin && idea.id ? `<span class="admin-actions"><button type="button" class="btn ghost" data-edit>${s.edit}</button><button type="button" class="btn danger" data-delete>${s.remove}</button></span>` : ''}
+        ${state.isAdmin && idea.id ? `<span class="admin-actions">
+          <button type="button" class="btn ghost" data-work-password>${workPasswordLabels(state.lang)[idea.password_required ? 'manage' : 'set']}</button>
+          <button type="button" class="btn ghost" data-edit>${s.edit}</button><button type="button" class="btn danger" data-delete>${s.remove}</button>
+        </span>` : ''}
       </div>
     </div>
   </div>`;
@@ -1095,6 +1120,25 @@ function showSheet(idea, origin) {
     sheet.querySelectorAll('.thumbs button').forEach(x => x.setAttribute('aria-current', String(x === b)));
   }));
   sheet.querySelector('.close').addEventListener('click', () => sheet.close());
+  sheet.querySelector('[data-work-password]')?.addEventListener('click', () => {
+    if (!state.isAdmin || !sb || !idea.id) return;
+    openWorkPasswordSettings({
+      sheet, title, lang: state.lang, locked: !!idea.password_required,
+      save: async password => {
+        const { data, error } = await sb.rpc('vault_set_work_password', {
+          p_id: idea.id,
+          p_password: password
+        });
+        if (error || !data) throw new Error('Password update failed');
+      },
+      onSaved: async message => {
+        store.set('vault-access-change', JSON.stringify({ id: idea.id, change: crypto.randomUUID() }));
+        sheet.close();
+        await reload();
+        toast(message);
+      }
+    });
+  });
   sheet.querySelector('[data-edit]')?.addEventListener('click', () => { sheet.close(); openEditor(idea); });
   sheet.querySelector('[data-delete]')?.addEventListener('click', () => deleteIdea(idea));
   sheet.querySelector('[data-tutorial]')?.addEventListener('click', () => openTutorial(idea.url));
@@ -1149,7 +1193,10 @@ function openTutorial(url) {
 for (const d of document.querySelectorAll('dialog.sheet')) {
   d.addEventListener('click', e => { if (e.target === d && d.id !== 'editor' && d.id !== 'memory-access') d.close(); });
 }
-sheet.addEventListener('close', () => sheet.querySelector('video')?.pause());
+sheet.addEventListener('close', () => {
+  if (!sheet.open) { sheet.querySelector('video')?.pause(); sheet.replaceChildren(); }
+});
+tutorialDlg.addEventListener('close', () => { if (!tutorialDlg.open) tutorialDlg.replaceChildren(); });
 
 /* ---------------- 登录 ---------------- */
 
@@ -1533,6 +1580,18 @@ document.addEventListener('click', event => {
 });
 addEventListener('hashchange', renderAdminBar);
 addEventListener('storage', event => {
+  if (event.key === 'vault-access-change') {
+    let id;
+    try { id = JSON.parse(event.newValue)?.id; } catch { return; }
+    if (!id) return;
+    if (sheet.open && sheet.dataset.workId === id) {
+      if (tutorialDlg.open) tutorialDlg.close();
+      sheet.close();
+    }
+    if (memoryAccess.open) dismissMemoryAccess();
+    reload();
+    return;
+  }
   if (event.key === 'vault-theme' || event.key === null) {
     themePreference = store.get('vault-theme');
     renderTheme();
@@ -1562,7 +1621,12 @@ $('#search-clear').addEventListener('click', () => {
   updateSearch();
   search.focus();
 });
-$('#reset-filters').addEventListener('click', resetFilters);
+$('#reset-filters').addEventListener('click', () => {
+  if (state.source === 'unavailable' && !sb) location.reload();
+  else if (state.source === 'unavailable') reload();
+  else resetFilters();
+});
+addEventListener('online', () => { if (state.source === 'unavailable') reload(); });
 $('#saved').addEventListener('click', () => {
   savedOnly = !savedOnly;
   search.value = '';
@@ -1587,24 +1651,25 @@ document.addEventListener('keydown', event => {
 renderStatic();
 grid.innerHTML = '<div class="stage skeleton" aria-hidden="true"></div>'.repeat(3);
 
-// 数据库较慢时先用内置数据把卡片显示出来，数据库返回后再替换
-let loaded = false;
-const early = setTimeout(async () => {
-  const seed = await loadSeed();
-  if (!loaded && seed.length) { state.ideas = seed; renderAll(); }
-}, openRoomOnLoad ? 0 : 1500);
-const authReady = sb
-  ? sb.auth.getSession().then(({ data }) => refreshAuth(data.session))
-  : Promise.resolve();
-await Promise.all([authReady, loadIdeas()]);
-loaded = true;
-clearTimeout(early);
+const session = sb ? (await sb.auth.getSession()).data.session : null;
+await Promise.all([refreshAuth(session), loadIdeas()]);
 renderAll();
-if (state.source === 'seed' && location.hash === '#admin') toast(t().offline);
 if (sb) {
   sb.auth.onAuthStateChange((event, session) => {
     if (event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') return;
-    // 回调里不能直接 await Supabase 请求，放到下一轮
-    setTimeout(async () => { await refreshAuth(session); await reload(); }, 0);
+    // Run database calls outside the auth callback.
+    setTimeout(async () => {
+      const changedUser = (state.user?.id ?? null) !== (session?.user?.id ?? null);
+      if (changedUser) {
+        catalogRequest++;
+        dismissMemoryAccess(false);
+        for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+        state.ideas = [];
+        state.isAdmin = false;
+        renderAll();
+      }
+      await refreshAuth(session);
+      await reload();
+    }, 0);
   });
 }

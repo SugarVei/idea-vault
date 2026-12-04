@@ -182,6 +182,8 @@ export class Panorama {
       this.wake();
     } else {
       this.setCenter(null);
+      for (const card of this.cards) card.remove();
+      this.cards.length = 0;
       this.sleep();
       this.drag = null;
       this.hovered = false;

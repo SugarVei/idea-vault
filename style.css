@@ -319,7 +319,7 @@ dialog.sheet[open]::backdrop { background: rgba(6, 7, 10, .58); }
 .btn.ghost:hover { background: var(--hover); }
 .btn.danger { color: var(--danger); background: rgba(255, 122, 112, .1); }
 .btn[disabled] { opacity: .5; cursor: progress; }
-.admin-actions { display: flex; gap: 8px; margin-left: auto; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 .admin-actions .btn { padding: 10px 16px; font-size: 13px; }
 
 /* 教程：左边图片，右边说明 */
@@ -339,6 +339,9 @@ dialog.sheet[open]::backdrop { background: rgba(6, 7, 10, .58); }
 /* 表单 */
 dialog.form-sheet { width: min(860px, calc(100% - 24px)); background: var(--glass-strong); }
 #login { width: min(440px, calc(100% - 24px)); }
+dialog.work-access-settings { width: min(480px, calc(100% - 24px)); }
+.work-access-settings .field input { font-size: 16px; }
+.work-access-settings input[aria-invalid="true"] { border-color: var(--danger); }
 #memory-access { width: min(440px, calc(100% - 24px)); }
 #memory-access .field input { font-size: 16px; }
 #memory-access .field input[aria-invalid="true"] { border-color: var(--danger); }

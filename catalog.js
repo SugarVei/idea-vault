@@ -30,6 +30,14 @@ function featuredRank(item) {
   return rank < 0 ? featuredCovers.length : rank;
 }
 
+function discardVideo(video) {
+  if (!video) return;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  video.remove();
+}
+
 export class CatalogGallery {
   constructor(host, actions) {
     this.host = host;
@@ -137,7 +145,7 @@ export class CatalogGallery {
       if (remaining.has(key)) continue;
       this.observer.unobserve(card);
       this.visible.delete(card);
-      card.querySelector('video')?.pause();
+      discardVideo(card.querySelector('video'));
       card.remove();
       this.cards.delete(key);
     }
@@ -230,6 +238,10 @@ export class CatalogGallery {
     const winners = new Set(eligible.slice(0,3));
     for (const card of this.cards.values()) {
       let video = card.querySelector('video');
+      if (video && video.getAttribute('src') !== card.project.motionSrc) {
+        discardVideo(video);
+        video = null;
+      }
       if (!winners.has(card)) {
         if (video && !video.paused) video.pause();
         card.classList.remove('catalog-playing');

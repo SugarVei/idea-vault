@@ -287,6 +287,13 @@ export function createScreenRoom(canvas, options = {}) {
   observer.observe(canvas);
   return { draw, hitTest, setItems(nextItems) {
     items = Array.isArray(nextItems) ? [...nextItems] : [];
+    const currentSources = new Set(items.filter(item => !item.locked).map(item => item.wallSrc || item.coverSrc));
+    for (const [src, {image}] of textures) {
+      if (currentSources.has(src)) continue;
+      image.onload = image.onerror = null;
+      image.removeAttribute('src');
+      textures.delete(src);
+    }
     for (const strip of strips.values()) strip.canvas.width = strip.canvas.height = 1;
     strips.clear();
     invalidate();

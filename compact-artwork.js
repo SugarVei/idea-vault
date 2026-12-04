@@ -11,11 +11,11 @@ const remotePosters = new Map([
 ]);
 
 export function compactArtwork(item) {
+  if (item.locked) return { src: '', sample: '' };
   const cover = item.coverSrc || '';
-  const name = item.locked ? 'memory-slides' :
-    remotePosters.get(cover) || /^assets\/([\w-]+)\.[\w]+$/.exec(cover)?.[1];
+  const name = remotePosters.get(cover) || /^assets\/([\w-]+)\.[\w]+$/.exec(cover)?.[1];
   if (name && Object.hasOwn(compactSamples, name)) {
     return { src: 'assets/compact/' + name + '.webp', sample: compactSamples[name] };
   }
-  return { src: item.locked ? '' : cover, sample: '' };
+  return { src: cover, sample: '' };
 }

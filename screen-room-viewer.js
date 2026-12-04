@@ -1,4 +1,4 @@
-import { createScreenRoom } from './screen-room.js?v=2';
+import { createScreenRoom } from './screen-room.js?v=3';
 import { RoomSearch } from './room-search.js?v=1';
 
 const strings = {
@@ -26,7 +26,7 @@ const wrap = (n,len) => (n%len+len)%len;
 const workName = item => (item.titleEn || item.title).split(/\s+[·|｜]\s+/)[0];
 function projectURL(item) {
   if (item.locked) return '';
-  try { const url = new URL(item.url || item.key); return /^https?:$/.test(url.protocol) ? url.href : ''; }
+  try { const url = new URL(item.url); return /^https?:$/.test(url.protocol) ? url.href : ''; }
   catch { return ''; }
 }
 
@@ -177,9 +177,8 @@ export class ScreenRoomViewer {
     dialog.addEventListener('close',()=>{
       if (dialog.open) return;
       cancelAnimationFrame(this.raf); this.raf=0; this.pointer=null;
-      this.chosen = -1;
       this.search.deactivate();
-      this.clearFilm();
+      this.showOverview(false);
       this.scene?.destroy(); this.scene=null;
       actions.onExit?.();
     });
@@ -316,7 +315,7 @@ export class ScreenRoomViewer {
     else { this.enter.removeAttribute('href'); this.enter.setAttribute('role','button'); }
     this.enter.tabIndex=0;
     this.enter.setAttribute('aria-label',(url?txt.enter:detailLabel)+' · '+item.title);
-    this.stage.style.setProperty('--room-light',item.key.includes('/weatherglass/')?'#e5b1c4':(item.accent || '#c6b0d8'));
+    this.stage.style.setProperty('--room-light',item.roomFilm?'#e5b1c4':(item.accent || '#c6b0d8'));
     this.initial.textContent=item.locked?'•••':accessibleName.slice(0,1);
     const src=item.locked?'':(item.roomPoster || item.coverSrc || item.wallSrc);
     this.poster.hidden=!src;

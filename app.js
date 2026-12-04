@@ -4,8 +4,8 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=5';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=6';
-import { CompactGallery } from './compact-gallery.js?v=13';
-import { compactArtwork } from './compact-artwork.js?v=13';
+import { CompactGallery } from './compact-gallery.js?v=14';
+import { compactArtwork } from './compact-artwork.js?v=14';
 import { CatalogGallery } from './catalog.js?v=1';
 import { ScreenRoomViewer } from './screen-room-viewer.js?v=3';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
@@ -161,9 +161,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=mira-bento'),
-  ja: () => import('./locales/ja-content.js?v=mira-bento'),
-  es: () => import('./locales/es-content.js?v=mira-bento')
+  ko: () => import('./locales/ko-content.js?v=try-on-clothes'),
+  ja: () => import('./locales/ja-content.js?v=try-on-clothes'),
+  es: () => import('./locales/es-content.js?v=try-on-clothes')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -250,7 +250,7 @@ let tutorials = {};
 fetch('data/tutorials.json').then(r => r.ok ? r.json() : {}).then(d => { tutorials = d || {}; }).catch(() => {});
 
 async function loadSeed() {
-  try { return await (await fetch('data/seed.json?v=mira-bento')).json(); } catch { return []; }
+  try { return await (await fetch('data/seed.json?v=try-on-clothes')).json(); } catch { return []; }
 }
 
 async function refreshAuth(session) {

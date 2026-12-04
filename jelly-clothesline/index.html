@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#f5f1ed">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1c19">
   <meta name="description" content="为两位可调身高和体重的模特搭配果冻衣物。">
-  <meta property="og:title" content="晾晒实验 · Jelly Clothesline">
+  <meta property="og:title" content="试试衣服">
   <meta property="og:description" content="把果冻上衣和裤子拖到模特身上试穿。">
-  <meta property="og:image" content="https://works.sugarv.mom/assets/jelly-clothesline-cover.webp">
-  <title>晾晒实验 · Jelly Clothesline</title>
+  <meta property="og:image" content="https://works.sugarv.mom/assets/try-on-clothes-cover.webp">
+  <title>试试衣服</title>
   <link rel="icon" href="art/tee.webp" type="image/webp">
-  <link rel="preload" href="art/title.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio.css?v=fitting">
+  <link rel="preload" href="art/fitting-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css?v=refined">
 </head>
 <body>
   <main class="studio">
     <header class="studio-header">
-      <h1>晾晒实验</h1>
+      <h1>试试衣服</h1>
       <a class="icon-button return" href="../" aria-label="返回作品集"><span class="arrow" aria-hidden="true"></span></a>
     </header>
 
@@ -34,13 +34,13 @@
           <div class="measurements">
             <div class="measurement">
               <label for="male-height">身高</label>
-              <input class="model-height" id="male-height" type="range" min="145" max="205" value="180">
-              <output for="male-height">180 cm</output>
+              <input class="model-height" id="male-height" type="range" min="145" max="205" value="178">
+              <output for="male-height">178 cm</output>
             </div>
             <div class="measurement">
               <label for="male-weight">体重</label>
-              <input class="model-weight" id="male-weight" type="range" min="40" max="120" value="75">
-              <output for="male-weight">75 kg</output>
+              <input class="model-weight" id="male-weight" type="range" min="40" max="120" value="72">
+              <output for="male-weight">72 kg</output>
             </div>
           </div>
         </article>
@@ -55,13 +55,13 @@
           <div class="measurements">
             <div class="measurement">
               <label for="female-height">身高</label>
-              <input class="model-height" id="female-height" type="range" min="145" max="205" value="165">
-              <output for="female-height">165 cm</output>
+              <input class="model-height" id="female-height" type="range" min="145" max="205" value="168">
+              <output for="female-height">168 cm</output>
             </div>
             <div class="measurement">
               <label for="female-weight">体重</label>
-              <input class="model-weight" id="female-weight" type="range" min="40" max="120" value="55">
-              <output for="female-weight">55 kg</output>
+              <input class="model-weight" id="female-weight" type="range" min="40" max="120" value="52">
+              <output for="female-weight">52 kg</output>
             </div>
           </div>
         </article>
@@ -73,33 +73,33 @@
           <ul class="garment-list">
             <li class="wardrobe-item">
               <button class="garment" type="button" aria-label="柑橘圆领衫" aria-pressed="false"
-                data-garment="tee" data-slot="top" data-tint="#ffc68d" data-depth="0.073"
-                style="--rest-yaw:-23deg;--pin-left:37%;--pin-right:63%;--pin-y:2%;--ratio:0.9927">
-                <img class="garment-art" src="art/tee.webp" alt="" width="542" height="546" draggable="false">
+                data-garment="tee" data-slot="top" data-tint="#f7bd90" data-depth="0.045"
+                style="--rest-yaw:-8deg;--pin-left:37%;--pin-right:63%;--pin-y:2%;--ratio:1.1029">
+                <img class="garment-art" src="art/tee.webp?v=refined" alt="" width="536" height="486" draggable="false">
               </button>
               <button class="icon-button inspect-garment" type="button" aria-label="查看柑橘圆领衫大图" aria-haspopup="dialog"><span class="loupe" aria-hidden="true"></span></button>
             </li>
             <li class="wardrobe-item">
               <button class="garment" type="button" aria-label="青柠连帽衫" aria-pressed="false"
-                data-garment="hoodie" data-slot="top" data-tint="#e6e798" data-depth="0.098"
-                style="--rest-yaw:-21deg;--pin-left:26%;--pin-right:74%;--pin-y:12.5%;--ratio:0.9725">
-                <img class="garment-art" src="art/hoodie.webp" alt="" width="566" height="582" draggable="false">
+                data-garment="hoodie" data-slot="top" data-tint="#dbe7a5" data-depth="0.063"
+                style="--rest-yaw:-10deg;--pin-left:26%;--pin-right:74%;--pin-y:12.5%;--ratio:1.1155">
+                <img class="garment-art" src="art/hoodie.webp?v=refined" alt="" width="570" height="511" draggable="false">
               </button>
               <button class="icon-button inspect-garment" type="button" aria-label="查看青柠连帽衫大图" aria-haspopup="dialog"><span class="loupe" aria-hidden="true"></span></button>
             </li>
             <li class="wardrobe-item">
               <button class="garment" type="button" aria-label="蓝莓工装夹克" aria-pressed="false"
-                data-garment="jacket" data-slot="top" data-tint="#c4bdff" data-depth="0.091"
-                style="--rest-yaw:-24deg;--pin-left:31%;--pin-right:67%;--pin-y:10.2%;--ratio:1.0085">
-                <img class="garment-art" src="art/jacket.webp" alt="" width="591" height="586" draggable="false">
+                data-garment="jacket" data-slot="top" data-tint="#c6cbe7" data-depth="0.055"
+                style="--rest-yaw:-9deg;--pin-left:31%;--pin-right:67%;--pin-y:10.2%;--ratio:1.1187">
+                <img class="garment-art" src="art/jacket.webp?v=refined" alt="" width="603" height="539" draggable="false">
               </button>
               <button class="icon-button inspect-garment" type="button" aria-label="查看蓝莓工装夹克大图" aria-haspopup="dialog"><span class="loupe" aria-hidden="true"></span></button>
             </li>
             <li class="wardrobe-item">
               <button class="garment" type="button" aria-label="莓果罗纹毛衣" aria-pressed="false"
-                data-garment="sweater" data-slot="top" data-tint="#f2b7c8" data-depth="0.093"
-                style="--rest-yaw:-22deg;--pin-left:37%;--pin-right:63%;--pin-y:2%;--ratio:1.0368">
-                <img class="garment-art" src="art/sweater.webp" alt="" width="591" height="570" draggable="false">
+                data-garment="sweater" data-slot="top" data-tint="#e7afb8" data-depth="0.054"
+                style="--rest-yaw:-11deg;--pin-left:37%;--pin-right:63%;--pin-y:2%;--ratio:1.0858">
+                <img class="garment-art" src="art/sweater.webp?v=refined" alt="" width="582" height="536" draggable="false">
               </button>
               <button class="icon-button inspect-garment" type="button" aria-label="查看莓果罗纹毛衣大图" aria-haspopup="dialog"><span class="loupe" aria-hidden="true"></span></button>
             </li>
@@ -110,33 +110,33 @@
           <ul class="garment-list">
             <li class="wardrobe-item">
               <button class="garment" type="button" aria-label="薄荷直筒裤" aria-pressed="false"
-                data-garment="chinos" data-slot="bottom" data-tint="#addfca" data-depth="0.098"
-                style="--rest-yaw:-22deg;--pin-left:23%;--pin-right:78%;--pin-y:1.7%;--ratio:0.4839">
-                <img class="garment-art" src="art/chinos.webp" alt="" width="271" height="560" draggable="false">
+                data-garment="chinos" data-slot="bottom" data-tint="#b5d6b4" data-depth="0.048"
+                style="--rest-yaw:-8deg;--pin-left:23%;--pin-right:78%;--pin-y:1.7%;--ratio:0.4178">
+                <img class="garment-art" src="art/chinos.webp?v=refined" alt="" width="244" height="584" draggable="false">
               </button>
               <button class="icon-button inspect-garment" type="button" aria-label="查看薄荷直筒裤大图" aria-haspopup="dialog"><span class="loupe" aria-hidden="true"></span></button>
             </li>
             <li class="wardrobe-item">
               <button class="garment" type="button" aria-label="葡萄褶裥长裤" aria-pressed="false"
-                data-garment="pleated" data-slot="bottom" data-tint="#d6afce" data-depth="0.102"
-                style="--rest-yaw:-24deg;--pin-left:29%;--pin-right:72%;--pin-y:1.4%;--ratio:0.5968">
-                <img class="garment-art" src="art/pleated.webp" alt="" width="333" height="558" draggable="false">
+                data-garment="pleated" data-slot="bottom" data-tint="#d7b3c8" data-depth="0.053"
+                style="--rest-yaw:-10deg;--pin-left:29%;--pin-right:72%;--pin-y:1.4%;--ratio:0.5043">
+                <img class="garment-art" src="art/pleated.webp?v=refined" alt="" width="294" height="583" draggable="false">
               </button>
               <button class="icon-button inspect-garment" type="button" aria-label="查看葡萄褶裥长裤大图" aria-haspopup="dialog"><span class="loupe" aria-hidden="true"></span></button>
             </li>
             <li class="wardrobe-item">
               <button class="garment" type="button" aria-label="蜜桃工装裤" aria-pressed="false"
-                data-garment="cargo" data-slot="bottom" data-tint="#ffc4aa" data-depth="0.113"
-                style="--rest-yaw:-20deg;--pin-left:25%;--pin-right:74%;--pin-y:1.4%;--ratio:0.5912">
-                <img class="garment-art" src="art/cargo.webp" alt="" width="337" height="570" draggable="false">
+                data-garment="cargo" data-slot="bottom" data-tint="#f2b59b" data-depth="0.061"
+                style="--rest-yaw:-9deg;--pin-left:25%;--pin-right:74%;--pin-y:1.4%;--ratio:0.5103">
+                <img class="garment-art" src="art/cargo.webp?v=refined" alt="" width="298" height="584" draggable="false">
               </button>
               <button class="icon-button inspect-garment" type="button" aria-label="查看蜜桃工装裤大图" aria-haspopup="dialog"><span class="loupe" aria-hidden="true"></span></button>
             </li>
             <li class="wardrobe-item">
               <button class="garment" type="button" aria-label="蓝莓阔腿裤" aria-pressed="false"
-                data-garment="jeans" data-slot="bottom" data-tint="#b9d1fb" data-depth="0.103"
-                style="--rest-yaw:-24deg;--pin-left:29%;--pin-right:71%;--pin-y:1.2%;--ratio:0.6509">
-                <img class="garment-art" src="art/jeans.webp" alt="" width="371" height="570" draggable="false">
+                data-garment="jeans" data-slot="bottom" data-tint="#9dc0dc" data-depth="0.053"
+                style="--rest-yaw:-12deg;--pin-left:29%;--pin-right:71%;--pin-y:1.2%;--ratio:0.4752">
+                <img class="garment-art" src="art/jeans.webp?v=refined" alt="" width="278" height="585" draggable="false">
               </button>
               <button class="icon-button inspect-garment" type="button" aria-label="查看蓝莓阔腿裤大图" aria-haspopup="dialog"><span class="loupe" aria-hidden="true"></span></button>
             </li>
@@ -159,7 +159,7 @@
       <button class="icon-button next" type="button" aria-label="下一件"><span class="chevron" aria-hidden="true"></span></button>
     </div>
   </dialog>
-  <script type="module" src="fitting.js?v=2"></script>
-  <script type="module" src="studio.js?v=fitting"></script>
+  <script type="module" src="fitting.js?v=refined"></script>
+  <script type="module" src="studio.js?v=refined"></script>
 </body>
 </html>

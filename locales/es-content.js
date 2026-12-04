@@ -12,7 +12,7 @@ export const projects = {
     "facts": []
   },
   "https://works.sugarv.mom/jelly-clothesline/": {
-    "title": "Tendedero de gelatina",
+    "title": "Pruébate la ropa",
     "kind": "Probador de prendas de gelatina",
     "line": "Viste a dos maniquíes ajustables con prendas de gelatina.",
     "lead": "Elige entre cuatro prendas superiores y cuatro pares de pantalones. Arrastra una prenda a un maniquí, o selecciona un maniquí y toca la prenda para probársela. Ajusta la altura, el peso y la ropa de cada maniquí de forma independiente.",

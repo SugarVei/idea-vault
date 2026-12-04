@@ -1,305 +1,290 @@
-const UPPERS = {
-  tee: { y: 53, length: 117, spread: 1.27, cuffs: [0.78, 0.78], short: true },
-  hoodie: { y: 46, length: 149, spread: 1.52, cuffs: [0.73, 0.73] },
-  jacket: { y: 49, length: 147, spread: 1.54, cuffs: [0.785, 0.785] },
-  sweater: { y: 52, length: 144, spread: 1.54, cuffs: [0.79, 0.73] },
+const DEFAULTS = {
+  male: { height: 178, weight: 72, shoulder: 0.195, wrist: 0.473, handEnd: 0.580, foot: 0.933 },
+  female: { height: 168, weight: 52, shoulder: 0.195, wrist: 0.469, handEnd: 0.565, foot: 0.934 },
 };
 
-const LOWERS = {
-  cargo: { waist: 0.60, cuffs: [0.25, 0.75] },
-  chinos: { waist: 0.74, cuffs: [0.22, 0.78] },
-  jeans: { waist: 0.55, cuffs: [0.24, 0.75] },
-  pleated: { waist: 0.55, cuffs: [0.245, 0.76] },
+const TOPS = {
+  tee: { start: 0.140, end: 0.469, width: 0.309 },
+  hoodie: { start: 0.115, end: 0.513, width: 0.326, long: true },
+  jacket: { start: 0.136, end: 0.506, width: 0.326, long: true },
+  sweater: { start: 0.150, end: 0.509, width: 0.320, long: true },
 };
 
-const FORMS = {
-  male: { height: 180, weight: 75, head: 20, shoulder: 43, chest: 38, waist: 29, hip: 34, leg: 24, neck: 12 },
-  female: { height: 165, weight: 55, head: 18.5, shoulder: 38, chest: 34, waist: 24, hip: 35, leg: 23.5, neck: 10 },
+const BOTTOMS = {
+  chinos: { start: 0.433, end: 0.968, waist: 0.168 },
+  pleated: { start: 0.423, end: 0.970, waist: 0.169 },
+  cargo: { start: 0.437, end: 0.973, waist: 0.172 },
+  jeans: { start: 0.435, end: 0.971, waist: 0.169 },
 };
 
-const SHELL = [
-  [0, '#b7aba0'],
-  [0.19, '#e0d8ce'],
-  [0.44, '#f8f3e9'],
-  [0.62, '#ece4da'],
-  [0.85, '#c2b6aa'],
-  [1, '#92867b'],
-];
-const FACE = [
-  [0, '#b5aa9e'],
-  [0.15, '#ded5ca'],
-  [0.44, '#faf5ec'],
-  [0.60, '#f0e8dc'],
-  [0.84, '#c4b7a9'],
-  [1, '#a29789'],
-];
+const silhouettes = new WeakMap();
+const ready = image => image?.complete && image.naturalWidth;
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const mix = (start, end, fraction) => start + (end - start) * fraction;
 
-function adjusted(value, fallback, min, max) {
-  if (value === '' || value === null) return fallback;
-  const number = Number(value);
-  return Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : fallback;
+function smooth(value) {
+  const t = clamp(value, 0, 1);
+  return t * t * (3 - 2 * t);
 }
 
-function dimensions(form, height, weight) {
-  const stature = height / 175;
-  const relativeMass = Math.max(0.72, Math.min(1.48,
-    Math.sqrt(weight / form.weight) * (form.height / height) ** 0.28));
-  const mass = relativeMass - 1;
-  const frame = (height / form.height) ** 0.25;
+function adjusted(value, fallback, min, max) {
+  const number = Number(value);
+  return value !== '' && value !== null && Number.isFinite(number) ? clamp(number, min, max) : fallback;
+}
+
+function cutName(image) {
+  return new URL(image.currentSrc || image.src).pathname.split('/').pop().replace(/\.webp$/i, '');
+}
+
+function silhouette(image) {
+  if (silhouettes.has(image)) return silhouettes.get(image);
+  const sample = document.createElement('canvas');
+  sample.width = 128;
+  sample.height = 224;
+  const context = sample.getContext('2d', { willReadFrequently: true });
+  context.drawImage(image, 0, 0, sample.width, sample.height);
+  const { data } = context.getImageData(0, 0, sample.width, sample.height);
+
+  function spans(position) {
+    const row = Math.round(clamp(position, 0, 1) * (sample.height - 1));
+    const bands = [];
+    let from = -1;
+    for (let x = 0; x <= sample.width; x++) {
+      const occupied = x < sample.width && data[(row * sample.width + x) * 4 + 3] >= 148;
+      if (occupied && from < 0) from = x;
+      if (!occupied && from >= 0) {
+        if (x - from > 2) bands.push([from / sample.width, x / sample.width]);
+        from = -1;
+      }
+    }
+    return bands;
+  }
+
+  silhouettes.set(image, spans);
+  return spans;
+}
+
+function midpoint([left, right]) {
+  return (left + right) / 2;
+}
+
+function outerBands(spans, at, fallback) {
+  const bands = spans(at);
+  return bands.length > 1 ? [bands[0], bands.at(-1)] : fallback;
+}
+
+function stature(width, height, form, cm) {
+  const commonFloor = height * 0.951;
+  const growth = clamp((cm - form.height) / (205 - form.height), 0, 1);
+  const base = commonFloor + height * 0.017 * growth;
+  const matchingHeight = Math.min(commonFloor - height * 0.017, width * 2.8)
+    * (form === DEFAULTS.male ? 1 : 0.979);
+  const maxHeight = Math.min(height * 0.960, width * 2.8);
+  // Use the available head and floor clearance before the tallest silhouette
+  // reaches the edges. The models share a baseline at the preview settings.
+  const displayHeight = cm < form.height ? matchingHeight * cm / form.height
+    : mix(matchingHeight, maxHeight, growth);
+  return { base, top: base - displayHeight, height: displayHeight };
+}
+
+function plinth(ctx, x, floor, figureHeight) {
+  const radius = figureHeight * 0.169;
+  const reach = radius * 0.109;
+  const rim = radius * 0.062;
+  ctx.save();
+  ctx.translate(x, floor);
+  ctx.save();
+  ctx.scale(1, 0.13);
+  const contact = ctx.createRadialGradient(4, 34, radius * 0.20, 4, 34, radius * 1.19);
+  contact.addColorStop(0, '#57442b29');
+  contact.addColorStop(1, '#57442b00');
+  ctx.fillStyle = contact;
+  ctx.fillRect(-radius * 1.4, -radius * 1.4, radius * 2.8, radius * 2.8);
+  ctx.restore();
+  ctx.beginPath();
+  ctx.moveTo(-radius, 0);
+  ctx.lineTo(-radius, rim);
+  ctx.bezierCurveTo(-radius * 0.95, reach * 1.34 + rim, radius * 0.95, reach * 1.34 + rim, radius, rim);
+  ctx.lineTo(radius, 0);
+  ctx.closePath();
+  const side = ctx.createLinearGradient(-radius, 0, radius, 0);
+  side.addColorStop(0, '#bdb09c');
+  side.addColorStop(0.6, '#d8cdba');
+  side.addColorStop(1, '#c8baa4');
+  ctx.fillStyle = side;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(0, 0, radius, reach, 0, 0, 2 * Math.PI);
+  const surface = ctx.createLinearGradient(0, -reach, 0, reach);
+  surface.addColorStop(0, '#e0d6c7');
+  surface.addColorStop(1, '#f4eee2');
+  ctx.fillStyle = surface;
+  ctx.fill();
+  ctx.restore();
+}
+
+function torsoScale(y, mass, frame) {
+  const torso = smooth((y - 0.11) / 0.16) * (1 - smooth((y - 0.52) / 0.22));
+  const legs = smooth((y - 0.47) / 0.12);
+  return frame * (1 + mass * (0.15 + 0.79 * torso + 0.38 * legs));
+}
+
+function drawSlice(ctx, image, region, x, y, width, height) {
+  const [sx, sy, sw, sh] = region;
+  ctx.drawImage(image, sx * image.naturalWidth, sy * image.naturalHeight,
+    sw * image.naturalWidth, sh * image.naturalHeight, x, y, width, height);
+}
+
+function drawSilhouette(ctx, image, layout, trim) {
+  const { center, top, height, bodyWidth, mass, frame } = layout;
+  // Align slice boundaries to output pixels. This avoids antialiasing seams
+  // between texture rows when changing the aspect ratio of individual limbs.
+  const density = ctx.getTransform().d;
+  const pixelHeight = Math.ceil(height * density);
+  for (let row = 0; row < pixelHeight; row += 3) {
+    const y = row / pixelHeight;
+    const dy = Math.min(3, pixelHeight - row) / pixelHeight;
+    const width = bodyWidth * torsoScale(y + dy * 0.5, mass, frame);
+    const shift = center - width / 2;
+    const ranges = trim(y, width, shift);
+    if (!ranges.length) continue;
+    const start = (Math.round(top * density) + row) / density;
+    const spanHeight = Math.min(3, pixelHeight - row) / density;
+    for (const [left, right] of ranges) {
+      drawSlice(ctx, image, [left, y, right - left, dy],
+        shift + left * width, start, (right - left) * width, spanHeight);
+    }
+  }
+}
+
+function centralSpan(bodySpans, y) {
+  return bodySpans(y).find(([left, right]) => left < 0.5 && right > 0.5);
+}
+
+function upperPlacement(top, layout, garment, bodySpans, form) {
+  const setup = TOPS[cutName(top)] || TOPS.tee;
+  const { center, height, mass, frame, bodyWidth } = layout;
+  const shoulder = centralSpan(bodySpans, form.shoulder);
+  const bodyShoulder = shoulder ? (shoulder[1] - shoulder[0]) * bodyWidth : height * 0.205;
+  const width = Math.max(height * setup.width, bodyShoulder * (setup.long ? 1.34 : 1.29))
+    * torsoScale(0.295, mass, frame);
   return {
-    stature,
-    head: form.head * frame * (1 + 0.16 * mass),
-    shoulder: form.shoulder * frame * (1 + 0.58 * mass),
-    chest: form.chest * frame * (1 + 0.95 * mass),
-    waist: form.waist * frame * (1 + 1.38 * mass),
-    hip: form.hip * frame * (1 + 0.98 * mass),
-    leg: form.leg * frame * (1 + 0.42 * mass),
-    neck: form.neck * frame * (1 + 0.55 * mass),
-    limb: (1 + mass * 0.79) * frame,
+    y: setup.start,
+    end: setup.end,
+    x: center - width / 2,
+    width,
+    long: setup.long,
+    spans: garment,
+    cuffs: outerBands(garment, 0.934, [[0.035, 0.18], [0.82, 0.965]]).map(midpoint),
   };
 }
 
-function profile(image, fits, fallback) {
-  const file = (image.currentSrc || image.src).split('/').pop().split(/[?.#]/)[0];
-  return fits[file] || fallback;
+function lowerPlacement(bottom, layout, garment, bodySpans) {
+  const setup = BOTTOMS[cutName(bottom)] || BOTTOMS.chinos;
+  const { center, height, mass, frame, bodyWidth } = layout;
+  const waistband = garment(0.067);
+  const widthAtWaist = waistband.length ? waistband.at(-1)[1] - waistband[0][0] : 0.72;
+  const torso = centralSpan(bodySpans, setup.start);
+  const bodyWaist = torso ? (torso[1] - torso[0]) * bodyWidth : 0;
+  const waist = Math.max(height * setup.waist, bodyWaist * 1.005);
+  const width = waist * torsoScale(setup.start, mass, frame) / Math.max(0.56, widthAtWaist);
+  return {
+    y: setup.start,
+    end: setup.end,
+    x: center - width / 2,
+    width,
+    cuffs: outerBands(garment, 0.943, [[0.06, 0.43], [0.57, 0.94]]).map(midpoint),
+  };
 }
 
-function ramp(ctx, x1, y1, x2, y2, colors) {
-  const fill = ctx.createLinearGradient(x1, y1, x2, y2);
-  for (const [offset, color] of colors) fill.addColorStop(offset, color);
-  return fill;
-}
-
-function shell(ctx, path, left, right, top, bottom, colors = SHELL) {
-  ctx.fillStyle = ramp(ctx, left, top, right, top, colors);
-  ctx.fill(path);
-  ctx.fillStyle = ramp(ctx, left, top, right, bottom, [
-    [0, '#fff9e871'], [0.46, '#fff6e208'], [1, '#564c392e'],
-  ]);
-  ctx.fill(path);
-}
-
-function ellipse(ctx, x, y, rx, ry, paint) {
-  ctx.beginPath();
-  ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
-  ctx.fillStyle = paint;
-  ctx.fill();
-}
-
-function stand(ctx, breadth) {
-  const radius = Math.max(44, breadth + 15);
-  ctx.save();
-  ctx.translate(7, 13);
-  ctx.scale(1, 0.19);
-  const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, radius + 24);
-  shade.addColorStop(0, '#49352439');
-  shade.addColorStop(1, '#49352400');
-  ellipse(ctx, 0, 0, radius + 24, radius + 24, shade);
-  ctx.restore();
-
-  const profile = new Path2D();
-  profile.moveTo(-radius, 2);
-  profile.quadraticCurveTo(-radius, 9, 0, 9);
-  profile.quadraticCurveTo(radius, 9, radius, 2);
-  profile.closePath();
-  ctx.fillStyle = ramp(ctx, -radius, 0, radius, 7, [
-    [0, '#b9ad9e'], [0.32, '#d4c9b9'], [0.70, '#b9ac9e'], [1, '#9e8f7f'],
-  ]);
-  ctx.fill(profile);
-  ellipse(ctx, 0, 2, radius, 6, ramp(ctx, -radius, -8, radius, 9, [
-    [0, '#dfd5c7'], [0.55, '#f5efe4'], [1, '#d5c8b9'],
-  ]));
-}
-
-function drawNeck(ctx, n) {
-  const neck = new Path2D();
-  neck.moveTo(-n * 0.75, 36);
-  neck.bezierCurveTo(-n * 0.64, 50, -n * 0.8, 59, -n * 1.85, 67);
-  neck.lineTo(n * 1.74, 68);
-  neck.bezierCurveTo(n * 0.65, 58, n * 0.68, 49, n * 0.71, 36);
-  neck.closePath();
-  shell(ctx, neck, -n, n, 37, 66);
-}
-
-function drawHead(ctx, w, shape) {
-  const face = new Path2D();
-  const jaw = shape === 'male' ? 0.66 : 0.55;
-  face.moveTo(-w * .10, 0);
-  face.bezierCurveTo(-w * .73, 0, -w * .99, 6, -w, 18);
-  face.bezierCurveTo(-w * 1.04, 27, -w * .84, 38, -w * jaw, 43);
-  face.bezierCurveTo(-w * .45, 48, -w * .21, 50, 0, 50);
-  face.bezierCurveTo(w * .25, 50, w * .57, 46, w * .71, 41);
-  face.bezierCurveTo(w, 36, w * 1.02, 24, w * .97, 16);
-  face.bezierCurveTo(w * .94, 6, w * .56, 0, -w * .10, 0);
-  face.closePath();
-  shell(ctx, face, -w, w, 0, 50, FACE);
-}
-
-function torso(ctx, d) {
-  const { shoulder: s, chest: c, waist: w, hip: h, neck: n } = d;
-  const path = new Path2D();
-  path.moveTo(-n * .72, 37);
-  path.bezierCurveTo(-n * .75, 48, -n * .77, 57, -n * 1.42, 60);
-  path.bezierCurveTo(-n * 1.73, 62, -s * .88, 61, -s, 69);
-  path.bezierCurveTo(-s * 1.08, 78, -c * 1.07, 94, -c, 106);
-  path.bezierCurveTo(-c * .99, 125, -w, 132, -w, 147);
-  path.bezierCurveTo(-w, 161, -h * .9, 172, -h, 184);
-  path.bezierCurveTo(-h * .96, 197, -h * .65, 209, -7, 211);
-  path.quadraticCurveTo(0, 212, 7, 211);
-  path.bezierCurveTo(h * .68, 209, h * .98, 198, h, 185);
-  path.bezierCurveTo(h * .99, 173, w, 160, w, 146);
-  path.bezierCurveTo(w, 132, c * .95, 126, c, 105);
-  path.bezierCurveTo(c * 1.04, 91, s * 1.08, 77, s, 68);
-  path.bezierCurveTo(s * .84, 60, n * 1.77, 62, n * 1.42, 60);
-  path.bezierCurveTo(n * .83, 57, n * .75, 49, n * .72, 37);
-  path.closePath();
-  shell(ctx, path, -s, s, 37, 206);
-  ctx.save();
-  ctx.clip(path);
-  const glow = ctx.createRadialGradient(-s * .25, 78, 0, -s * .23, 93, c * 1.5);
-  glow.addColorStop(0, '#fff9ef86');
-  glow.addColorStop(1, '#fff9ef00');
-  ellipse(ctx, -s * .23, 93, c * 1.5, c * 1.6, glow);
-  const contour = ctx.createRadialGradient(s * .82, 145, 0, s * .75, 147, s * .90);
-  contour.addColorStop(0, '#67534721');
-  contour.addColorStop(1, '#67534700');
-  ellipse(ctx, s * .75, 147, s * .90, s * 1.35, contour);
-  ctx.restore();
-}
-
-function limbs(ctx, side, d, wristX, wristY, sleeve) {
-  ctx.save();
-  ctx.scale(side, 1);
-  const strength = d.limb;
-  const arm = new Path2D();
-  const y = sleeve ? 93 : 69;
-  const socket = sleeve ? wristX - 13 * strength : d.shoulder - 7;
-  const elbow = wristX - 3;
-  arm.moveTo(socket - 7 * strength, y);
-  arm.bezierCurveTo(socket + 3, y - 8, socket + 10 * strength, y - 4, socket + 11 * strength, y + 11);
-  arm.bezierCurveTo(socket + 11 * strength, 112, elbow + 11 * strength, 125, elbow + 9 * strength, 137);
-  arm.bezierCurveTo(elbow + 11 * strength, 152, wristX + 6 * strength, wristY - 9, wristX + 5 * strength, wristY + 1);
-  arm.lineTo(wristX - 5 * strength, wristY + 1);
-  arm.bezierCurveTo(wristX - 6 * strength, wristY - 12, elbow - 8 * strength, 154, elbow - 8 * strength, 138);
-  arm.bezierCurveTo(elbow - 10 * strength, 118, socket - 9 * strength, 101, socket - 7 * strength, y);
-  arm.closePath();
-  shell(ctx, arm, socket - 13 * strength, wristX + 10 * strength, y, wristY);
-  ctx.restore();
-}
-
-function hand(ctx, side, x, y, limb) {
-  ctx.save();
-  ctx.translate(side * x, y);
-  ctx.scale(side * limb, limb);
-  const path = new Path2D();
-  path.moveTo(-4.7, -2);
-  path.bezierCurveTo(-3, -6, 4, -5, 5, -0.5);
-  path.bezierCurveTo(6.5, 4, 8, 11, 7, 15);
-  path.bezierCurveTo(6, 18.5, 1, 21, -1.8, 18.4);
-  path.bezierCurveTo(-4.1, 16.8, -5.4, 12, -6.5, 13);
-  path.bezierCurveTo(-9.2, 13, -8.8, 7.5, -6.7, 3.5);
-  path.closePath();
-  shell(ctx, path, -9, 8, -6, 21);
-  ctx.restore();
-}
-
-function leg(ctx, side, d) {
-  ctx.save();
-  ctx.scale(side, 1);
-  const strength = d.limb;
-  const x = d.leg;
-  const path = new Path2D();
-  path.moveTo(4, 179);
-  path.bezierCurveTo(13, 168, d.hip + 2, 173, d.hip + 2.5, 189);
-  path.bezierCurveTo(d.hip + 4, 210, x + 12 * strength, 232, x + 10 * strength, 258);
-  path.bezierCurveTo(x + 9 * strength, 273, x + 13 * strength, 284, x + 12 * strength, 298);
-  path.bezierCurveTo(x + 12 * strength, 318, x + 7.5 * strength, 331, x + 7.5 * strength, 348);
-  path.lineTo(x - 7 * strength, 349);
-  path.bezierCurveTo(x - 7 * strength, 335, x - 10 * strength, 317, x - 11 * strength, 298);
-  path.bezierCurveTo(x - 10 * strength, 281, x - 9 * strength, 269, x - 10 * strength, 257);
-  path.bezierCurveTo(x - 12 * strength, 239, x - 16 * strength, 223, 5, 210);
-  path.bezierCurveTo(0, 201, 0, 186, 4, 179);
-  path.closePath();
-  shell(ctx, path, x - 18 * strength, x + 15 * strength, 178, 350);
-  ctx.restore();
-}
-
-function foot(ctx, side, x, limb) {
-  ctx.save();
-  ctx.translate(side * x, 0);
-  ctx.scale(side * Math.sqrt(limb), 1);
-  const path = new Path2D();
-  path.moveTo(-7, 339);
-  path.bezierCurveTo(-3, 337, 4, 337, 8, 341);
-  path.bezierCurveTo(8.7, 350, 15, 351, 15, 356);
-  path.bezierCurveTo(14.8, 361, 6, 362, 0, 361);
-  path.bezierCurveTo(-10, 360.5, -12, 357, -10, 351);
-  path.bezierCurveTo(-9, 348, -9, 342, -7, 339);
-  path.closePath();
-  shell(ctx, path, -12, 15, 339, 362, FACE);
-  ctx.restore();
-}
-
-function outfit(ctx, form, shape, state, width, height) {
-  const d = dimensions(form, state.height, state.weight);
-  const scale = Math.min(width / 205, height / 471);
-  const growth = width >= 235 && height >= 335 ? 0.06 * Math.min(1, (215 - state.height) / 35) : 0;
-  const displayStature = d.stature * (1 + growth);
-  const topFit = state.top ? profile(state.top, UPPERS, UPPERS.sweater) : null;
-  const bottomFit = state.bottom ? profile(state.bottom, LOWERS, LOWERS.chinos) : null;
-  const topWidth = topFit
-    ? Math.max(d.shoulder * topFit.spread, d.chest * 1.40, d.waist * 1.71) : 0;
-  const lowerWidth = bottomFit
-    ? Math.max(d.waist + 3.3, d.hip * 0.88) / bottomFit.waist : 0;
-  const feet = bottomFit
-    ? bottomFit.cuffs.map(location => Math.abs(location - .5) * lowerWidth * 2)
-    : [d.leg, d.leg];
-  const handY = topFit && !topFit.short ? topFit.y + topFit.length * .962 : 183;
-  const wrists = topFit
-    ? topFit.cuffs.map(placement => topWidth * placement)
-    : [d.shoulder + 12 * d.limb, d.shoulder + 12 * d.limb];
-
-  ctx.save();
-  ctx.translate(width / 2, height - 22 * scale);
-  ctx.scale(scale, scale);
-  stand(ctx, Math.max(...feet));
-  ctx.translate(0, -360 * displayStature);
-  ctx.scale(1, displayStature);
-
-  if (!bottomFit) {
-    leg(ctx, -1, d);
-    leg(ctx, 1, d);
+function drawExtremities(ctx, body, bodySpans, layout, garment, { from, to, relativeY, fallback }) {
+  const { bodyWidth, mass, frame, top, height } = layout;
+  const bounds = fallback.map(() => [1, 0]);
+  for (let i = 0; i < 7; i++) {
+    const bands = outerBands(bodySpans, mix(from, to, i / 7), fallback);
+    for (const [side, [left, right]] of bands.entries()) {
+      bounds[side][0] = Math.min(bounds[side][0], left);
+      bounds[side][1] = Math.max(bounds[side][1], right);
+    }
   }
-  foot(ctx, -1, feet[0], d.limb);
-  foot(ctx, 1, feet[1], d.limb);
-  if (!topFit || topFit.short) {
-    limbs(ctx, -1, d, wrists[0], handY, Boolean(topFit));
-    limbs(ctx, 1, d, wrists[1], handY, Boolean(topFit));
+  for (const [i, [left, right]] of bounds.entries()) {
+    const padding = 0.023;
+    const start = clamp(left - padding, 0, 1);
+    const end = clamp(right + padding, 0, 1);
+    const width = (end - start) * bodyWidth * torsoScale(from, mass, frame);
+    const center = garment.x + garment.cuffs[i] * garment.width;
+    drawSlice(ctx, body, [start, from, end - start, to - from],
+      center - width * 0.5, top + height * relativeY,
+      width, (to - from) * height);
   }
-  hand(ctx, -1, wrists[0], handY, d.limb);
-  hand(ctx, 1, wrists[1], handY, d.limb);
-  if (!topFit) {
-    torso(ctx, d);
-  } else if (!bottomFit) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(-d.hip * 1.5, 160, d.hip * 3, 56);
-    ctx.clip();
-    torso(ctx, d);
-    ctx.restore();
-  }
-  if (topFit) drawNeck(ctx, d.neck);
-  drawHead(ctx, d.head, shape);
+}
 
-  if (bottomFit) ctx.drawImage(state.bottom, -lowerWidth, 155, lowerWidth * 2, 194);
-  if (topFit) ctx.drawImage(state.top, -topWidth, topFit.y, topWidth * 2, topFit.length);
-  ctx.restore();
+function drawClothing(ctx, image, placement, layout) {
+  ctx.drawImage(image, placement.x, layout.top + placement.y * layout.height,
+    placement.width, (placement.end - placement.y) * layout.height);
+}
+
+function outfit(ctx, form, state, body, width, height) {
+  const center = width * 0.5;
+  const poseOffset = form === DEFAULTS.male ? clamp((width - 295) * 0.085, 0, 11) : 0;
+  const position = stature(width, height, form, state.height);
+  plinth(ctx, center + poseOffset * 0.4, position.base, position.height);
+  if (!ready(body)) return;
+
+  const mass = clamp(Math.sqrt(state.weight / form.weight) - 1, -0.30, 0.42);
+  const frame = (state.height / form.height) ** 0.20;
+  const bodyWidth = position.height * body.naturalWidth / body.naturalHeight;
+  const layout = { ...position, center: center + poseOffset, mass, frame, bodyWidth };
+  const bodySpans = silhouette(body);
+  const top = state.top ? upperPlacement(state.top, layout, silhouette(state.top), bodySpans, form) : null;
+  const bottom = state.bottom ? lowerPlacement(state.bottom, layout, silhouette(state.bottom), bodySpans) : null;
+  const full = [[0, 1]];
+  const arms = [[0, 0.195], [0.805, 1]];
+  const trunk = [[0.195, 0.805]];
+  const hidden = [];
+
+  drawSilhouette(ctx, body, layout, (y, bodyWidth, bodyLeft) => {
+    const hideArms = top?.long && y > form.shoulder && y < form.handEnd;
+    if (bottom && y > bottom.y) return hideArms || y >= form.handEnd ? hidden : arms;
+    const coverShoulders = top && y > top.y + 0.01
+      && y < mix(top.y, top.end, top.long ? 0.72 : 0.46);
+    if (coverShoulders) {
+      const spans = top.spans((y - top.y) / (top.end - top.y));
+      if (spans.length) {
+        const left = (top.x + spans[0][0] * top.width - bodyLeft + 1.0) / bodyWidth;
+        const right = (top.x + spans.at(-1)[1] * top.width - bodyLeft - 1.0) / bodyWidth;
+        const start = Math.max(hideArms ? trunk[0][0] : 0, left);
+        const end = Math.min(hideArms ? trunk[0][1] : 1, right);
+        return end > start ? [[start, end]] : hidden;
+      }
+    }
+    return hideArms ? trunk : full;
+  });
+
+  if (bottom) {
+    drawExtremities(ctx, body, bodySpans, layout, bottom, {
+      from: form.foot, to: 1, relativeY: form.foot, fallback: [[0.20, 0.43], [0.57, 0.80]],
+    });
+    drawClothing(ctx, state.bottom, bottom, layout);
+  }
+
+  if (top) {
+    if (top.long) {
+      drawExtremities(ctx, body, bodySpans, layout, top, {
+        from: form.wrist, to: form.handEnd, relativeY: top.end - 0.023,
+        fallback: [[0.015, 0.16], [0.84, 0.985]],
+      });
+    }
+    drawClothing(ctx, state.top, top, layout);
+  }
 }
 
 export function createMannequin(canvas, { shape = 'male' } = {}) {
+  const selected = Object.hasOwn(DEFAULTS, shape) ? shape : 'male';
+  const form = DEFAULTS[selected];
   const drawing = canvas.getContext('2d');
-  const form = FORMS[shape] || FORMS.male;
   const state = { height: form.height, weight: form.weight, top: null, bottom: null };
+  const model = new Image();
   const art = new Set();
   let frame = 0;
 
@@ -321,13 +306,15 @@ export function createMannequin(canvas, { shape = 'male' } = {}) {
     drawing.clearRect(0, 0, pixelsWide, pixelsHigh);
     drawing.setTransform(pixelsWide / width, 0, 0, pixelsHigh / height, 0, 0);
     drawing.imageSmoothingQuality = 'high';
-    outfit(drawing, form, shape, {
+    outfit(drawing, form, {
       ...state,
-      top: state.top?.complete && state.top.naturalWidth ? state.top : null,
-      bottom: state.bottom?.complete && state.bottom.naturalWidth ? state.bottom : null,
-    }, width, height);
+      top: ready(state.top) ? state.top : null,
+      bottom: ready(state.bottom) ? state.bottom : null,
+    }, model, width, height);
   }
 
+  model.addEventListener('load', schedule);
+  model.src = new URL('./art/mannequin-' + selected + '.webp', import.meta.url);
   const observer = new ResizeObserver(schedule);
   observer.observe(canvas);
   window.addEventListener('resize', schedule);
@@ -335,8 +322,8 @@ export function createMannequin(canvas, { shape = 'male' } = {}) {
 
   return {
     update(next) {
-      state.height = adjusted(next.height, state.height, 130, 215);
-      state.weight = adjusted(next.weight, state.weight, 30, 160);
+      state.height = adjusted(next.height, state.height, 145, 205);
+      state.weight = adjusted(next.weight, state.weight, 40, 120);
       if ('top' in next) state.top = next.top ?? null;
       if ('bottom' in next) state.bottom = next.bottom ?? null;
 
@@ -358,6 +345,7 @@ export function createMannequin(canvas, { shape = 'male' } = {}) {
     destroy() {
       observer.disconnect();
       window.removeEventListener('resize', schedule);
+      model.removeEventListener('load', schedule);
       for (const image of art) image.removeEventListener('load', schedule);
       art.clear();
       cancelAnimationFrame(frame);

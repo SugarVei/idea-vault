@@ -12,7 +12,7 @@ export const projects = {
     "facts": []
   },
   "https://works.sugarv.mom/jelly-clothesline/": {
-    "title": "젤리 빨랫줄",
+    "title": "옷 입어 보기",
     "kind": "젤리 의상 피팅 스튜디오",
     "line": "체형을 조절할 수 있는 두 마네킹에 젤리 옷을 입혀 보세요.",
     "lead": "상의 네 벌과 바지 네 벌을 골라 마네킹에 끌어다 놓을 수 있습니다. 마네킹을 선택하고 의상을 눌러서 입힐 수도 있습니다. 두 마네킹의 키, 몸무게, 의상을 각각 조절할 수 있습니다.",

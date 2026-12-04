@@ -1,4 +1,4 @@
-import { compactArtwork } from './compact-artwork.js?v=13';
+import { compactArtwork } from './compact-artwork.js?v=14';
 
 export class CompactGallery {
   constructor(host, actions, icon) {

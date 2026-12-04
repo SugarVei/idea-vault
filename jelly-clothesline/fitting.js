@@ -1,4 +1,4 @@
-import { createMannequin } from './mannequin.js';
+import { createMannequin } from './mannequin.js?v=refined';
 
 const status = document.querySelector('#fitting-status');
 const garments = [...document.querySelectorAll('.garment')];

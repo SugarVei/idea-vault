@@ -45,10 +45,10 @@
     "url": "https://works.sugarv.mom/jelly-clothesline/",
     "repo": "https://github.com/SugarVei/idea-vault/tree/main/jelly-clothesline",
     "images": [
-      "assets/jelly-clothesline-cover.webp"
+      "assets/try-on-clothes-cover.webp"
     ],
-    "title_zh": "晾晒实验",
-    "title_en": "Jelly Clothesline",
+    "title_zh": "试试衣服",
+    "title_en": "Try on Clothes",
     "kind_zh": "果冻衣物试穿",
     "kind_en": "Jelly garment fitting studio",
     "line_zh": "给两位可调体型的模特搭配果冻衣物。",

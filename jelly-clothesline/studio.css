@@ -1,30 +1,36 @@
 @font-face {
-  font-family: "Studio Title";
-  src: url("art/title.woff2") format("woff2");
+  font-family: "Studio Serif";
+  src: url("art/fitting-serif.woff2") format("woff2");
   font-style: normal;
-  font-weight: 900;
+  font-weight: 400 700;
   font-display: swap;
 }
 
 :root {
   color-scheme: light dark;
-  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --surface-0: #faf9f5;
-  --surface-1: #f4f2ec;
-  --surface-2: #eeeae1;
-  --ink: #302925;
-  --muted: #685e56;
-  --border: #d3ccc3;
-  --accent: #58463c;
-  --art-shadow: #44322532;
+  font-family: "Studio Serif", "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  --surface-0: #f5f1ed;
+  --surface-1: #f0ebe4;
+  --surface-2: #eae3db;
+  --ink: #463731;
+  --muted: #51443c;
+  --border: #a99f95;
+  --divider: #c6bcb3;
+  --header-rule: #877a71;
+  --accent: #4d3a31;
+  --art-shadow: #4836271f;
   --scrim: #21171483;
-  --focus: #58463c;
-  --line: 0.5px;
+  --focus: #665045;
+  --line: 1px;
   --radius: 12px;
-  --gutter: clamp(19px, 2.8vw, 52px);
-  --stage-size: clamp(370px, calc(100svh - 246px), 720px);
-  --top-size: clamp(110px, calc((100svh - 246px) * 0.258), 184px);
-  --pants-size: clamp(128px, calc((100svh - 246px) * 0.345), 235px);
+  --gutter: clamp(16px, 1.5vw, 31px);
+  --header-h: clamp(66px, 8.7svh, 101px);
+  --toolbar-h: clamp(54px, 7.2svh, 82px);
+  --stage-size: clamp(358px, 68.65svh, 805px);
+  --page-tail: clamp(16px, 1.95svh, 24px);
+  --measure-row: clamp(35px, 4.88svh, 56px);
+  --top-size: clamp(106px, 18.16svh, 212px);
+  --pants-size: clamp(120px, 25.6svh, 292px);
   color: var(--ink);
   background: var(--surface-0);
 }
@@ -36,7 +42,9 @@
     --surface-2: #322d28;
     --ink: #f1eae0;
     --muted: #c7baae;
-    --border: #554941;
+    --border: #65584f;
+    --divider: #4f443c;
+    --header-rule: #74645a;
     --accent: #f2d7bf;
     --art-shadow: #0b080646;
     --scrim: #0b0808a6;
@@ -63,24 +71,27 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .studio {
-  max-inline-size: 1730px;
+  max-inline-size: 1880px;
   margin-inline: auto;
   padding-inline: var(--gutter);
-  padding-block-end: clamp(16px, 2vw, 35px);
+  padding-block-end: var(--page-tail);
 }
 
 .studio-header {
-  min-block-size: clamp(72px, 9.4svh, 97px);
+  min-block-size: var(--header-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  border-block-end: var(--line) solid var(--border);
+  padding-inline: clamp(12px, 1.31vw, 24px);
+  border-block-end: var(--line) solid var(--header-rule);
 }
 
 h1 {
-  font: 900 clamp(2rem, 3.3vw, 3rem)/1 "Studio Title", "Songti SC", SimSun, serif;
-  letter-spacing: 0.025em;
+  font-size: clamp(2rem, 3.16vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
   margin: 0;
 }
 
@@ -100,6 +111,7 @@ h1 {
   -webkit-tap-highlight-color: transparent;
 }
 .icon-button:hover { background: var(--surface-2); }
+.return { inline-size: 42px; }
 .icon-button:disabled { opacity: 0.42; cursor: default; background: transparent; }
 .arrow { position: relative; inline-size: 46%; block-size: 1px; background: currentColor; }
 .arrow::before {
@@ -116,15 +128,22 @@ h1 {
 .workbench {
   display: grid;
   grid-template-columns: minmax(0, 61fr) minmax(0, 39fr);
+  min-block-size: calc(100svh - var(--header-h) - var(--page-tail));
 }
 .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.model-card { padding-inline: clamp(10px, 1.6vw, 28px); min-inline-size: 0; }
-.model-card:first-child { padding-inline-start: 0; }
-.model-card + .model-card { border-inline-start: var(--line) solid var(--border); }
+.model-card {
+  padding-inline: clamp(12px, 1.32vw, 24px) clamp(12px, 1.1vw, 22px);
+  min-inline-size: 0;
+}
+.model-card:first-child {
+  padding-inline-start: 6px;
+  padding-inline-end: clamp(10px, 0.99vw, 18px);
+}
+.model-card + .model-card { border-inline-start: var(--line) solid var(--divider); }
 
 .model-toolbar,
 .rack h2 {
-  min-block-size: clamp(52px, 7.5svh, 77px);
+  min-block-size: var(--toolbar-h);
   border-block-end: var(--line) solid var(--border);
   margin: 0;
 }
@@ -133,34 +152,35 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 2px;
+  padding-block-start: clamp(5px, 1.57svh, 18px);
 }
 .is-active .model-toolbar { border-block-end-color: var(--accent); }
 .model-select {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 16px;
   min-block-size: 39px;
-  padding: 0 3px;
+  padding: 0 14px;
   border: 0;
   background: transparent;
   color: var(--ink);
-  font-size: clamp(1rem, 1.46vw, 1.32rem);
-  font-weight: 500;
+  font-size: clamp(1.12rem, 1.69vw, 1.8rem);
+  font-weight: 600;
   cursor: pointer;
 }
-.model-select::before {
+.is-active .model-select::before {
   content: "";
-  inline-size: 9px;
-  block-size: 9px;
+  inline-size: 16px;
+  block-size: 16px;
   border-radius: 50%;
-  border: 1px solid var(--muted);
+  background: var(--accent);
 }
-.is-active .model-select::before { background: var(--accent); border-color: var(--accent); }
-.reset-outfit { inline-size: 35px; border-color: transparent; }
+.reset-outfit { inline-size: 41px; margin-inline-end: 6px; border-color: transparent; }
+.reset-outfit:disabled { opacity: 0.66; }
 .reset-mark {
   position: relative;
-  inline-size: 17px;
-  block-size: 17px;
+  inline-size: 23px;
+  block-size: 23px;
   border: 1px solid currentColor;
   border-inline-start-color: transparent;
   border-radius: 50%;
@@ -190,15 +210,14 @@ h1 {
 }
 .mannequin-canvas { display: block; inline-size: 100%; block-size: 100%; pointer-events: none; }
 
-.measurements { padding-block: 8px 7px; }
+.measurements { padding: 10px 16px 7px 10px; }
 .measurement {
   display: grid;
-  grid-template-columns: 2em minmax(0, 1fr) 4.1em;
+  grid-template-columns: 3.03em minmax(0, 1fr) 3.75em;
   align-items: center;
-  gap: clamp(6px, 1vw, 16px);
-  min-block-size: 34px;
-  padding-inline: 2px;
-  font-size: clamp(0.83rem, 1vw, 0.98rem);
+  gap: 9px;
+  min-block-size: var(--measure-row);
+  font-size: clamp(0.91rem, 1.32vw, 1.3rem);
 }
 .measurement label { color: var(--ink); }
 .measurement output {
@@ -218,54 +237,66 @@ h1 {
   accent-color: var(--accent);
 }
 .measurement input::-webkit-slider-runnable-track {
-  height: 2px;
+  height: 1px;
   background: linear-gradient(to right, var(--accent) var(--progress, 0%), var(--border) var(--progress, 0%));
 }
 .measurement input::-webkit-slider-thumb {
   appearance: none;
-  margin-block-start: -6px;
-  inline-size: 14px;
-  block-size: 14px;
+  margin-block-start: -5.5px;
+  inline-size: 12px;
+  block-size: 12px;
   border: 0;
   border-radius: 50%;
   background: var(--accent);
 }
-.measurement input::-moz-range-track { height: 2px; background: var(--border); }
-.measurement input::-moz-range-progress { height: 2px; background: var(--accent); }
-.measurement input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--accent); }
+.measurement input::-moz-range-track { height: 1px; background: var(--border); }
+.measurement input::-moz-range-progress { height: 1px; background: var(--accent); }
+.measurement input::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--accent); }
 
 .gallery {
   isolation: isolate;
   position: relative;
   min-inline-size: 0;
-  border-inline-start: var(--line) solid var(--border);
-  padding-inline-start: clamp(12px, 1.8vw, 32px);
+  border-inline-start: var(--line) solid var(--divider);
+  padding-inline: clamp(12px, 1.63vw, 30px) 6px;
 }
 .rack { position: relative; }
 .rack h2 {
   display: flex;
   align-items: center;
   color: var(--ink);
-  font-size: clamp(1.06rem, 1.55vw, 1.37rem);
-  font-weight: 500;
+  padding-block-start: clamp(5px, 1.42svh, 16px);
+  padding-inline-start: 4px;
+  font-size: clamp(1.16rem, 1.88vw, 1.94rem);
+  font-weight: 600;
+}
+.rack-trousers h2 {
+  min-block-size: clamp(52px, 7.9svh, 91px);
+  padding-block-start: clamp(10px, 2.35svh, 26px);
 }
 .garment-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 8px 0 0;
-  gap: 4px;
+  padding: clamp(8px, 1.46svh, 17px) 0 0;
+  gap: clamp(6px, 1.27svh, 15px) 4px;
   margin: 0;
   list-style: none;
 }
-.rack-trousers .garment-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rack-trousers .garment-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block-start: clamp(14px, 2.34svh, 27px);
+}
 .wardrobe-item {
   display: grid;
   position: relative;
   place-items: center;
   min-inline-size: 0;
-  block-size: calc(var(--top-size) + 21px);
+  block-size: calc(var(--top-size) + 12px);
 }
-.rack-trousers .wardrobe-item { block-size: calc(var(--pants-size) + 18px); align-items: start; padding-block-start: 9px; }
+.rack-trousers .wardrobe-item {
+  block-size: var(--pants-size);
+  align-items: start;
+}
 .garment {
   position: relative;
   z-index: 1;
@@ -283,7 +314,7 @@ h1 {
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.rack-trousers .garment { inline-size: min(90%, calc(var(--pants-size) * var(--ratio))); }
+.rack-trousers .garment { inline-size: min(94%, calc(var(--pants-size) * var(--ratio))); }
 .garment.is-dragging { cursor: grabbing; }
 .garment-art {
   display: block;
@@ -292,7 +323,7 @@ h1 {
   transform-origin: 50% var(--pin-y);
   transform: perspective(var(--focal, 640px)) rotateY(var(--yaw, var(--rest-yaw)))
     skewX(var(--sway, 0deg)) scaleY(var(--stretch, 1));
-  filter: drop-shadow(5px 7px 6px var(--art-shadow));
+  filter: drop-shadow(2px 3px 3px var(--art-shadow));
 }
 .garment.is-rendered .garment-art { opacity: 0; }
 .cloth-surface {
@@ -302,7 +333,7 @@ h1 {
   inline-size: 103%;
   block-size: 103%;
   pointer-events: none;
-  filter: drop-shadow(5px 7px 6px var(--art-shadow));
+  filter: drop-shadow(2px 3px 3px var(--art-shadow));
 }
 .cloth-surface.is-unavailable { visibility: hidden; }
 
@@ -348,27 +379,48 @@ h1 {
 }
 
 @media (max-width: 900px) {
-  :root { --stage-size: clamp(240px, 53vw, 490px); --top-size: clamp(66px, 18vw, 146px); --pants-size: clamp(95px, 26vw, 190px); }
-  .workbench { grid-template-columns: minmax(0, 1fr); }
+  :root {
+    --stage-size: clamp(240px, 53vw, 490px);
+    --top-size: clamp(66px, 18vw, 146px);
+    --pants-size: clamp(95px, 26vw, 190px);
+  }
+  .workbench { grid-template-columns: minmax(0, 1fr); min-block-size: 0; }
   .model-card:last-child { padding-inline-end: 0; }
   .gallery {
     border-inline-start: 0;
-    border-block-start: var(--line) solid var(--border);
-    padding-inline-start: 0;
+    border-block-start: var(--line) solid var(--divider);
+    padding-inline: 0;
     margin-block-start: 10px;
   }
   .garment-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .wardrobe-item { block-size: calc(var(--top-size) + 10px); }
+  .rack-trousers h2 { padding-block-start: 12px; }
 }
 
 @media (max-width: 500px) {
-  :root { --gutter: 13px; --stage-size: clamp(223px, 60vw, 305px); }
-  .studio-header { min-block-size: 63px; }
-  .model-toolbar, .rack h2 { min-block-size: 44px; }
-  .model-select { gap: 7px; }
-  .model-select::before { inline-size: 7px; block-size: 7px; }
-  .measurements { padding-block: 4px; }
-  .measurement { min-block-size: 31px; gap: 5px; }
+  :root {
+    --gutter: 13px;
+    --header-h: 62px;
+    --toolbar-h: 44px;
+    --stage-size: clamp(223px, 60vw, 305px);
+    --measure-row: 31px;
+  }
+  .studio-header { padding-inline: 0; }
+  .return { inline-size: 38px; }
+  .model-card { padding-inline-start: 8px; }
+  .model-card:first-child { padding-inline: 0 8px; }
+  .model-toolbar, .rack h2 { padding-block-start: 3px; }
+  .rack-trousers h2 { min-block-size: 42px; }
+  .model-select { gap: 7px; padding-inline: 2px; }
+  .is-active .model-select::before { inline-size: 8px; block-size: 8px; }
+  .reset-outfit { inline-size: 32px; margin-inline-end: 0; }
+  .reset-mark { inline-size: 16px; block-size: 16px; }
+  .measurements { padding: 4px 1px; }
+  .measurement {
+    grid-template-columns: 2.05em minmax(0, 1fr) 3.45em;
+    gap: 5px;
+    font-size: clamp(0.75rem, 3.22vw, 0.9rem);
+  }
   .measurement input { block-size: 30px; }
 }
 

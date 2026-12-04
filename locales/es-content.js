@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/mira-bento/": {
+    "title": "Mira Okafor",
+    "kind": "Portafolio bento interactivo",
+    "line": "Explora dos casos de diseño y escucha una melodía sintetizada en directo.",
+    "lead": "Réplica del ejemplo público de Feishu «068-bento-portfolio». Las doce tarjetas de Mira Okafor, diseñadora de producto ficticia, incluyen los casos de Tandem y Fieldnote, un reloj de Lisboa y un cartel que puedes volver a generar. El archivo HTML funciona sin conexión.",
+    "tags": [
+      "Cuadrícula bento",
+      "Diseño de producto",
+      "HTML en un archivo"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/jelly-clothesline/": {
     "title": "Tendedero de gelatina",
     "kind": "Probador de prendas de gelatina",

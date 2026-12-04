@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/mira-bento/": {
+    "title": "Mira Okafor",
+    "kind": "인터랙티브 벤토 포트폴리오",
+    "line": "두 가지 디자인 사례를 살펴보고 실시간으로 합성한 음악을 들어보세요.",
+    "lead": "Feishu의 공개 예제 ‘068-bento-portfolio’를 재현했습니다. 가상의 제품 디자이너 Mira Okafor의 열두 개 타일에는 Tandem과 Fieldnote 사례 연구, 리스본 시계, 새로 생성할 수 있는 포스터가 담겨 있습니다. HTML 파일을 내려받으면 오프라인에서도 이용할 수 있습니다.",
+    "tags": [
+      "벤토 그리드",
+      "제품 디자인",
+      "단일 HTML 파일"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/jelly-clothesline/": {
     "title": "젤리 빨랫줄",
     "kind": "젤리 의상 피팅 스튜디오",

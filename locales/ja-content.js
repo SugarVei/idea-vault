@@ -1,6 +1,18 @@
 const pelicanPrompt = '新しいモデルが出るたびに、みんな「自転車に乗るペリカン」を描かせて空間認識力を試しますよね。しかも、たいていは HTML と SVG のアニメーション。正直、もう見飽きました。だからこそ、今まででいちばん複雑で、細かくて、美しい「自転車に乗るペリカン」のアニメーションを作ってください。技術は何を使っても構いません。急ぎませんから、丸一日かけて描いてもいいですよ。';
 
 export const projects = {
+  "https://works.sugarv.mom/mira-bento/": {
+    "title": "Mira Okafor",
+    "kind": "操作できるBentoポートフォリオ",
+    "line": "2つのデザイン事例を開いたら、その場で合成される音楽も聴いてみてください。",
+    "lead": "Feishuの公開サンプル「068-bento-portfolio」を再現しました。架空のプロダクトデザイナー、Mira Okaforの12枚のカードには、TandemとFieldnoteの制作事例、リスボンの時計、絵柄を変えられる生成ポスターが並びます。HTMLファイルをダウンロードすればオフラインでも楽しめます。",
+    "tags": [
+      "Bentoグリッド",
+      "プロダクトデザイン",
+      "単一HTMLファイル"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/jelly-clothesline/": {
     "title": "ゼリーの物干し",
     "kind": "ゼリー衣服の試着スタジオ",

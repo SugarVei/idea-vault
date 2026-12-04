@@ -1,5 +1,40 @@
 [
   {
+    "sort": -6,
+    "published": true,
+    "published_at": "2026-12-04",
+    "category": "2d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#c3f53c",
+    "url": "https://works.sugarv.mom/mira-bento/",
+    "repo": "https://works.sugarv.mom/mira-bento/source/",
+    "images": [
+      "assets/mira-bento-cover.webp"
+    ],
+    "title_zh": "Mira Okafor",
+    "title_en": "Mira Okafor",
+    "kind_zh": "Bento 交互作品集",
+    "kind_en": "Interactive bento portfolio",
+    "line_zh": "打开两份设计案例，再听一段现场合成的旋律。",
+    "line_en": "Explore two design case studies and play a live synth sketch.",
+    "lead_zh": "本页复刻自飞书公开示例「068-bento-portfolio」。虚构产品设计师 Mira Okafor 的十二张卡片里，藏着两份案例、里斯本时钟和一张可以重新生成的海报。下载 HTML 即可离线体验。",
+    "lead_en": "A replica of the public Feishu example “068-bento-portfolio.” Fictional product designer Mira Okafor’s twelve tiles include the Tandem and Fieldnote case studies, a Lisbon clock, and a poster you can regenerate. The HTML download works offline.",
+    "tags_zh": [
+      "Bento 网格",
+      "产品设计",
+      "单文件 HTML"
+    ],
+    "tags_en": [
+      "Bento grid",
+      "Product design",
+      "Single-file HTML"
+    ],
+    "facts": [],
+    "tech": "HTML · CSS · JavaScript · Web Audio",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -5,
     "published": true,
     "published_at": "2026-12-03",

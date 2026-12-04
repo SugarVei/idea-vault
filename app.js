@@ -4,7 +4,7 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=5';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=6';
-import { CompactGallery } from './compact-gallery.js?v=12';
+import { CompactGallery } from './compact-gallery.js?v=13';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
 import ko from './locales/ko-ui.js?v=fruit-jelly';
@@ -157,9 +157,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=jelly-fitting'),
-  ja: () => import('./locales/ja-content.js?v=jelly-fitting'),
-  es: () => import('./locales/es-content.js?v=jelly-fitting')
+  ko: () => import('./locales/ko-content.js?v=mira-bento'),
+  ja: () => import('./locales/ja-content.js?v=mira-bento'),
+  es: () => import('./locales/es-content.js?v=mira-bento')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -192,6 +192,7 @@ function pick(idea, field) {
 
 /* ---------------- 数据 ---------------- */
 
+const MIRA_BENTO_URL = 'https://works.sugarv.mom/mira-bento/';
 const JELLY_CLOTHESLINE_URL = 'https://works.sugarv.mom/jelly-clothesline/';
 const FRUIT_JELLY_URL = 'https://works.sugarv.mom/fruit-jelly/';
 const IPHONE_PRODUCT_URL = 'https://works.sugarv.mom/iphone-18-pro-design-system/';
@@ -202,8 +203,12 @@ const PROCEDURAL_BUILDINGS_URL = 'https://sugarvei.github.io/procedural-building
 const PUNCH_DRIVE_URL = 'https://works.sugarv.mom/sumo-cars/';
 const STILLROOM_URL = 'https://stillroom-studio-1.vercel.app/';
 const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
-const GRID_COVER_URLS = new Set([JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
-const SEED_PROJECT_URLS = [JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
+const GRID_COVER_URLS = new Set([MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
+const SEED_PROJECT_URLS = [MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
+const HTML_DOWNLOADS = new Map([
+  [MIRA_BENTO_URL, { path: './mira-bento/index.html', name: 'mira-okafor.html' }],
+  [FRUIT_JELLY_URL, { path: './fruit-jelly/fruit-jelly.html', name: 'fruit-jelly.html' }]
+]);
 const PUNCH_DRIVE_DEFAULTS = {
   repo: 'https://github.com/SugarVei/sumo-cars',
   images: ['assets/punch-drive-menu.webp', 'assets/punch-drive-garage.webp', 'assets/punch-drive-sumo.webp', 'assets/punch-drive-race.webp']
@@ -241,7 +246,7 @@ let tutorials = {};
 fetch('data/tutorials.json').then(r => r.ok ? r.json() : {}).then(d => { tutorials = d || {}; }).catch(() => {});
 
 async function loadSeed() {
-  try { return await (await fetch('data/seed.json?v=jelly-fitting')).json(); } catch { return []; }
+  try { return await (await fetch('data/seed.json?v=mira-bento')).json(); } catch { return []; }
 }
 
 async function refreshAuth(session) {
@@ -935,6 +940,7 @@ memoryAccess.addEventListener('close', () => {
 });
 
 function showSheet(idea, origin) {
+  const htmlDownload = HTML_DOWNLOADS.get(idea.url);
   grid.querySelectorAll('video').forEach(video => video.pause());
   const s = t();
   const title = pick(idea, 'title');
@@ -964,7 +970,7 @@ function showSheet(idea, origin) {
       ${meta.length ? `<dl class="meta">${meta.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
       <div class="actions">
         ${isHttp(idea.url) ? `<a class="btn primary" href="${esc(idea.url)}" target="_blank" rel="noopener">${video ? s.openVideo : ['other', 'factory'].includes(idea.category) ? s.openResource : s.open} ↗</a>` : ''}
-        ${idea.url === FRUIT_JELLY_URL ? `<a class="btn ghost" href="./fruit-jelly/fruit-jelly.html" download="fruit-jelly.html">${s.downloadHtml}</a>` : ''}
+        ${htmlDownload ? `<a class="btn ghost" href="${htmlDownload.path}" download="${htmlDownload.name}">${s.downloadHtml}</a>` : ''}
         ${isHttp(idea.repo) ? `<a class="btn ghost" href="${esc(idea.repo)}" target="_blank" rel="noopener">${s.source} ↗</a>` : ''}
         ${tutorials[idea.url] ? `<button type="button" class="btn ghost" data-tutorial>${s.tutorial}</button>` : ''}
         ${state.isAdmin && idea.id ? `<span class="admin-actions"><button type="button" class="btn ghost" data-edit>${s.edit}</button><button type="button" class="btn danger" data-delete>${s.remove}</button></span>` : ''}

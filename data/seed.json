@@ -14,24 +14,24 @@
     ],
     "title_zh": "晾晒实验",
     "title_en": "Jelly Clothesline",
-    "kind_zh": "果冻衣物互动展",
-    "kind_en": "Interactive jelly garment exhibit",
-    "line_zh": "拽一拽衣摆，看果冻衣物在晾衣绳上回弹。",
-    "line_en": "Tug a hem and watch the jelly garment spring back on the line.",
-    "lead_zh": "以 Hangline 的挂衣展示为灵感，上排挂四件上衣，下排挂四条裤子。拖动衣物可以看它变形回弹，点开大图可以细看缝线、褶皱和透光的小气泡。",
-    "lead_en": "Inspired by Hangline’s hanging display, four tops and four pairs of trousers share two lines. Drag a garment to stretch it and watch it spring back, or open a close-up to see the stitching, folds, and tiny bubbles.",
+    "kind_zh": "果冻衣物试穿",
+    "kind_en": "Jelly garment fitting studio",
+    "line_zh": "给两位可调体型的模特搭配果冻衣物。",
+    "line_en": "Style two adjustable mannequins with fruit jelly garments.",
+    "lead_zh": "右侧衣柜收着四件上衣和四条裤子。把衣物拖到任意模特身上，或选中模特后点按试穿。两位模特的身高、体重和搭配都可独立调整。",
+    "lead_en": "Choose from four tops and four pairs of trousers. Drag garments onto either mannequin, or select a mannequin and tap a piece to try it on. Height, weight, and outfits can be adjusted independently.",
     "tags_zh": [
-      "WebGL 形变",
-      "果冻材质",
-      "触控互动"
+      "拖放试穿",
+      "体型调整",
+      "果冻材质"
     ],
     "tags_en": [
-      "WebGL deformation",
-      "Jelly material",
-      "Touch interaction"
+      "Drag-and-drop fitting",
+      "Adjustable proportions",
+      "Jelly material"
     ],
     "facts": [],
-    "tech": "WebGL · HTML · CSS · JavaScript",
+    "tech": "WebGL · Canvas · JavaScript",
     "host": "GitHub Pages"
   },
   {

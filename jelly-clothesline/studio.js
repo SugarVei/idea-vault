@@ -5,10 +5,8 @@ const canvas = document.querySelector('.cloth-surface');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const pointerCanHover = matchMedia('(any-hover: hover)');
 const detail = document.querySelector('.inspection');
-const detailImage = detail.querySelector('.inspection-art');
-const detailName = detail.querySelector('figcaption');
-const previous = detail.querySelector('.previous');
-const next = detail.querySelector('.next');
+const detailImage = detail?.querySelector('.inspection-art');
+const detailName = detail?.querySelector('figcaption');
 
 const axis = () => ({ x: 0, y: 0 });
 const fraction = (element, name) => parseFloat(element.style.getPropertyValue(name)) / 100;
@@ -33,8 +31,7 @@ const garments = [...gallery.querySelectorAll('.garment')].map(button => {
     velocity: axis(),
     box: null,
     model: null,
-    pointer: null,
-    dragged: false,
+    suppressClick: false,
   };
 });
 
@@ -44,6 +41,7 @@ let frame = 0;
 let lastTime = null;
 let activeIndex = 0;
 let detailTrigger = null;
+let pressState = null;
 
 if (window !== window.top) document.querySelector('.return').hidden = true;
 
@@ -118,7 +116,7 @@ function advance(garment, { cosine, sine, decay }) {
 }
 
 function advanceTurn(garment, elapsed) {
-  const facing = garment.hovered || garment.pointer || garment.button.matches(':focus-visible');
+  const facing = garment.hovered || pressState?.garment === garment || garment.button.matches(':focus-visible');
   const target = facing ? 0 : garment.restYaw;
   const gap = garment.yaw - target;
   if (motion.matches || (Math.abs(gap) < 0.0008 && Math.abs(garment.turnVelocity) < 0.01)) {
@@ -165,7 +163,7 @@ function paint(time) {
     sine: Math.sin(frequency * elapsed),
     decay: Math.exp(-damping * elapsed),
   };
-  let moving = false;
+  let moving = scrollDuringDrag(elapsed);
   for (const garment of garments) {
     const previousYaw = garment.yaw;
     if (advanceTurn(garment, elapsed)) moving = true;
@@ -183,20 +181,88 @@ function paint(time) {
   if (moving) requestFrame();
 }
 
+function emitFitting(type, garment, extra = {}) {
+  garment.button.dispatchEvent(new CustomEvent('fitting:' + type, {
+    bubbles: true,
+    detail: { garment: garment.button, ...extra },
+  }));
+}
+
+function modelAt(x, y) {
+  const target = document.elementFromPoint(x, y)?.closest('.model-stage[data-model]');
+  return target?.getAttribute('aria-disabled') === 'true' ? null : target;
+}
+
+function updateDropTarget(state) {
+  const target = modelAt(state.clientX, state.clientY);
+  if (target === state.dropTarget) return;
+  state.dropTarget?.classList.remove('is-drop-target');
+  target?.classList.add('is-drop-target');
+  state.dropTarget = target;
+}
+
+function startDrag(state) {
+  const { garment, width, height } = state;
+  const ghost = new Image();
+  ghost.src = garment.image.currentSrc || garment.image.src;
+  ghost.alt = '';
+  ghost.draggable = false;
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.className = 'fitting-ghost';
+
+  const limit = Math.min(200, window.innerWidth * 0.35, Math.max(105, Math.max(width, height) * 1.36));
+  const scale = limit / Math.max(width, height);
+  ghost.style.width = width * scale + 'px';
+  ghost.style.height = height * scale + 'px';
+
+  garment.suppressClick = true;
+  garment.button.classList.add('is-dragging');
+  state.ghost = ghost;
+}
+
+function moveDrag(state, x, y) {
+  state.clientX = x;
+  state.clientY = y;
+  state.ghost.style.left = x + 'px';
+  state.ghost.style.top = y + 'px';
+  if (!state.ghost.isConnected) document.body.append(state.ghost);
+  updateDropTarget(state);
+}
+
+function scrollDuringDrag(elapsed) {
+  const state = pressState;
+  if (!state?.ghost || state.dropTarget) return false;
+
+  const viewport = window.innerHeight;
+  const edge = Math.min(80, viewport * 0.15);
+  const y = state.clientY;
+  const impulse = clamp((y - viewport + edge) / edge, 0, 1) - clamp((edge - y) / edge, 0, 1);
+  const scroll = document.scrollingElement;
+  const canScroll = impulse < 0 ? scroll.scrollTop > 0 : scroll.scrollTop + viewport < scroll.scrollHeight - 1;
+  if (!impulse || !canScroll) return false;
+
+  window.scrollBy({ top: impulse * Math.min(elapsed, 0.032) * 620, behavior: 'instant' });
+  updateDropTarget(state);
+  return true;
+}
+
 function follow(garment, event) {
-  if (motion.matches) return;
-  const pointer = garment.pointer;
-  if (pointer?.id === event.pointerId) {
-    const dx = event.clientX - pointer.x;
-    const dy = event.clientY - pointer.y;
-    if (!garment.dragged && Math.hypot(dx, dy) < 6) return;
-    garment.dragged = true;
-    garment.button.classList.add('is-dragging');
-    const xLimit = Math.min(pointer.width * 0.41, 75);
-    const yLimit = Math.min(pointer.height * 0.23, 52);
-    garment.target.x = clamp(dx, -xLimit, xLimit);
-    garment.target.y = clamp(dy, -yLimit, yLimit);
-  } else if (!pointer && event.pointerType !== 'touch' && pointerCanHover.matches) {
+  const state = pressState;
+  if (state?.garment === garment && state.id === event.pointerId) {
+    const dx = event.clientX - state.x;
+    const dy = event.clientY - state.y;
+    if (!state.ghost) {
+      if (Math.hypot(dx, dy) < 6) return;
+      startDrag(state);
+    }
+    moveDrag(state, event.clientX, event.clientY);
+    if (!motion.matches) {
+      const xLimit = Math.min(state.width * 0.41, 75);
+      const yLimit = Math.min(state.height * 0.23, 52);
+      garment.target.x = clamp(dx, -xLimit, xLimit);
+      garment.target.y = clamp(dy, -yLimit, yLimit);
+    }
+  } else if (!state && !motion.matches && event.pointerType !== 'touch' && pointerCanHover.matches) {
     const box = garment.button.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width;
     const y = (event.clientY - box.top) / box.height;
@@ -211,24 +277,48 @@ function follow(garment, event) {
 }
 
 function press(garment, event) {
-  if (!event.isPrimary || event.button !== 0) return;
-  garment.dragged = false;
-  if (motion.matches) return;
+  if (!event.isPrimary || event.button !== 0 || pressState) return;
   const box = garment.button.getBoundingClientRect();
-  garment.pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, width: box.width, height: box.height };
+  pressState = { garment, id: event.pointerId, x: event.clientX, y: event.clientY, width: box.width, height: box.height };
+  garment.suppressClick = false;
   garment.grab.x = clamp((event.clientX - box.left) / box.width, 0, 1);
   garment.grab.y = clamp((event.clientY - box.top) / box.height, 0, 1);
   garment.button.setPointerCapture(event.pointerId);
   requestFrame();
 }
 
-function release(garment, event) {
-  if (garment.pointer?.id !== event.pointerId) return false;
-  garment.pointer = null;
+function clearPress() {
+  const state = pressState;
+  if (!state) return null;
+  const { garment, id, ghost, dropTarget } = state;
+  pressState = null;
   garment.button.classList.remove('is-dragging');
+  garment.hovered = pointerCanHover.matches && garment.button.matches(':hover');
   clearPull(garment);
+  ghost?.remove();
+  dropTarget?.classList.remove('is-drop-target');
+  if (garment.button.hasPointerCapture(id)) garment.button.releasePointerCapture(id);
   requestFrame();
-  return true;
+  return state;
+}
+
+function cancelPress(garment, event) {
+  if (pressState?.garment !== garment || pressState.id !== event.pointerId) return;
+  garment.suppressClick = true;
+  clearPress();
+}
+
+function release(garment, event) {
+  if (pressState?.garment !== garment || pressState.id !== event.pointerId) return;
+  const state = clearPress();
+  if (state.ghost) {
+    const target = modelAt(event.clientX, event.clientY);
+    if (target) emitFitting('drop', garment, { model: target.dataset.model });
+  } else if (event.pointerType === 'touch') {
+    // A tap following a drag does not always produce a click on touch browsers.
+    garment.suppressClick = true;
+    emitFitting('pick', garment);
+  }
 }
 
 function selectGarment(index) {
@@ -239,14 +329,14 @@ function selectGarment(index) {
   detail.style.setProperty('--tint', button.dataset.tint);
 }
 
-function showGarment(index) {
-  if (detail.open) return;
-  detailTrigger = garments[index].button;
+function showGarment(index, trigger) {
+  if (!detail || detail.open) return;
+  detailTrigger = trigger ?? garments[index].button;
   selectGarment(index);
   detail.showModal();
 }
 
-for (const [index, garment] of garments.entries()) {
+for (const garment of garments) {
   const { button, image } = garment;
   image.addEventListener('load', () => {
     markModel(garment);
@@ -264,37 +354,52 @@ for (const [index, garment] of garments.entries()) {
   });
   button.addEventListener('pointerleave', () => {
     garment.hovered = false;
-    if (!garment.pointer) clearPull(garment);
+    if (pressState?.garment !== garment) clearPull(garment);
     requestFrame();
   });
   button.addEventListener('focus', requestFrame);
   button.addEventListener('blur', requestFrame);
-  button.addEventListener('pointerup', event => {
-    const wasPressed = release(garment, event);
-    if (wasPressed && event.pointerType === 'touch' && !garment.dragged) {
-      // Some mobile browsers suppress the click immediately following a drag.
-      requestAnimationFrame(() => showGarment(index));
-    }
+  button.addEventListener('pointerup', event => release(garment, event));
+  button.addEventListener('pointercancel', event => cancelPress(garment, event));
+  button.addEventListener('lostpointercapture', event => cancelPress(garment, event));
+  button.addEventListener('contextmenu', event => {
+    if (pressState?.garment === garment) event.preventDefault();
   });
-  button.addEventListener('pointercancel', event => release(garment, event));
-  button.addEventListener('lostpointercapture', event => release(garment, event));
   button.addEventListener('click', event => {
-    if (!garment.dragged || event.detail === 0) showGarment(index);
+    const keyboardOrProgrammatic = event.detail === 0 && !event.pointerType;
+    if (!garment.suppressClick || keyboardOrProgrammatic) emitFitting('pick', garment);
   });
 }
 
-detail.querySelector('.close').addEventListener('click', () => detail.close());
-previous.addEventListener('click', () => selectGarment(activeIndex - 1));
-next.addEventListener('click', () => selectGarment(activeIndex + 1));
-detail.addEventListener('keydown', event => {
+document.addEventListener('fitting:inspect', event => {
+  const index = garments.findIndex(garment => garment.button === event.detail?.garment);
+  if (index >= 0) showGarment(index, event.detail.trigger);
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !pressState) return;
+  pressState.garment.suppressClick = true;
+  clearPress();
+  event.preventDefault();
+});
+window.addEventListener('blur', () => {
+  if (!pressState) return;
+  pressState.garment.suppressClick = true;
+  clearPress();
+});
+
+detail?.querySelector('.close')?.addEventListener('click', () => detail.close());
+detail?.querySelector('.previous')?.addEventListener('click', () => selectGarment(activeIndex - 1));
+detail?.querySelector('.next')?.addEventListener('click', () => selectGarment(activeIndex + 1));
+detail?.addEventListener('keydown', event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
   selectGarment(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
 });
-detail.addEventListener('click', event => {
+detail?.addEventListener('click', event => {
   if (event.target === detail) detail.close();
 });
-detail.addEventListener('close', () => detailTrigger?.focus({ preventScroll: true }));
+detail?.addEventListener('close', () => detailTrigger?.focus({ preventScroll: true }));
 
 canvas.addEventListener('webglcontextlost', event => {
   event.preventDefault();

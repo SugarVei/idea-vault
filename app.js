@@ -4,7 +4,7 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=5';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=6';
-import { CompactGallery } from './compact-gallery.js?v=11';
+import { CompactGallery } from './compact-gallery.js?v=12';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
 import ko from './locales/ko-ui.js?v=fruit-jelly';
@@ -157,9 +157,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=jelly-clothesline'),
-  ja: () => import('./locales/ja-content.js?v=jelly-clothesline'),
-  es: () => import('./locales/es-content.js?v=jelly-clothesline')
+  ko: () => import('./locales/ko-content.js?v=jelly-fitting'),
+  ja: () => import('./locales/ja-content.js?v=jelly-fitting'),
+  es: () => import('./locales/es-content.js?v=jelly-fitting')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -241,7 +241,7 @@ let tutorials = {};
 fetch('data/tutorials.json').then(r => r.ok ? r.json() : {}).then(d => { tutorials = d || {}; }).catch(() => {});
 
 async function loadSeed() {
-  try { return await (await fetch('data/seed.json?v=jelly-clothesline')).json(); } catch { return []; }
+  try { return await (await fetch('data/seed.json?v=jelly-fitting')).json(); } catch { return []; }
 }
 
 async function refreshAuth(session) {

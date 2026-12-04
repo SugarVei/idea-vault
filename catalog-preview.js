@@ -8,15 +8,17 @@ function sameOriginClip(source) {
   } catch { return ''; }
 }
 
-export function enhanceCatalogPreview(sheet, { motionSrc, type, previewLabel } = {}) {
+export function enhanceCatalogPreview(sheet, options) {
   activePreviews.get(sheet)?.();
-  if (!sheet?.open || !document.body.classList.contains('catalog-mode')) return;
+  if (!sheet?.open || !options) return;
+  const { motionSrc, type, previewLabel } = options;
   const gallery = sheet.querySelector('.gallery');
   const main = gallery?.querySelector('.main');
   const info = sheet.querySelector('.info');
   const close = info?.querySelector('.close');
   if (!main || !close) return;
 
+  sheet.classList.add('is-catalog-preview');
   const controller = new AbortController();
   const { signal } = controller;
   const toolbar = document.createElement('div');
@@ -99,12 +101,9 @@ export function enhanceCatalogPreview(sheet, { motionSrc, type, previewLabel } =
     displayClip(true, !reducedMotion.matches && !navigator.connection?.saveData);
   }
 
-  const observer = new MutationObserver(() => {
-    if (!document.body.classList.contains('catalog-mode')) cleanup();
-  });
   function cleanup() {
     controller.abort();
-    observer.disconnect();
+    sheet.classList.remove('is-catalog-preview');
     if (video) {
       video.pause();
       video.removeAttribute('src');
@@ -127,6 +126,5 @@ export function enhanceCatalogPreview(sheet, { motionSrc, type, previewLabel } =
     activePreviews.delete(sheet);
   }
   sheet.addEventListener('close', () => { if (!sheet.open) cleanup(); }, { signal });
-  observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   activePreviews.set(sheet, cleanup);
 }

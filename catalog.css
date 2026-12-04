@@ -68,7 +68,6 @@
 .catalog-motion { display: grid; place-items: center; width: 40px; height: 40px; color: var(--catalog-muted); }
 .catalog-motion svg { width: 17px; }
 .catalog-mode .gallery-toolbar { padding-bottom: 0; margin: 0 0 24px; align-items: center; }
-.catalog-mode .gallery-view-tools { gap: 0; }
 .catalog-mode .gallery-view-tools .count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .catalog-mode .chips { gap: 8px; }
 .catalog-mode .chip {
@@ -76,20 +75,6 @@
   border: 1px solid var(--catalog-line);
   background: transparent; height: 34px;
 }
-.catalog-mode .view-switch { padding: 2px; border: 1px solid var(--catalog-line); background: transparent; box-shadow: none; }
-.catalog-mode .view-switch-button { width: 32px; height: 30px; color: var(--catalog-muted); }
-.catalog-mode .view-switch-button[aria-pressed=true] { color: var(--catalog-type); background: var(--catalog-panel); }
-.catalog-mode .view-switch-button > span, .catalog-mode .view-switch-button[aria-pressed=true] > span {
-  width: 16px; height: 16px; background: currentColor; box-shadow: none; border-radius: 0; color: inherit;
-  -webkit-mask: var(--view-symbol) center / 16px no-repeat; mask: var(--view-symbol) center / 16px no-repeat;
-}
-.catalog-mode .view-switch-button svg { display: none; }
-.catalog-mode [data-view-mode=grid] { --view-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.3'%3E%3Crect x='2' y='2' width='5' height='5' rx='1'/%3E%3Crect x='9' y='2' width='5' height='5' rx='1'/%3E%3Crect x='2' y='9' width='5' height='5' rx='1'/%3E%3Crect x='9' y='9' width='5' height='5' rx='1'/%3E%3C/svg%3E"); }
-.catalog-mode [data-view-mode=panorama] { --view-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.3'%3E%3Cpath d='M1.5 3Q8 6.5 14.5 3v10Q8 9.5 1.5 13z'/%3E%3C/svg%3E"); }
-.catalog-mode [data-view-mode=arc] { --view-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.3'%3E%3Cpath d='m1 5 3-1v8l-3 1zm14 0-3-1v8l3 1z'/%3E%3Crect x='6' y='2.5' width='4' height='9' rx='.6'/%3E%3C/svg%3E"); }
-.catalog-mode [data-view-mode=dissolve] { --view-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h5v12H2z M9 2h2v2H9zm3 3h2v2h-2zM9 7h2v2H9zm4 3h2v2h-2zm-4 2h2v2H9z'/%3E%3C/svg%3E"); }
-.catalog-mode [data-view-mode=compact] { --view-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h3v3H2zm4.5 0h3v3h-3zM11 2h3v3h-3zM2 6.5h3v3H2zm4.5 0h3v3h-3zm4.5 0h3v3h-3zM2 11h3v3H2zm4.5 0h3v3h-3zm4.5 0h3v3h-3z'/%3E%3C/svg%3E"); }
-.catalog-mode [data-view-mode=catalog] { --view-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4'%3E%3Crect x='1.5' y='3' width='5.5' height='6.5' rx='1'/%3E%3Crect x='9' y='3' width='5.5' height='6.5' rx='1'/%3E%3Cpath d='M2 12h4.5m3 0H14'/%3E%3C/svg%3E"); }
 .catalog-list { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px 16px; }
 .catalog-card { position: relative; min-width: 0; }
 .catalog-open { display: block; width: 100%; text-align: start; border-radius: 15px; }
@@ -142,9 +127,12 @@
   .catalog-controls { width: 100%; justify-content: space-between; }
   .catalog-mode .gallery-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
   .catalog-mode .gallery-toolbar .chips { flex: 1 1 100%; }
-  .catalog-mode .view-switch-button { width: 34px; }
   .catalog-mode .gallery-view-tools { margin: 0; }
   .catalog-list { gap: 22px 14px; }
+}
+@media (max-width: 360px) {
+  .catalog-mode .topbar { padding-inline: 8px; }
+  .catalog-mode .topbar .brand { font-size: 17px; }
 }
 @media (max-width: 639px) { .catalog-list { grid-template-columns: minmax(0,1fr); } }
 @media (hover:none) { .catalog-save { opacity: .9; width: 36px; height: 36px; } }

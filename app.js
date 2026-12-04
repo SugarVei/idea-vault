@@ -7,8 +7,8 @@ import { DissolveCarousel } from './dissolve-carousel.js?v=6';
 import { CompactGallery } from './compact-gallery.js?v=10';
 import { compactArtwork } from './compact-artwork.js?v=10';
 import { CatalogGallery } from './catalog.js?v=1';
-import { ScreenRoomViewer } from './screen-room-viewer.js?v=1';
-import { enhanceCatalogPreview } from './catalog-preview.js?v=1';
+import { ScreenRoomViewer } from './screen-room-viewer.js?v=2';
+import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
 import ko from './locales/ko-ui.js?v=screen-room';
@@ -330,8 +330,12 @@ function readViewMode() {
 }
 const routeView = () => new URLSearchParams(location.search).get('view');
 const catalogInUrl = () => ['catalog', 'gallery'].includes(routeView());
+function routedViewMode() {
+  if (routeView() === 'gallery' && VIEW_MODES.includes(history.state?.vaultDisplayMode)) return history.state.vaultDisplayMode;
+  return catalogInUrl() ? 'catalog' : readViewMode();
+}
 let openRoomOnLoad = routeView() === 'gallery';
-let viewMode = catalogInUrl() ? 'catalog' : readViewMode();
+let viewMode = routedViewMode();
 let gridPreviewsPending = false;
 const panoramaHost = $('#panorama');
 const arcHost = $('#arc-coverflow');
@@ -367,6 +371,7 @@ let catalogGallery;
 const screenRoomDialog = $('#screen-room');
 const screenRoomEntry = $('#screen-room-entry');
 let screenRoomViewer;
+let roomProjects = [];
 let roomTrigger;
 
 function roomUrl(mode) {
@@ -376,11 +381,15 @@ function roomUrl(mode) {
 }
 
 function openScreenRoom(index, trigger = screenRoomEntry) {
-  if (!screenRoomViewer || screenRoomDialog.open) return;
+  if (!roomProjects.length || screenRoomDialog.open) return;
+  screenRoomViewer ??= new ScreenRoomViewer(screenRoomDialog, { onDetails: galleryActions.onOpen, onExit: exitScreenRoom });
+  screenRoomViewer.setItems(roomProjects, state.lang);
   openRoomOnLoad = false;
   roomTrigger = trigger;
   if (routeView() !== 'gallery') {
-    history.pushState({ ...history.state, vaultScreenRoom: true }, '', roomUrl('gallery'));
+    const originState = { ...history.state, vaultDisplayMode: viewMode };
+    history.replaceState(originState, '');
+    history.pushState({ ...originState, vaultScreenRoom: true }, '', roomUrl('gallery'));
   }
   screenRoomViewer.open(index, trigger);
 }
@@ -402,7 +411,8 @@ screenRoomEntry.addEventListener('click', () => openScreenRoom());
 addEventListener('popstate', () => {
   openRoomOnLoad = routeView() === 'gallery';
   if (!openRoomOnLoad && screenRoomDialog.open) exitScreenRoom();
-  setViewMode(catalogInUrl() ? 'catalog' : readViewMode(), false);
+  const mode = history.state?.vaultDisplayMode;
+  setViewMode(VIEW_MODES.includes(mode) ? mode : routedViewMode(), false);
 });
 const catalogFilms = new Map([
   [DALA_HOMEPAGE_URL, 'catalog-media/dala-homepage.mp4'],
@@ -620,16 +630,14 @@ function syncGalleryViews() {
   const browsingCatalog = viewMode === 'catalog';
   catalogIntro.hidden = !browsingCatalog;
   catalogHost.hidden = !browsingCatalog;
-  screenRoomEntry.hidden = !browsingCatalog;
-  screenRoomEntry.disabled = !items.length;
+  roomProjects = items.map(catalogItem);
+  screenRoomEntry.disabled = !roomProjects.length;
   if (browsingCatalog) {
     catalogGallery ??= new CatalogGallery(catalogHost, { onOpen: openScreenRoom, onBookmark: galleryActions.onBookmark });
-    screenRoomViewer ??= new ScreenRoomViewer(screenRoomDialog, { onDetails: galleryActions.onOpen, onExit: exitScreenRoom });
-    const projects = items.map(catalogItem);
-    catalogGallery.setItems(projects, state.lang);
-    screenRoomViewer.setItems(projects, state.lang);
-    if (openRoomOnLoad && projects.length) openScreenRoom();
+    catalogGallery.setItems(roomProjects, state.lang);
   }
+  if (screenRoomDialog.open) screenRoomViewer.setItems(roomProjects, state.lang);
+  else if (openRoomOnLoad && roomProjects.length) openScreenRoom();
   catalogGallery?.setActive?.(browsingCatalog);
 }
 
@@ -642,7 +650,7 @@ function setViewMode(mode, persist = true) {
     const url = new URL(location.href);
     if (mode === 'catalog') url.searchParams.set('view', 'catalog');
     else if (catalogInUrl()) url.searchParams.delete('view');
-    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    if (url.href !== location.href || history.state?.vaultDisplayMode) history.replaceState({ ...history.state, vaultDisplayMode: mode }, '', url);
   }
   renderTheme();
   if (mode !== 'grid') grid.querySelectorAll('video').forEach(video => video.pause());
@@ -1079,11 +1087,10 @@ function showSheet(idea, origin) {
   sheet.querySelector('[data-delete]')?.addEventListener('click', () => deleteIdea(idea));
   sheet.querySelector('[data-tutorial]')?.addEventListener('click', () => openTutorial(idea.url));
   sheet.showModal();
-  if (viewMode === 'catalog') {
-    enhanceCatalogPreview(sheet, {
-      motionSrc: catalogFilms.get(idea.url) || '', type: pick(idea, 'kind'), previewLabel: s.preview
-    });
-  }
+  const galleryPreview = viewMode === 'catalog' || screenRoomDialog.open;
+  enhanceCatalogPreview(sheet, galleryPreview ? {
+    motionSrc: catalogFilms.get(idea.url) || '', type: pick(idea, 'kind'), previewLabel: s.preview
+  } : null);
   if (origin) {
     const c = origin.getBoundingClientRect();
     sheet.style.transformOrigin = `${c.left + c.width / 2 - sheet.offsetLeft}px ${c.top + c.height / 2 - sheet.offsetTop}px`;
@@ -1519,7 +1526,7 @@ addEventListener('storage', event => {
     renderTheme();
   }
   if (event.key === VIEW_MODE_STORAGE_KEY || event.key === null) {
-    setViewMode(catalogInUrl() ? 'catalog' : readViewMode(), false);
+    setViewMode(routedViewMode(), false);
   }
   if (event.key !== PIN_STORAGE_KEY && event.key !== null) return;
   pins = readPins();

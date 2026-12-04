@@ -9,7 +9,7 @@ const PIXELS_PER_UNIT = STRIP_WIDTH / (SPAN * RADIUS);
 const ROW_HEIGHT = Math.round(COURSE * PIXELS_PER_UNIT);
 const BASE_HEIGHT = Math.round(BASE * PIXELS_PER_UNIT);
 const STRIP_HEIGHT = ROWS * ROW_HEIGHT + BASE_HEIGHT;
-const ROW_OFFSETS = [13, -6, 0, 8, -14, 19, -24];
+const CENTER_ROW = 2;
 
 const wrap = (n, length) => ((n % length) + length) % length;
 
@@ -69,7 +69,7 @@ export function createScreenRoom(canvas, options = {}) {
   const grain = grainPattern(ctx);
   const textures = new Map();
   const strips = new Map();
-  let items = [], order = [], view = {}, frame = 0, destroyed = false, dirty = true;
+  let items = [], view = {}, frame = 0, destroyed = false, dirty = true;
   let lastAngle, lastWidth = 0, lastHeight = 0, lastRatio = 0, camera = null;
 
   function invalidate() {
@@ -108,8 +108,10 @@ export function createScreenRoom(canvas, options = {}) {
   }
 
   function projectIndex(column, row) {
-    const slot = wrap(column + ROW_OFFSETS[row], items.length);
-    return row === 2 ? slot : order[slot];
+    // Spread each row across the collection so neighboring screens show different
+    // projects. The middle row stays aligned with the keyboard navigation order.
+    const offset = Math.round((row - CENTER_ROW) * items.length / ROWS);
+    return wrap(column + offset, items.length);
   }
 
   function columnFor(index) {
@@ -285,13 +287,6 @@ export function createScreenRoom(canvas, options = {}) {
   observer.observe(canvas);
   return { draw, hitTest, setItems(nextItems) {
     items = Array.isArray(nextItems) ? [...nextItems] : [];
-    order = items.map((_, i) => i);
-    let seed = 134923;
-    for (let i = order.length - 1; i > 0; i--) {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      const j = seed % (i + 1);
-      [order[i], order[j]] = [order[j], order[i]];
-    }
     for (const strip of strips.values()) strip.canvas.width = strip.canvas.height = 1;
     strips.clear();
     invalidate();

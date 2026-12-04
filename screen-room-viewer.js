@@ -1,11 +1,18 @@
-import { createScreenRoom } from './screen-room.js';
+import { createScreenRoom } from './screen-room.js?v=2';
 
 const strings = {
-  zh:{room:'环幕展厅',index:'展厅作品',close:'返回作品目录',prev:'上一件作品',next:'下一件作品',enter:'进入作品',details:'作品详情',unlock:'输入密码',pause:'暂停屏幕',play:'播放屏幕',types:{'3d':'3D 作品','2d':'交互网站',video:'影像作品',factory:'工业资源',other:'收藏'}},
-  en:{room:'The screening room',index:'Work index',close:'Back to the catalog',prev:'Previous work',next:'Next work',enter:'Step inside',details:'Project details',unlock:'Enter password',pause:'Pause screen',play:'Play screen',types:{'3d':'3D work','2d':'Interactive site',video:'Film',factory:'Industry',other:'Collection'}},
-  ja:{room:'スクリーン展示室',index:'作品一覧',close:'作品一覧に戻る',prev:'前の作品',next:'次の作品',enter:'作品を開く',details:'作品詳細',unlock:'パスワードを入力',pause:'一時停止',play:'再生',types:{'3d':'3D 作品','2d':'ウェブ作品',video:'映像',factory:'産業資料',other:'コレクション'}},
-  ko:{room:'스크린 전시실',index:'작품 목록',close:'작품 목록으로',prev:'이전 작품',next:'다음 작품',enter:'작품 열기',details:'작품 정보',unlock:'비밀번호 입력',pause:'화면 일시 정지',play:'화면 재생',types:{'3d':'3D 작품','2d':'인터랙티브',video:'영상',factory:'산업 자료',other:'컬렉션'}},
-  es:{room:'Sala de proyección',index:'Índice de obras',close:'Volver al catálogo',prev:'Obra anterior',next:'Obra siguiente',enter:'Abrir proyecto',details:'Ver detalles',unlock:'Introducir contraseña',pause:'Pausar pantalla',play:'Reproducir pantalla',types:{'3d':'Obra 3D','2d':'Web interactiva',video:'Vídeo',factory:'Industria',other:'Colección'}}
+  zh:{room:'环幕展厅',index:'展厅作品',close:'退出展厅',prev:'上一件作品',next:'下一件作品',enter:'进入作品',details:'作品详情',unlock:'输入密码',pause:'暂停屏幕',play:'播放屏幕',types:{'3d':'3D 作品','2d':'交互网站',video:'影像作品',factory:'工业资源',other:'收藏'}},
+  en:{room:'The screening room',index:'Work index',close:'Exit gallery',prev:'Previous work',next:'Next work',enter:'Step inside',details:'Project details',unlock:'Enter password',pause:'Pause screen',play:'Play screen',types:{'3d':'3D work','2d':'Interactive site',video:'Film',factory:'Industry',other:'Collection'}},
+  ja:{room:'スクリーン展示室',index:'作品一覧',close:'展示室を出る',prev:'前の作品',next:'次の作品',enter:'作品を開く',details:'作品詳細',unlock:'パスワードを入力',pause:'一時停止',play:'再生',types:{'3d':'3D 作品','2d':'ウェブ作品',video:'映像',factory:'産業資料',other:'コレクション'}},
+  ko:{room:'스크린 전시실',index:'작품 목록',close:'전시실 나가기',prev:'이전 작품',next:'다음 작품',enter:'작품 열기',details:'작품 정보',unlock:'비밀번호 입력',pause:'화면 일시 정지',play:'화면 재생',types:{'3d':'3D 작품','2d':'인터랙티브',video:'영상',factory:'산업 자료',other:'컬렉션'}},
+  es:{room:'Sala de proyección',index:'Índice de obras',close:'Salir de la sala',prev:'Obra anterior',next:'Obra siguiente',enter:'Abrir proyecto',details:'Ver detalles',unlock:'Introducir contraseña',pause:'Pausar pantalla',play:'Reproducir pantalla',types:{'3d':'Obra 3D','2d':'Web interactiva',video:'Vídeo',factory:'Industria',other:'Colección'}}
+};
+const overviewLabels = {
+  zh: {back:'返回展台总览', choose:'按名称选作品', hint:'点击墙上的屏幕查看作品', left:'向左转', right:'向右转'},
+  en: {back:'Back to the wall', choose:'Choose a work', hint:'Select a screen to view a work', left:'Turn left', right:'Turn right'},
+  ja: {back:'全景に戻る', choose:'名前で作品を選ぶ', hint:'スクリーンを選んで作品を表示', left:'左に回す', right:'右に回す'},
+  ko: {back:'전경으로 돌아가기', choose:'이름으로 작품 선택', hint:'벽면 스크린을 선택해 작품을 보세요', left:'왼쪽으로 회전', right:'오른쪽으로 회전'},
+  es: {back:'Volver al muro', choose:'Elegir una obra', hint:'Selecciona una pantalla para ver la obra', left:'Girar a la izquierda', right:'Girar a la derecha'}
 };
 const symbols = {
   close:'<path d="m6 6 12 12M18 6 6 18"/>', prev:'<path d="m14 6-6 6 6 6"/>',next:'<path d="m10 6 6 6-6 6"/>',
@@ -29,30 +36,31 @@ export class ScreenRoomViewer {
     this.items = [];
     this.angle = 0;
     this.target = 0;
-    this.chosen = 0;
+    this.chosen = -1;
     this.raf = 0;
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
     this.paused = this.reduced.matches || !!navigator.connection?.saveData;
     dialog.classList.add('room-viewer');
     dialog.innerHTML = `
-      <div class="room-stage">
+      <div class="room-stage room-overview">
         <canvas class="room-wall" aria-hidden="true"></canvas>
         <div class="room-optics" aria-hidden="true"></div>
-        <div class="room-projection">
+        <div class="room-projection" hidden>
           <div class="room-picture"><img class="room-poster" alt=""><span class="room-initial" aria-hidden="true"></span></div>
           <a class="room-enter" target="_blank" rel="noopener noreferrer"><span></span>${svg('ext')}</a>
         </div>
         <div class="room-contact" aria-hidden="true"></div>
         <img class="room-visitor" src="room-media/visitor.webp" alt="" draggable="false">
         <div class="room-legibility" aria-hidden="true"></div>
-        <div class="room-top"><span class="room-label"></span><button class="room-close" type="button">${svg('close')}</button></div>
-        <nav class="room-index"></nav>
-        <section class="room-caption" aria-live="polite" aria-atomic="true">
+        <div class="room-top"><button type="button" class="room-back" hidden>${svg('prev')}<span></span></button><span class="room-label" tabindex="-1"></span><button class="room-close" type="button">${svg('close')}</button></div>
+        <nav class="room-index" hidden></nav>
+        <div class="room-browse"><p class="room-hint"></p><select class="room-chooser"></select></div>
+        <section class="room-caption" hidden aria-live="polite" aria-atomic="true">
           <div class="room-sequence"><strong></strong><i aria-hidden="true"></i><span></span></div>
           <h2 class="room-name"></h2><p class="room-subtitle"></p><p class="room-description"></p>
           <button type="button" class="room-details"><span></span>${svg('arrow')}</button>
         </section>
-        <div class="room-steppers"><button type="button" class="room-motion"></button><button type="button" class="room-prev">${svg('prev')}</button><button type="button" class="room-next">${svg('next')}</button></div>
+        <div class="room-steppers"><button type="button" class="room-motion" hidden></button><button type="button" class="room-prev">${svg('prev')}</button><button type="button" class="room-next">${svg('next')}</button></div>
       </div>`;
     this.stage = dialog.querySelector('.room-stage');
     const get = name => this.stage.querySelector('.room-'+name);
@@ -62,6 +70,16 @@ export class ScreenRoomViewer {
     this.name.tabIndex=-1;
     this.subtitle=get('subtitle'); this.desc=get('description'); this.index=get('index');
     this.details=get('details'); this.closeBtn=get('close'); this.prev=get('prev'); this.next=get('next'); this.motion=get('motion');
+    this.back = get('back'); this.browse = get('browse'); this.hint = get('hint'); this.chooser = get('chooser');
+    this.back.addEventListener('click', () => this.returnToOverview());
+    this.chooser.addEventListener('change', () => {
+      if (this.chooser.value !== '') this.present(Number(this.chooser.value));
+    });
+    dialog.addEventListener('cancel', event => {
+      if (!this.isPresenting()) return;
+      event.preventDefault();
+      this.returnToOverview();
+    });
     this.closeBtn.addEventListener('click', () => dialog.close());
     // A tap immediately after a swipe can finish without a synthesized click.
     // Handle that tap here and suppress the delayed click through to the catalog.
@@ -93,16 +111,21 @@ export class ScreenRoomViewer {
     });
     this.index.addEventListener('click', event => {
       const button=event.target.closest('button[data-position]');
-      if (button) this.select(Number(button.dataset.position));
+      if (button) this.present(Number(button.dataset.position));
     });
     dialog.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target === this.chooser) return;
       if (event.key==='ArrowLeft' || event.key==='ArrowUp') { event.preventDefault(); this.step(-1); }
       if (event.key==='ArrowRight' || event.key==='ArrowDown') { event.preventDefault(); this.step(1); }
-      if (event.key==='Home' || event.key==='End') { event.preventDefault(); this.select(event.key==='Home'?0:this.items.length-1); }
+      if (event.key==='Home' || event.key==='End') {
+        event.preventDefault();
+        const index = event.key === 'Home' ? 0 : this.items.length-1;
+        if (this.isPresenting()) this.present(index);
+        else { this.target = index; this.invalidate(); }
+      }
     });
     dialog.addEventListener('wheel', event => {
-      if (event.ctrlKey || Math.max(Math.abs(event.deltaY), Math.abs(event.deltaX))<7) return;
+      if (event.ctrlKey || event.target===this.chooser || Math.max(Math.abs(event.deltaY), Math.abs(event.deltaX))<7) return;
       event.preventDefault();
       const now=performance.now();
       if (now<(this.nextWheel || 0)) return;
@@ -111,7 +134,7 @@ export class ScreenRoomViewer {
       this.step(Math.sign(delta));
     },{passive:false});
     this.stage.addEventListener('pointerdown', event => {
-      if (event.target.closest('a,button')) return;
+      if (event.target.closest('a,button,select')) return;
       this.pointer={x:event.clientX,y:event.clientY,id:event.pointerId};
     });
     this.stage.addEventListener('pointercancel',()=>{this.pointer=null;});
@@ -123,13 +146,16 @@ export class ScreenRoomViewer {
       if (event.target===this.canvas) {
         const b=this.canvas.getBoundingClientRect();
         const idx=this.scene?.hitTest(event.clientX-b.left,event.clientY-b.top) ?? -1;
-        if (idx>=0) this.select(idx);
+        if (idx>=0) this.present(idx);
       }
     });
     this.canvas.addEventListener('pointermove',event=>{
       if (event.pointerType!=='mouse') return;
       const b=this.canvas.getBoundingClientRect();
-      this.canvas.style.cursor=(this.scene?.hitTest(event.clientX-b.left,event.clientY-b.top) ?? -1)>=0?'pointer':'default';
+      const hit = this.scene?.hitTest(event.clientX-b.left,event.clientY-b.top) ?? -1;
+      const title = this.items[hit]?.title || '';
+      if (this.canvas.title !== title) this.canvas.title = title;
+      this.canvas.style.cursor = hit >= 0 ? 'pointer' : 'default';
     });
     this.resize = new ResizeObserver(()=>this.invalidate());
     this.resize.observe(this.stage);
@@ -140,63 +166,130 @@ export class ScreenRoomViewer {
     dialog.addEventListener('close',()=>{
       if (dialog.open) return;
       cancelAnimationFrame(this.raf); this.raf=0; this.pointer=null;
+      this.chosen = -1;
       this.clearFilm();
       this.scene?.destroy(); this.scene=null;
       actions.onExit?.();
     });
   }
 
-  setItems(items,lang) {
-    const old=this.items[this.chosen]?.key;
-    this.items=items;
-    this.txt=strings[lang] || strings.en;
+  isPresenting() { return this.dialog.open && this.chosen >= 0; }
+
+  setItems(items, lang) {
+    const old = this.items;
+    const previous = old[this.chosen];
+    this.items = items;
+    this.txt = strings[lang] || strings.en;
+    this.overviewText = overviewLabels[lang] || overviewLabels.en;
     if (!this.dialog.open) return;
     if (!items.length) { this.dialog.close(); return; }
-    this.chosen=Math.max(0,items.findIndex(item=>item.key===old));
-    this.angle=this.target=this.chosen;
+    // A background refresh may prepend works. Anchor the camera using the
+    // work at the nearest column and preserve any fractional rotation.
+    if (old.length) {
+      const center = Math.round(this.angle);
+      const anchor = old[wrap(center, old.length)]?.key;
+      const newIndex = items.findIndex(item => item.key === anchor);
+      if (newIndex >= 0) {
+        const oldIndexInNewList = wrap(center, items.length);
+        const shift = newIndex - oldIndexInNewList;
+        this.target += shift;
+        this.angle += shift;
+      }
+    }
+    this.chosen = previous ? items.findIndex(item => item.key === previous.key) : -1;
     this.scene?.setItems(items);
-    this.paintSelection(false);
+    this.updateLabels();
+    if (this.isPresenting()) this.paintSelection(false);
+    else this.showOverview(Boolean(previous) && !document.querySelector('dialog[open]:not(#screen-room)'));
   }
 
   open(originalIndex, trigger) {
     if (!this.items.length) return;
-    this.trigger=trigger;
+    this.trigger = trigger;
     if (!this.dialog.open) this.dialog.showModal();
     if (!this.scene) {
-      try { this.scene=createScreenRoom(this.canvas,{onReady:()=>this.invalidate()}); }
+      try { this.scene = createScreenRoom(this.canvas, {onReady: () => this.invalidate()}); }
       catch { this.stage.classList.add('room-flat'); }
     }
     this.scene?.setItems(this.items);
-    const selected=this.items.findIndex(item=>item.index===originalIndex);
-    const first=this.items.findIndex(item=>item.key.includes('/weatherglass/'));
-    this.chosen=selected>=0?selected:Math.max(0,first);
-    this.angle=this.target=this.chosen;
-    this.paintSelection(false);
-    this.name.focus({preventScroll:true});
+    this.chosen = -1;
+    const selected = originalIndex == null ? -1 : this.items.findIndex(item => item.index === originalIndex);
+    this.angle = this.target = Math.max(0, selected);
+    this.updateLabels();
+    if (selected >= 0) this.present(selected, false);
+    else this.showOverview(true);
   }
 
-  step(direction) { if(this.items.length>1) this.select(wrap(this.chosen+direction,this.items.length)); }
+  updateLabels() {
+    const txt = this.txt, overview = this.overviewText;
+    this.dialog.setAttribute('aria-label', txt.room);
+    this.index.setAttribute('aria-label', txt.index);
+    this.closeBtn.title = txt.close; this.closeBtn.setAttribute('aria-label', txt.close);
+    this.back.lastElementChild.textContent = overview.back;
+    this.hint.textContent = overview.hint;
+    this.chooser.setAttribute('aria-label', overview.choose);
+    const options = document.createDocumentFragment();
+    options.append(new Option(overview.choose, ''));
+    this.items.forEach((item, index) => options.append(new Option(item.title, String(index))));
+    this.chooser.replaceChildren(options);
+    this.prev.disabled = this.next.disabled = this.items.length < 2;
+  }
 
-  select(index) {
-    if (!this.items[index] || index===this.chosen) return;
-    let delta=index-this.chosen;
-    const count=this.items.length;
-    if (Math.abs(delta)>count/2) delta-=Math.sign(delta)*count;
-    this.chosen=index;
-    this.target+=delta;
-    this.paintSelection(true);
+  setStage(presenting) {
+    this.stage.classList.toggle('room-overview', !presenting);
+    this.projection.hidden = this.caption.hidden = this.index.hidden = this.back.hidden = !presenting;
+    this.browse.hidden = presenting;
+    this.prev.title = presenting ? this.txt.prev : this.overviewText.left;
+    this.next.title = presenting ? this.txt.next : this.overviewText.right;
+    this.prev.setAttribute('aria-label', this.prev.title);
+    this.next.setAttribute('aria-label', this.next.title);
+  }
+
+  showOverview(focus) {
+    this.chosen = -1;
+    this.clearFilm();
+    this.poster.removeAttribute('src');
+    this.enter.removeAttribute('href');
+    this.setStage(false);
+    this.motion.hidden = true;
+    this.index.replaceChildren();
+    this.name.textContent = this.subtitle.textContent = this.desc.textContent = '';
+    this.chooser.value = '';
+    this.label.textContent = this.txt.room;
+    if (focus) this.label.focus({preventScroll:true});
+    this.invalidate();
+  }
+
+  returnToOverview() {
+    if (!this.isPresenting()) return false;
+    this.showOverview(true);
+    return true;
+  }
+
+  step(direction) {
+    if (this.items.length < 2) return;
+    if (this.isPresenting()) this.present(wrap(this.chosen + direction, this.items.length));
+    else {
+      this.canvas.removeAttribute('title');
+      this.target += direction;
+      this.invalidate();
+    }
+  }
+
+  present(index, animate = true) {
+    if (!this.items[index] || this.chosen === index) return;
+    const entering = !this.isPresenting();
+    if (entering) this.target = this.angle;
+    this.chosen = index;
+    this.setStage(true);
+    this.paintSelection(animate);
+    if (entering) this.name.focus({preventScroll:true});
   }
 
   paintSelection(animate) {
     const item=this.items[this.chosen], txt=this.txt;
     const accessibleName = workName(item);
-    this.dialog.setAttribute('aria-label',txt.room);
-    this.index.setAttribute('aria-label',txt.index);
     const detailLabel=(item.locked?txt.unlock:txt.details);
-    this.closeBtn.title=txt.close; this.closeBtn.setAttribute('aria-label',txt.close);
-    this.prev.title=txt.prev; this.prev.setAttribute('aria-label',txt.prev);
-    this.next.title=txt.next; this.next.setAttribute('aria-label',txt.next);
-    this.prev.disabled=this.next.disabled=this.items.length<2;
     this.label.textContent=txt.types[item.category] || txt.room;
     this.sequence.firstElementChild.textContent=pad(this.chosen+1);
     this.sequence.lastElementChild.textContent=pad(this.items.length);

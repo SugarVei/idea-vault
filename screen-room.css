@@ -114,3 +114,48 @@ body:has(#screen-room[open]) { overflow: hidden; }
   .room-index button { padding-block:2px; }
 }
 @media (prefers-reduced-motion:reduce) { .room-film { transition:none; } }
+
+/* The wall remains the active surface until a visitor chooses a project. */
+#screen-room [hidden] { display: none !important; }
+.room-top { gap: 8px; }
+.room-close { margin-inline-start: auto; }
+.room-back, .room-chooser {
+  min-height: 36px;
+  border: 1px solid #ffffff45;
+  border-radius: 999px;
+  background: #111416dc;
+  color: #f7f5ef;
+  font: 540 12px/1.4 var(--sans);
+}
+.room-back {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px 6px 8px;
+}
+.room-back svg { width: 15px; height: 15px; }
+.room-back:hover, .room-chooser:hover { background: #232627f2; border-color: #ffffff8c; }
+.room-browse {
+  position: absolute;
+  z-index: 5;
+  left: clamp(18px,2.6vw,54px);
+  bottom: max(4.5%,env(safe-area-inset-bottom));
+  max-width: calc(100% - 130px);
+}
+.room-hint {
+  margin-bottom: 9px;
+  color: #fff9ef;
+  text-shadow: 0 1px 8px #131010;
+  font: 500 13px/1.4 var(--sans);
+}
+.room-chooser { max-width: 100%; width: 150px; padding: 6px 10px; cursor: pointer; }
+.room-chooser option { background: #181b1e; color: white; }
+.room-overview .room-legibility { background: linear-gradient(0deg,#15131166,transparent 17%); }
+#screen-room .room-label:focus { outline: none; }
+@media (orientation:portrait) and (max-width:900px) {
+  .room-overview .room-visitor { height: 30dvh; bottom: 7.2%; }
+  .room-overview .room-contact { bottom: 6.5%; }
+  .room-browse { bottom: max(2.7%,env(safe-area-inset-bottom)); }
+  .room-back, .room-chooser { min-height: 42px; }
+}

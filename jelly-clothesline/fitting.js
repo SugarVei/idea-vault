@@ -70,9 +70,28 @@ function fit(model, garment) {
   status.textContent = model.select.textContent + '已穿上' + garment.getAttribute('aria-label');
 }
 
+function bindSelection(control, model) {
+  let touch = null;
+  control.addEventListener('click', () => chooseModel(model));
+  control.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.pointerType === 'touch') {
+      touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+  });
+  control.addEventListener('pointercancel', event => {
+    if (touch?.id === event.pointerId) touch = null;
+  });
+  control.addEventListener('pointerup', event => {
+    if (touch?.id !== event.pointerId) return;
+    const distance = Math.hypot(event.clientX - touch.x, event.clientY - touch.y);
+    touch = null;
+    if (distance < 8) chooseModel(model);
+  });
+}
+
 for (const model of models.values()) {
-  model.select.addEventListener('click', () => chooseModel(model));
-  model.stage.addEventListener('click', () => chooseModel(model));
+  bindSelection(model.select, model);
+  bindSelection(model.stage, model);
   model.reset.addEventListener('click', () => {
     model.top = null;
     model.bottom = null;

@@ -1,20 +1,3 @@
-.view-switch-button[data-view-mode="dissolve"] > span {
-  position: relative;
-  color: #494a53;
-}
-.view-switch-button[data-view-mode="dissolve"][aria-pressed="true"] > span { color: #fff; }
-.view-switch-button[data-view-mode="dissolve"] > span::after {
-  content: '';
-  position: absolute;
-  top: 9px;
-  left: 6px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 5px -2px 0 -1px currentColor, 4px 4px 0 -1px currentColor, 9px 0 0 -1px currentColor;
-}
-
 .dissolve-gallery {
   --dissolve-cover-base: #eeeff0;
   max-width: 1320px;

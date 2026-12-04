@@ -11,15 +11,19 @@
   <meta property="og:image" content="assets/harbor-1.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='6' fill='%23191a1b'/%3E%3Cpath d='M6.8 6.8h4v4h-4zm6.4 0h4v4h-4zm-6.4 6.4h4v4h-4zm6.4 0h4v4h-4z' fill='white'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/Geist-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=sugar-vault-20-header">
+  <link rel="stylesheet" href="style.css?v=sugar-vault-23-toolbar">
   <link rel="stylesheet" href="theme-switch.css?v=1">
   <link rel="stylesheet" href="language-picker.css?v=2">
   <link rel="stylesheet" href="panorama.css?v=4">
   <link rel="stylesheet" href="arc-coverflow.css?v=3">
   <link rel="stylesheet" href="dissolve-carousel.css?v=3">
   <link rel="stylesheet" href="compact-gallery.css?v=2">
+  <link rel="stylesheet" href="catalog.css?v=3">
+  <link rel="stylesheet" href="catalog-preview.css?v=2">
+  <link rel="stylesheet" href="screen-room.css?v=3">
+  <link rel="stylesheet" href="room-search.css?v=1">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-  <script type="module" src="app.js?v=sugar-vault-46-mira-bento"></script>
+  <script type="module" src="app.js?v=sugar-vault-49-screen-room-release"></script>
 </head>
 <body>
   <header class="topbar">
@@ -62,16 +66,19 @@
         </a>
         <div class="admin-bar" id="adminBar" hidden></div>
       </div>
+      <div id="catalog-intro" hidden></div>
       <div class="gallery-toolbar">
         <div class="chips" id="chips" role="group" aria-label="作品分类"></div>
         <div class="gallery-view-tools">
           <p class="count" id="count" role="status"></p>
+          <button type="button" class="screen-room-entry" id="screen-room-entry" aria-haspopup="dialog" aria-controls="screen-room" disabled><span data-t="screenRoomEntry">进入环幕展厅</span><span aria-hidden="true">↗</span></button>
           <div class="view-switch" id="view-switch" role="group" aria-label="作品展示方式">
-            <button type="button" class="view-switch-button" data-view-mode="grid" aria-pressed="true" aria-label="网格展示" title="网格展示" aria-controls="grid"><span aria-hidden="true"></span></button>
-            <button type="button" class="view-switch-button" data-view-mode="panorama" aria-pressed="false" aria-label="全景展示" title="全景展示" aria-controls="panorama"><span aria-hidden="true"></span></button>
-            <button type="button" class="view-switch-button" data-view-mode="arc" aria-pressed="false" aria-label="弧形展示" title="弧形展示" aria-controls="arc-coverflow"><span aria-hidden="true"></span></button>
-            <button type="button" class="view-switch-button" data-view-mode="dissolve" aria-pressed="false" aria-label="粒子展示" title="粒子展示" aria-controls="dissolve-carousel"><span aria-hidden="true"></span></button>
-            <button type="button" class="view-switch-button" data-view-mode="compact" aria-pressed="false" aria-label="小卡片展示" title="小卡片展示" aria-controls="compact-gallery"><span aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.1"/><rect x="9" y="2" width="5" height="5" rx="1.1"/><rect x="2" y="9" width="5" height="5" rx="1.1"/><rect x="9" y="9" width="5" height="5" rx="1.1"/></svg></span></button>
+            <button type="button" class="view-switch-button" data-view-mode="grid" aria-pressed="true" aria-label="网格展示" title="网格展示" aria-controls="grid"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></button>
+            <button type="button" class="view-switch-button" data-view-mode="panorama" aria-pressed="false" aria-label="全景展示" title="全景展示" aria-controls="panorama"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 3Q8 6.5 14.5 3v10Q8 9.5 1.5 13z"/></svg></button>
+            <button type="button" class="view-switch-button" data-view-mode="arc" aria-pressed="false" aria-label="弧形展示" title="弧形展示" aria-controls="arc-coverflow"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m1 5 3-1v8l-3 1zm14 0-3-1v8l3 1z"/><rect x="6" y="2.5" width="4" height="9" rx=".6"/></svg></button>
+            <button type="button" class="view-switch-button" data-view-mode="dissolve" aria-pressed="false" aria-label="粒子展示" title="粒子展示" aria-controls="dissolve-carousel"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 16 16"><path d="M2 2h5v12H2z M9 2h2v2H9zm3 3h2v2h-2zM9 7h2v2H9zm4 3h2v2h-2zm-4 2h2v2H9z"/></svg></button>
+            <button type="button" class="view-switch-button" data-view-mode="compact" aria-pressed="false" aria-label="小卡片展示" title="小卡片展示" aria-controls="compact-gallery"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 16 16"><path d="M2 2h3v3H2zm4.5 0h3v3h-3zM11 2h3v3h-3zM2 6.5h3v3H2zm4.5 0h3v3h-3zm4.5 0h3v3h-3zM2 11h3v3H2zm4.5 0h3v3h-3zm4.5 0h3v3h-3z"/></svg></button>
+            <button type="button" class="view-switch-button" data-view-mode="catalog" aria-pressed="false" aria-label="作品目录" title="作品目录" aria-controls="catalog-gallery"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="5.5" height="6.5" rx="1"/><rect x="9" y="3" width="5.5" height="6.5" rx="1"/><path d="M2 12h4.5m3 0H14"/></svg></button>
           </div>
         </div>
       </div>
@@ -80,6 +87,7 @@
       <div id="arc-coverflow" hidden></div>
       <div id="dissolve-carousel" hidden></div>
       <div id="compact-gallery" hidden></div>
+      <div id="catalog-gallery" hidden></div>
       <div class="empty-results" id="empty-results" hidden>
         <p id="empty-message"></p>
         <button class="pill" id="reset-filters" type="button" data-t="showAll">查看全部作品</button>
@@ -89,6 +97,7 @@
 
   <footer class="wrap site-footer">SugarV</footer>
 
+  <dialog id="screen-room" aria-label="环幕展厅"></dialog>
   <dialog class="sheet glass" id="sheet" aria-labelledby="sheet-title"></dialog>
   <dialog class="sheet glass" id="tutorial" aria-labelledby="tutorial-title"></dialog>
   <dialog class="sheet glass form-sheet" id="memory-access" aria-labelledby="memory-access-title" aria-describedby="memory-access-hint"></dialog>

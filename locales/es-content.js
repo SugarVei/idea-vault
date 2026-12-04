@@ -39,7 +39,7 @@ export const projects = {
     "title": "Pruébate la ropa",
     "kind": "Probador de prendas de gelatina",
     "line": "Viste a dos maniquíes ajustables con prendas de gelatina.",
-    "lead": "Elige entre cuatro prendas superiores y cuatro pares de pantalones. Arrastra una prenda a un maniquí, o selecciona un maniquí y toca la prenda para probársela. Ajusta la altura, el peso y la ropa de cada maniquí de forma independiente.",
+    "lead": "Elige entre cuatro prendas superiores y cuatro pares de pantalones. Arrastra una prenda a un maniquí, o selecciona un maniquí y toca la prenda para probársela. Ajusta la altura, el peso y la ropa de cada maniquí de forma independiente. Arrastra el maniquí a izquierda o derecha para ver los laterales y la espalda. La prenda se adapta a su silueta y cae por efecto de la gravedad.",
     "tags": [
       "Prueba con arrastrar y soltar",
       "Proporciones ajustables",

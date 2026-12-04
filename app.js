@@ -161,9 +161,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=sugarv-canvas'),
-  ja: () => import('./locales/ja-content.js?v=sugarv-canvas'),
-  es: () => import('./locales/es-content.js?v=sugarv-canvas')
+  ko: () => import('./locales/ko-content.js?v=try-on-orbit'),
+  ja: () => import('./locales/ja-content.js?v=try-on-orbit'),
+  es: () => import('./locales/es-content.js?v=try-on-orbit')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -254,7 +254,7 @@ let tutorials = {};
 fetch('data/tutorials.json').then(r => r.ok ? r.json() : {}).then(d => { tutorials = d || {}; }).catch(() => {});
 
 async function loadSeed() {
-  try { return await (await fetch('data/seed.json?v=sugarv-canvas')).json(); } catch { return []; }
+  try { return await (await fetch('data/seed.json?v=try-on-orbit')).json(); } catch { return []; }
 }
 
 async function refreshAuth(session) {

@@ -123,8 +123,8 @@
     "kind_en": "Jelly garment fitting studio",
     "line_zh": "给两位可调体型的模特搭配果冻衣物。",
     "line_en": "Style two adjustable mannequins with fruit jelly garments.",
-    "lead_zh": "右侧衣柜收着四件上衣和四条裤子。把衣物拖到任意模特身上，或选中模特后点按试穿。两位模特的身高、体重和搭配都可独立调整。",
-    "lead_en": "Choose from four tops and four pairs of trousers. Drag garments onto either mannequin, or select a mannequin and tap a piece to try it on. Height, weight, and outfits can be adjusted independently.",
+    "lead_zh": "右侧衣柜收着四件上衣和四条裤子。把衣物拖到任意模特身上，或选中模特后点按试穿。两位模特的身高、体重和搭配都可独立调整。 拖动模特可查看侧面和背面，衣物会随体型调整并受重力自然垂落。",
+    "lead_en": "Choose from four tops and four pairs of trousers. Drag garments onto either mannequin, or select a mannequin and tap a piece to try it on. Height, weight, and outfits can be adjusted independently. Drag either mannequin to see the outfit from the side or back. Garments adapt to the figure and settle under gravity.",
     "tags_zh": [
       "拖放试穿",
       "体型调整",
@@ -136,7 +136,7 @@
       "Jelly material"
     ],
     "facts": [],
-    "tech": "WebGL · Canvas · JavaScript",
+    "tech": "Three.js · WebGL · Canvas",
     "host": "GitHub Pages"
   },
   {

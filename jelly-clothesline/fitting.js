@@ -1,4 +1,5 @@
 import { createMannequin } from './mannequin.js?v=refined';
+import { createFittingOrbit } from './fitting-orbit.js?v=orbit';
 
 const status = document.querySelector('#fitting-status');
 const garments = [...document.querySelectorAll('.garment')];
@@ -48,17 +49,19 @@ function updateMeasure(field, unit) {
   return value;
 }
 
-function render(model) {
+function render(model, present = false) {
   const { top, bottom } = model;
   model.stage.dataset.equippedTop = top?.dataset.garment ?? '';
   model.stage.dataset.equippedBottom = bottom?.dataset.garment ?? '';
   model.reset.disabled = !top && !bottom;
-  model.mannequin.update({
+  const values = {
     height: updateMeasure(model.height, 'cm'),
     weight: updateMeasure(model.weight, 'kg'),
     top: top?.querySelector('img') ?? null,
     bottom: bottom?.querySelector('img') ?? null,
-  });
+  };
+  model.mannequin.update(values);
+  model.orbit?.update(values, present);
 }
 
 function fit(model, garment) {
@@ -66,7 +69,7 @@ function fit(model, garment) {
   if (!model || (slot !== 'top' && slot !== 'bottom')) return;
   model[slot] = garment;
   chooseModel(model);
-  render(model);
+  render(model, true);
   status.textContent = model.select.textContent + '已穿上' + garment.getAttribute('aria-label');
 }
 
@@ -91,11 +94,14 @@ function bindSelection(control, model) {
 
 for (const model of models.values()) {
   bindSelection(model.select, model);
-  bindSelection(model.stage, model);
+  model.orbit = createFittingOrbit(model.stage, {
+    shape: model.stage.dataset.model,
+    onSelect: () => chooseModel(model),
+  });
   model.reset.addEventListener('click', () => {
     model.top = null;
     model.bottom = null;
-    render(model);
+    render(model, true);
     chooseModel(model);
     model.select.focus();
     status.textContent = model.select.textContent + '已清除服装';
@@ -120,3 +126,11 @@ for (const inspect of document.querySelectorAll('.inspect-garment')) {
     document.dispatchEvent(new CustomEvent('fitting:inspect', { detail: { garment, trigger: inspect } }));
   });
 }
+
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return;
+  for (const model of models.values()) {
+    model.orbit.dispose();
+    model.mannequin.destroy();
+  }
+});

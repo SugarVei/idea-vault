@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Independent local reconstruction of the public MIRÉ showcase at
+     https://www.scrolltide.co/templates/mire . Model imagery was reconstructed
+     from its public preview. The cart and guest list are stored on this device. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efec">
+  <meta name="description" content="MIRÉ Studio, Milan. Drop 01 / After Hours. Five pieces, one look.">
+  <title>MIRÉ — Drop 01 / After Hours</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="editorial.css">
+  <script defer src="site.js"></script>
+  <script defer src="hero.js"></script>
+  <script defer src="editorial.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#lookbook">Skip to lookbook</a>
+  <header class="masthead">
+    <a class="brand" href="#hero" aria-label="Miré Studio, back to the start">MIRÉ</a>
+    <span class="drop-mark">Drop 01 / After Hours</span>
+    <nav aria-label="Main navigation">
+      <a href="#the-look">The look</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#guest-list">Guest list</a>
+      <button type="button" id="bag-open" aria-haspopup="dialog">Bag <span id="bag-count">0</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="hero" aria-label="Drop 01 — After Hours"></section>
+    <div id="editorial"></div>
+  </main>
+  <dialog class="bag-panel" id="bag-dialog" aria-labelledby="bag-title">
+    <div class="bag-inner">
+      <div class="bag-top">
+        <span class="drop-mark">MIRÉ Studio / Drop 01</span>
+        <button class="bag-close" type="button" aria-label="Close bag">Close <span aria-hidden="true">×</span></button>
+      </div>
+      <h2 id="bag-title">Your bag</h2>
+      <div id="bag-items"></div>
+      <div class="bag-bottom">
+        <div class="bag-total"><span>Subtotal</span><span id="bag-total"></span></div>
+        <a href="#the-look" class="bag-return">Back to the look <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+  <div class="bag-notice" role="status" aria-live="polite"></div>
+</body>
+</html>

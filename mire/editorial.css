@@ -1,0 +1,150 @@
+#editorial {
+  --ed-ink: #100e0c;
+  --ed-mute: #69635e;
+  --ed-hairline: rgb(26 22 19 / 14%);
+  --ed-gutter: clamp(18px, 2.3vw, 44px);
+  --ed-small: clamp(9px, .76vw, 13px);
+  --ed-tint: 0;
+  color: var(--ed-ink);
+  font-family: var(--body, Arial), sans-serif;
+  background: var(--pink, #e3bcb6);
+  overflow: clip;
+}
+#editorial *, #editorial *::before, #editorial *::after { box-sizing: border-box }
+#editorial :where(p, h2, h3, figure, dl, dt, dd) { margin: 0 }
+#editorial a { color: inherit; text-decoration: none }
+#editorial a:hover { text-decoration: underline; text-underline-offset: 3px }
+#editorial section { padding-inline: var(--ed-gutter) max(1.5vw, 16px); scroll-margin-top: 50px }
+.ed-meta, .ed-micro, .ed-credits :is(h3, dl), .ed-footer, .ed-label {
+  font-size: var(--ed-small);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: .075em;
+  line-height: 1.45;
+}
+.ed-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
+.ed-meta h2 { font: inherit }
+.ed-meta > :last-child { text-align: right }
+.ed-lookbook {
+  padding-block: clamp(74px, 9.6vw, 148px) clamp(65px, 7.5vw, 140px);
+  background: color-mix(in srgb, #f2f0ec calc((1 - var(--ed-tint)) * 100%), var(--pink, #e3bcb6));
+}
+.ed-ruled { padding-bottom: 13px; border-bottom: 1px solid var(--ed-hairline) }
+.ed-lookbook .ed-meta span { font-weight: 400; color: var(--ed-mute) }
+.ed-spread { display: grid; grid-template-columns: 49% 1fr; gap: 4.25%; padding-top: 4vw }
+.ed-spread figure img { display: block; width: 100%; height: auto; opacity: calc(1 - var(--ed-tint) * .5) }
+.ed-spread figcaption { margin-top: 11px }
+.ed-spread figcaption b { font-weight: 600 }
+.ed-right { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 34px }
+.ed-credits { width: 52% }
+.ed-credits h3, .ed-credits dt { font-weight: 400; color: var(--ed-mute) }
+.ed-credits dl { margin-block: 10px 22px !important }
+.ed-credits dl div { display: flex; justify-content: space-between; gap: 6px; padding: .58em 0; border-bottom: 1px solid var(--ed-hairline) }
+.ed-credits dd { text-align: right }
+.ed-credits p { font-size: clamp(12px, .97vw, 15px); color: #5f5955; line-height: 1.42 }
+.ed-side { width: 58%; align-self: flex-end }
+.ed-manifesto { padding-block: 7.5vw 4.6vw }
+.ed-statement, .ed-guest h2, .ed-label-top strong, .ed-label-message, .ed-footer .ed-brand strong {
+  font-family: var(--display, Impact), Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+.ed-statement {
+  font-size: clamp(70px, 10.7vw, 235px);
+  letter-spacing: -.004em;
+  line-height: .87;
+  text-align: center;
+  padding-block: 6.7vw 5.6vw;
+}
+.ed-statement span { display: block; white-space: nowrap }
+.ed-statement em { font-style: normal }
+.ed-care { padding-block: 4.6vw 0 }
+.ed-label-stage {
+  display: grid;
+  place-items: center;
+  min-height: max(49vw, 475px);
+  perspective: 1000px;
+}
+.ed-label {
+  --tilt: -12deg;
+  position: relative;
+  width: clamp(309px, 33vw, 560px);
+  transform: rotate(var(--tilt));
+  padding: 1.8vw 2.2vw;
+  color: #100f0e;
+  background: #faf8f4;
+  box-shadow: 0 14px 16px -8px #71474c4f, 0 2px 3px #75434c29;
+  font-size: clamp(9px, .88vw, 15px);
+  letter-spacing: .14em;
+}
+.ed-label::before { position: absolute; content: ''; inset: 8px; border: 1px dashed #89525e; pointer-events: none }
+.ed-label-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--ed-hairline); padding-bottom: .55vw; margin-bottom: .75vw }
+.ed-label-top strong { font-size: clamp(25px, 2.5vw, 42px); line-height: 1.08 }
+.ed-label p { padding-block: .33vw }
+.ed-symbols { display: block; width: 42%; height: auto; margin: 1.2vw 0 }
+.ed-label-message { display: block; border-top: 1px solid var(--ed-hairline); padding-top: 1.1vw; font-size: clamp(39px, 4.15vw, 70px); letter-spacing: .005em; line-height: .96 }
+.ed-guest { padding-block: 3.6vw 4.8vw }
+.ed-guest h2 { font-size: clamp(105px, 15.1vw, 355px); line-height: 1; letter-spacing: .0055em }
+.ed-invite { font-size: clamp(15px, 1.45vw, 27px); margin: .65vw 0 .8vw !important; line-height: 1.26 }
+.ed-signup { display: grid; grid-template-columns: 1fr 48.6%; align-items: end; gap: 4%; margin-top: 3.9vw }
+.ed-form-row { display: flex; align-items: stretch; gap: 8px; padding-block: 7px 3px; border-bottom: 1px solid rgb(30 13 13 / 65%) }
+.ed-form-row:focus-within { border-color: #080705; box-shadow: 0 1px #080705 }
+.ed-form input { width: 100%; min-width: 0; border: 0; color: inherit; outline: none; background: transparent; font: inherit; font-size: clamp(17px, 1.55vw, 28px); padding: 8px 0 }
+.ed-form input::placeholder { color: #79645f; opacity: 1 }
+.ed-form button {
+  cursor: pointer;
+  border: 1px solid var(--ed-ink);
+  border-radius: 0;
+  color: #faf4eb;
+  background: var(--ed-ink);
+  padding: 0 1.75vw;
+  min-width: 73px;
+  height: clamp(44px, 3.5vw, 60px);
+}
+.ed-form button:hover { background: transparent; color: var(--ed-ink) }
+.ed-form-status { margin-top: 1.4vw !important; color: #765d59; font-weight: 400 }
+.ed-footer { border-top: 1px solid var(--ed-hairline) }
+.ed-footer-cols { display: grid; grid-template-columns: 1.95fr repeat(4, 1fr); gap: 1.75vw; padding: 3.4vw var(--ed-gutter) }
+.ed-footer-cols h3 { font: inherit; color: var(--ed-mute); font-weight: 400; margin-bottom: 9px !important }
+.ed-footer-cols p { line-height: 1.8 }
+.ed-footer .ed-brand strong { display: inline-block; font-size: clamp(28px, 2.7vw, 50px); line-height: 1.05 }
+.ed-footer .ed-brand p { margin-top: 10px }
+.ed-imprint { padding: 1.45vw var(--ed-gutter) max(12px, 1.2vw); border-top: 1px solid var(--ed-hairline) }
+
+@media (max-width: 700px) {
+  .ed-lookbook { padding-block: 82px 55px }
+  .ed-spread { grid-template-columns: 1fr; gap: 36px; padding-top: 28px }
+  .ed-right { flex-direction: row; align-items: flex-start; gap: 7% }
+  .ed-credits { width: 45%; flex-shrink: 0 }
+  .ed-credits dl div { display: block; padding-block: .54em }
+  .ed-credits dd { text-align: left }
+  .ed-side { width: 48%; align-self: flex-start }
+  .ed-side figcaption { display: grid; gap: 2px }
+  .ed-side figcaption span { text-align: left }
+  .ed-manifesto { padding-block: 50px }
+  .ed-statement { font-size: 12.8vw; padding-block: 63px }
+  .ed-label-stage { min-height: 420px }
+  .ed-label { width: min(76vw, 380px); padding: 21px 22px }
+  .ed-label-top { margin-bottom: 9px; padding-bottom: 8px }
+  .ed-label p { padding-block: 3px }
+  .ed-symbols { margin-block: 13px }
+  .ed-label-message { padding-top: 10px }
+  .ed-guest { padding-block: 25px 44px }
+  .ed-guest h2 { font-size: 21.7vw }
+  .ed-invite { margin: 10px 0 !important }
+  .ed-signup { grid-template-columns: 1fr; gap: 25px; margin-top: 32px }
+  .ed-signup > p { order: 1 }
+  .ed-form button { min-width: 70px }
+  .ed-form-status { margin-top: 12px !important }
+  .ed-footer-cols { grid-template-columns: 1fr 1fr; gap: 28px 16px; padding-block: 30px }
+  .ed-footer .ed-brand { grid-column: 1 / -1 }
+  .ed-imprint { flex-wrap: wrap; align-items: center; gap: 10px; padding-block: 15px }
+  .ed-imprint span:nth-child(2) { width: 100%; order: 1 }
+}
+@media (max-width: 360px) {
+  .ed-right { flex-direction: column }
+  .ed-credits { width: 100% }
+  .ed-side { width: 75%; align-self: flex-end; margin-top: 30px !important }
+  .ed-care > .ed-meta { font-size: 8px }
+}

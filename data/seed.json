@@ -1,5 +1,40 @@
 [
   {
+    "sort": -7,
+    "published": true,
+    "published_at": "2026-12-04",
+    "category": "2d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#81182d",
+    "url": "https://works.sugarv.mom/mire/",
+    "repo": "https://github.com/SugarVei/idea-vault/tree/main/mire",
+    "images": [
+      "assets/mire-cover.webp"
+    ],
+    "title_zh": "MIRÉ · After Hours",
+    "title_en": "MIRÉ · After Hours",
+    "kind_zh": "交互时装画册",
+    "kind_en": "Interactive fashion lookbook",
+    "line_zh": "转动模特的造型，点选五件单品。",
+    "line_en": "Scroll around the look and pick out its five pieces.",
+    "lead_zh": "依据 Scrolltide 的 MIRÉ 公开预览重建。移动光标与模特对视，再向下滚动，观看她起身、转身和衣饰分解。购物袋与访客名单保存在当前浏览器。",
+    "lead_en": "Reconstructed from Scrolltide’s public MIRÉ preview. Move the pointer to meet the model’s gaze, then scroll to see her rise and turn as the pieces float apart. The bag and guest list are saved in your browser.",
+    "tags_zh": [
+      "时装画册",
+      "滚动序列帧",
+      "单品热点"
+    ],
+    "tags_en": [
+      "Fashion lookbook",
+      "Scroll-driven frames",
+      "Product hotspots"
+    ],
+    "facts": [],
+    "tech": "HTML · CSS · JavaScript",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -6,
     "published": true,
     "published_at": "2026-12-04",

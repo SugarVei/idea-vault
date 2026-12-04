@@ -15,6 +15,7 @@ export default {
   filters: { all: '전체', '3d': '3D 장면', '2d': '2D 인터랙션', video: '영상', factory: '공장 모델', other: '기타' },
   status: { live: '공개됨', wip: '제작 중', idea: '아이디어' },
   count: n => `작품 ${n}개`, play: '플레이', open: '직접 체험', view: '보기', openResource: '자료 열기', source: '소스 코드', watch: '재생', openVideo: '새 창에서 재생', tutorial: '제작 과정',
+  downloadSourceZip: '소스 ZIP 다운로드',
   downloadHtml: 'HTML 다운로드',
   type: '유형', tech: '기술', host: '호스팅', year: '연도', close: '닫기', details: '상세 보기 · ', add: '새 아이디어 가져오기',
   offline: '데이터베이스에 연결할 수 없어 기본 작품을 표시합니다.', login: '관리자 로그인', signOut: '로그아웃', notAdmin: '권한 없음', importBtn: '가져오기',

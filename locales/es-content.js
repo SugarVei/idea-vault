@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/mire/": {
+    "title": "MIRÉ · After Hours",
+    "kind": "Lookbook de moda interactivo",
+    "line": "Gira el conjunto con el desplazamiento y explora sus cinco piezas.",
+    "lead": "Recreación basada en la vista previa pública de MIRÉ en Scrolltide. La modelo sigue el puntero con la mirada. Al desplazarte, se levanta y gira mientras las prendas se separan. La bolsa y la lista de invitados se guardan en tu navegador.",
+    "tags": [
+      "Lookbook de moda",
+      "Secuencia de fotogramas",
+      "Puntos de compra"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/mira-bento/": {
     "title": "Mira Okafor",
     "kind": "Portafolio bento interactivo",

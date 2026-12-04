@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/mire/": {
+    "title": "MIRÉ · After Hours",
+    "kind": "인터랙티브 패션 룩북",
+    "line": "스크롤로 모델을 돌려 보고 다섯 가지 아이템을 골라 보세요.",
+    "lead": "Scrolltide의 MIRÉ 공개 미리보기를 바탕으로 재현했습니다. 포인터를 움직이면 모델이 시선을 돌립니다. 아래로 스크롤하면 모델이 일어나 회전하고 착용한 옷과 액세서리가 분리됩니다. 쇼핑백과 게스트 목록은 현재 브라우저에 저장됩니다.",
+    "tags": [
+      "패션 룩북",
+      "스크롤 프레임 애니메이션",
+      "상품 핫스폿"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/mira-bento/": {
     "title": "Mira Okafor",
     "kind": "인터랙티브 벤토 포트폴리오",

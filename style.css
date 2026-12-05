@@ -124,7 +124,7 @@ svg { display: block; flex: none; }
 .gallery-toolbar .chips { min-width: 0; }
 .view-switch {
   --switch-ink: #535f6a; --switch-active: #13171d; --switch-fill: #e9edf0;
-  display: inline-flex; flex: none; align-items: center; gap: 1px;
+  display: inline-flex; flex: none; max-width: 100%; align-items: center; gap: 1px;
   padding: 2px; border: 1px solid #d2d8dd; border-radius: 999px;
 }
 :root[data-theme="dark"] .view-switch {

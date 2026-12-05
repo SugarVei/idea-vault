@@ -1,4 +1,4 @@
-import { createScreenRoom } from './screen-room.js?v=3';
+import { createScreenRoom } from './screen-room.js?v=4';
 import { RoomSearch } from './room-search.js?v=1';
 
 const strings = {
@@ -60,6 +60,8 @@ export class ScreenRoomViewer {
     this.target = 0;
     this.chosen = -1;
     this.raf = 0;
+    this.frameTime = null;
+    this.wheelTime = this.nextWheel = this.wheelPixels = 0;
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
     this.paused = this.reduced.matches || !!navigator.connection?.saveData;
     dialog.classList.add('room-viewer');
@@ -132,41 +134,30 @@ export class ScreenRoomViewer {
         event.preventDefault();
         const index = event.key === 'Home' ? 0 : this.items.length-1;
         if (this.isPresenting()) this.present(index);
-        else { this.target = index; this.invalidate(); }
+        else if (this.items.length) {
+          const center = Math.round(this.target);
+          const offset = wrap(index - center, this.items.length);
+          this.target = center + (offset > this.items.length / 2 ? offset - this.items.length : offset);
+          this.invalidate();
+        }
       }
     });
-    dialog.addEventListener('wheel', event => {
-      if (event.ctrlKey || this.search.contains(event.target) || Math.max(Math.abs(event.deltaY), Math.abs(event.deltaX))<7) return;
-      event.preventDefault();
-      const now=performance.now();
-      if (now<(this.nextWheel || 0)) return;
-      const delta=Math.abs(event.deltaY)>Math.abs(event.deltaX)?event.deltaY:event.deltaX;
-      this.nextWheel=now+420;
-      this.step(Math.sign(delta));
-    },{passive:false});
-    this.stage.addEventListener('pointerdown', event => {
-      if (event.target.closest('a,button') || this.search.contains(event.target)) return;
-      this.pointer={x:event.clientX,y:event.clientY,id:event.pointerId};
-    });
-    this.stage.addEventListener('pointercancel',()=>{this.pointer=null;});
-    this.stage.addEventListener('pointerup',event=>{
-      if (event.pointerId!==this.pointer?.id) return;
-      const dx=event.clientX-this.pointer.x, dy=event.clientY-this.pointer.y;
-      this.pointer=null;
-      if (Math.max(Math.abs(dx),Math.abs(dy))>35) { this.step((Math.abs(dx)>Math.abs(dy)?dx:dy)<0?1:-1); return; }
-      if (event.target===this.canvas) {
-        const b=this.canvas.getBoundingClientRect();
-        const idx=this.scene?.hitTest(event.clientX-b.left,event.clientY-b.top) ?? -1;
-        if (idx>=0) this.present(idx);
-      }
-    });
-    this.canvas.addEventListener('pointermove',event=>{
-      if (event.pointerType!=='mouse') return;
-      const b=this.canvas.getBoundingClientRect();
-      const hit = this.scene?.hitTest(event.clientX-b.left,event.clientY-b.top) ?? -1;
+    dialog.addEventListener('wheel', event => this.onWheel(event), { passive: false });
+    this.stage.addEventListener('pointerdown', event => this.beginDrag(event));
+    this.stage.addEventListener('pointermove', event => this.moveDrag(event));
+    this.stage.addEventListener('pointerup', event => this.endDrag(event));
+    for (const type of ['pointercancel', 'lostpointercapture']) {
+      this.stage.addEventListener(type, event => {
+        if (event.pointerId === this.pointer?.id) this.clearDrag();
+      });
+    }
+    this.canvas.addEventListener('pointermove', event => {
+      if (this.pointer || event.pointerType !== 'mouse') return;
+      const b = this.canvas.getBoundingClientRect();
+      const hit = this.scene?.hitTest(event.clientX-b.left, event.clientY-b.top) ?? -1;
       const title = this.items[hit]?.title || '';
       if (this.canvas.title !== title) this.canvas.title = title;
-      this.canvas.style.cursor = hit >= 0 ? 'pointer' : 'default';
+      this.canvas.style.cursor = hit >= 0 ? 'pointer' : 'grab';
     });
     this.resize = new ResizeObserver(()=>this.invalidate());
     this.resize.observe(this.stage);
@@ -176,12 +167,115 @@ export class ScreenRoomViewer {
     for (const other of document.querySelectorAll('dialog')) if (other!==dialog) stacked.observe(other,{attributes:true,attributeFilter:['open']});
     dialog.addEventListener('close',()=>{
       if (dialog.open) return;
-      cancelAnimationFrame(this.raf); this.raf=0; this.pointer=null;
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      this.frameTime = null;
+      this.clearDrag();
       this.search.deactivate();
       this.showOverview(false);
       this.scene?.destroy(); this.scene=null;
       actions.onExit?.();
     });
+  }
+
+  // Rotation is measured in wall columns. Scale a gesture to the size of the
+  // artwork in the viewport, so that the same flick works on a phone or desktop.
+  columnWidth() {
+    return Math.max(96, Math.min(this.canvas.clientWidth * .4, this.canvas.clientHeight * .26));
+  }
+
+  beginDrag(event) {
+    if (!event.isPrimary || event.button !== 0 || this.pointer ||
+        event.target.closest('a,button') || this.search.contains(event.target)) return;
+    this.target = this.angle;
+    this.pointer = {
+      id: event.pointerId, startX: event.clientX, startY: event.clientY,
+      x: event.clientX, y: event.clientY, time: event.timeStamp, velocity: 0, axis: null,
+      canvasLeft: this.canvas.getBoundingClientRect().left,
+      wall: event.target === this.canvas, presenting: this.isPresenting()
+    };
+    event.target.setPointerCapture(event.pointerId);
+  }
+
+  moveDrag(event) {
+    const drag = this.pointer;
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+    if (!drag.axis) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+      drag.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+    if (drag.presenting || this.items.length < 2) return;
+    const pixels = drag.axis === 'x' ? event.clientX - drag.x : event.clientY - drag.y;
+    if (!pixels) return;
+    const projected = drag.axis === 'x' ? this.scene?.dragDelta?.(drag.x - drag.canvasLeft, event.clientX - drag.canvasLeft) : null;
+    const delta = projected ?? -pixels / this.columnWidth();
+    const elapsed = Math.max(1, event.timeStamp - drag.time);
+    const weight = -Math.expm1(-elapsed / 32);
+    drag.velocity += (delta / elapsed - drag.velocity) * weight;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    drag.time = event.timeStamp;
+    this.angle += delta;
+    this.target = this.angle;
+    this.canvas.removeAttribute('title');
+    this.canvas.style.cursor = 'grabbing';
+    this.invalidate();
+  }
+
+  clearDrag() {
+    this.pointer = null;
+    this.canvas.style.removeProperty('cursor');
+  }
+
+  endDrag(event) {
+    const drag = this.pointer;
+    if (!drag || event.pointerId !== drag.id) return;
+    this.moveDrag(event);
+    this.clearDrag();
+    if (drag.axis) {
+      if (drag.presenting) {
+        const distance = drag.axis === 'x' ? event.clientX - drag.startX : event.clientY - drag.startY;
+        if (Math.abs(distance) > 35) this.step(-Math.sign(distance));
+      } else if (!this.reduced.matches && this.items.length > 1) {
+        // A held finger has stopped the wall; only a moving release should coast.
+        const age = Math.max(0, event.timeStamp - drag.time);
+        const coast = drag.velocity * 110 * Math.exp(-age / 40);
+        this.target = this.angle + Math.max(-.85, Math.min(.85, coast));
+        this.invalidate();
+      }
+    } else if (drag.wall) {
+      const box = this.canvas.getBoundingClientRect();
+      const hit = this.scene?.hitTest(event.clientX - box.left, event.clientY - box.top) ?? -1;
+      if (hit >= 0) this.present(hit);
+    }
+  }
+
+  onWheel(event) {
+    if (event.ctrlKey || this.pointer || this.items.length < 2 || this.search.contains(event.target)) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? this.columnWidth() : 1;
+    const pixels = delta * unit;
+    if (!this.isPresenting()) {
+      this.canvas.removeAttribute('title');
+      this.target += Math.max(-2, Math.min(2, pixels / this.columnWidth()));
+      this.invalidate();
+      return;
+    }
+    // A trackpad sends fractional deltas throughout a gesture. In a project
+    // preview they turn pages; on the wall every delta rotates the camera.
+    const now = event.timeStamp;
+    if (now - this.wheelTime > 180 || Math.sign(this.wheelPixels) !== Math.sign(pixels)) this.wheelPixels = 0;
+    this.wheelTime = now;
+    if (now < this.nextWheel) return;
+    this.wheelPixels += pixels;
+    if (Math.abs(this.wheelPixels) >= 32) {
+      this.wheelPixels = 0;
+      this.nextWheel = now + 360;
+      this.step(Math.sign(pixels));
+    }
   }
 
   isPresenting() { return this.dialog.open && this.chosen >= 0; }
@@ -278,7 +372,7 @@ export class ScreenRoomViewer {
     if (this.isPresenting()) this.present(wrap(this.chosen + direction, this.items.length));
     else {
       this.canvas.removeAttribute('title');
-      this.target += direction;
+      this.target = Math.round(this.target) + direction;
       this.invalidate();
     }
   }
@@ -286,7 +380,11 @@ export class ScreenRoomViewer {
   present(index, animate = true) {
     if (!this.items[index] || this.chosen === index) return;
     const entering = !this.isPresenting();
-    if (entering) this.target = this.angle;
+    if (entering) {
+      this.target = this.angle;
+      this.clearDrag();
+      this.wheelTime = this.nextWheel = this.wheelPixels = 0;
+    }
     this.chosen = index;
     this.setStage(true);
     this.paintSelection(animate);
@@ -380,14 +478,17 @@ export class ScreenRoomViewer {
 
   invalidate() {
     if (!this.dialog.open || !this.scene || this.raf) return;
-    this.raf=requestAnimationFrame(now=>{
-      this.raf=0;
-      const elapsed=Math.min(64,Math.max(1,now-(this.lastFrame || now-16)));
-      this.lastFrame=now;
-      const diff=this.target-this.angle;
-      this.angle=this.reduced.matches || Math.abs(diff)<.002?this.target:this.angle+diff*(1-Math.exp(-elapsed/100));
-      this.scene.draw({selected:this.chosen,angle:this.angle,time:now/1000,reduced:this.reduced.matches});
-      if (this.angle!==this.target) this.invalidate();
+    this.frameTime ??= performance.now();
+    this.raf = requestAnimationFrame(now => {
+      this.raf = 0;
+      const elapsed = Math.max(0, Math.min(48, now - this.frameTime));
+      this.frameTime = now;
+      const distance = this.target - this.angle;
+      if (this.reduced.matches || Math.abs(distance) < .0005) this.angle = this.target;
+      else this.angle += distance * -Math.expm1(-elapsed / 110);
+      this.scene.draw({selected:this.chosen, angle:this.angle, time:now/1000, reduced:this.reduced.matches});
+      if (this.angle !== this.target) this.invalidate();
+      else this.frameTime = null;
     });
   }
 }

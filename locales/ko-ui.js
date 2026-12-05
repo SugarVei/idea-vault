@@ -2,7 +2,7 @@ export default {
   carouselRole: '캐러셀',
   description: 'SugarV의 인터랙티브 작품, 디자인 실험, 오픈 소스 컬렉션.', languageError: '언어를 불러오지 못했습니다. 다시 시도해 주세요.',
   title: 'Sugar의 보관함', rednoteProfile: 'SugarV의 샤오홍슈 프로필(새 탭에서 열림)', githubProfile: 'SugarV의 GitHub 프로필(새 탭에서 열림)',
-  works: '작품', categories: '작품 분류', viewMode: '작품 보기 방식', gridView: '격자 보기', panoramaView: '파노라마 보기', arcView: '원호 보기', dissolveView: '입자 전환 보기', compactView: '작은 카드 보기', catalogView: '작품 카탈로그', screenRoomEntry: '몰입형 전시관 입장', screenRoom: '몰입형 전시관',
+  works: '작품', categories: '작품 분류', viewMode: '작품 보기 방식', gridView: '격자 보기', panoramaView: '파노라마 보기', arcView: '원호 보기', dissolveView: '입자 전환 보기', compactView: '작은 카드 보기', screenRoom: '몰입형 전시관',
   arcRegion: '원호형 작품 갤러리', cardActions: '작품 메뉴', dissolveRegion: '입자 전환 갤러리', dissolvePrevious: '이전 작품', dissolveNext: '다음 작품',
   dissolveDesktopHelp: '드래그하거나 가로로 스크롤하세요. 방향키로도 이동할 수 있습니다.', dissolveTouchHelp: '좌우로 밀어 작품을 살펴보세요.',
   panoramaRegion: '파노라마 작품 갤러리', panoramaShow: '작품 보기', panoramaDetails: '상세 보기',

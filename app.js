@@ -6,8 +6,7 @@ import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=7';
 import { CompactGallery } from './compact-gallery.js?v=17';
 import { compactArtwork } from './compact-artwork.js?v=17';
-import { CatalogGallery } from './catalog.js?v=2';
-import { ScreenRoomViewer } from './screen-room-viewer.js?v=4';
+import { ScreenRoomViewer } from './screen-room-viewer.js?v=5';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
@@ -28,7 +27,7 @@ const UI = {
     rednoteProfile: 'SugarV 的小红书主页（在新标签页打开）',
     githubProfile: 'SugarV 的 GitHub 主页（在新标签页打开）',
     works: '作品', categories: '作品分类',
-    viewMode: '作品展示方式', gridView: '网格展示', panoramaView: '全景展示', arcView: '弧形展示', dissolveView: '粒子展示', compactView: '小卡片展示', catalogView: '作品目录', screenRoomEntry: '进入环幕展厅', screenRoom: '环幕展厅',
+    viewMode: '作品展示方式', gridView: '网格展示', panoramaView: '全景展示', arcView: '弧形展示', dissolveView: '粒子展示', compactView: '小卡片展示', screenRoom: '环幕展厅',
     arcRegion: '弧形作品画廊', cardActions: '作品操作',
     dissolveRegion: '粒子作品轮播', dissolvePrevious: '上一件作品', dissolveNext: '下一件作品',
     dissolveDesktopHelp: '拖动、横向滚动或按方向键切换', dissolveTouchHelp: '左右滑动切换',
@@ -85,7 +84,7 @@ const UI = {
     rednoteProfile: 'SugarV on Xiaohongshu (opens in a new tab)',
     githubProfile: 'SugarV on GitHub (opens in a new tab)',
     works: 'Work', categories: 'Project category',
-    viewMode: 'Project display mode', gridView: 'Grid view', panoramaView: 'Panorama view', arcView: 'Arc view', dissolveView: 'Dissolve view', compactView: 'Compact cards', catalogView: 'Catalog view', screenRoomEntry: 'Enter immersive gallery', screenRoom: 'Immersive gallery',
+    viewMode: 'Project display mode', gridView: 'Grid view', panoramaView: 'Panorama view', arcView: 'Arc view', dissolveView: 'Dissolve view', compactView: 'Compact cards', screenRoom: 'Immersive gallery',
     arcRegion: 'Arc project gallery', cardActions: 'Project actions',
     dissolveRegion: 'Dissolve project carousel', dissolvePrevious: 'Previous project', dissolveNext: 'Next project',
     dissolveDesktopHelp: 'Drag, scroll sideways or use the arrow keys', dissolveTouchHelp: 'Swipe to browse',
@@ -343,26 +342,32 @@ const updateLanguagePicker = mountLanguagePicker(languageButton, async lang => {
 let savedOnly = false;
 let indexedIdeas = [];
 const VIEW_MODE_STORAGE_KEY = 'vault-view-mode';
-const VIEW_MODES = ['grid', 'panorama', 'arc', 'dissolve', 'compact', 'catalog'];
+const VIEW_MODES = ['grid', 'panorama', 'arc', 'dissolve', 'compact', 'gallery'];
 function readViewMode() {
   const saved = store.get(VIEW_MODE_STORAGE_KEY);
-  return VIEW_MODES.includes(saved) ? saved : 'grid';
+  return saved !== 'gallery' && VIEW_MODES.includes(saved) ? saved : 'grid';
 }
-const routeView = () => new URLSearchParams(location.search).get('view');
-const catalogInUrl = () => ['catalog', 'gallery'].includes(routeView());
+
 function routedViewMode() {
-  if (routeView() === 'gallery' && VIEW_MODES.includes(history.state?.vaultDisplayMode)) return history.state.vaultDisplayMode;
-  return catalogInUrl() ? 'catalog' : readViewMode();
+  const url = new URL(location.href);
+  const route = url.searchParams.get('view');
+  if (route === 'gallery') return 'gallery';
+  if (route === 'catalog') {
+    url.searchParams.delete('view');
+    history.replaceState({ ...history.state, vaultDisplayMode: 'grid', vaultScreenRoom: false }, '', url);
+    return 'grid';
+  }
+  const mode = history.state?.vaultDisplayMode;
+  if (mode === 'catalog') return 'grid';
+  return mode !== 'gallery' && VIEW_MODES.includes(mode) ? mode : readViewMode();
 }
-let openRoomOnLoad = routeView() === 'gallery';
+
 let viewMode = routedViewMode();
 let gridPreviewsPending = false;
 const panoramaHost = $('#panorama');
 const arcHost = $('#arc-coverflow');
 const dissolveHost = $('#dissolve-carousel');
 const compactHost = $('#compact-gallery');
-const catalogHost = $('#catalog-gallery');
-const catalogIntro = $('#catalog-intro');
 const carouselHosts = { panorama: panoramaHost, arc: arcHost, dissolve: dissolveHost };
 let centeredPreview = null;
 const galleryActions = {
@@ -387,53 +392,18 @@ const panorama = new Panorama(panoramaHost, galleryActions);
 const arc = new ArcCoverflow(arcHost, galleryActions);
 const dissolve = new DissolveCarousel(dissolveHost, galleryActions, icon);
 const compact = new CompactGallery(compactHost, galleryActions, icon);
-let catalogGallery;
 const screenRoomDialog = $('#screen-room');
-const screenRoomEntry = $('#screen-room-entry');
+const screenRoomEntry = $('[data-view-mode="gallery"]');
 let screenRoomViewer;
-let roomProjects = [];
-let roomTrigger;
-
-function roomUrl(mode) {
-  const url = new URL(location.href);
-  url.searchParams.set('view', mode);
-  return url;
-}
-
-function openScreenRoom(index, trigger = screenRoomEntry) {
-  if (!roomProjects.length || screenRoomDialog.open) return;
-  screenRoomViewer ??= new ScreenRoomViewer(screenRoomDialog, { onDetails: galleryActions.onOpen, onExit: exitScreenRoom });
-  screenRoomViewer.setItems(roomProjects, state.lang);
-  openRoomOnLoad = false;
-  roomTrigger = trigger;
-  if (routeView() !== 'gallery') {
-    const originState = { ...history.state, vaultDisplayMode: viewMode };
-    history.replaceState(originState, '');
-    history.pushState({ ...originState, vaultScreenRoom: true }, '', roomUrl('gallery'));
-  }
-  screenRoomViewer.open(index, trigger);
-}
 
 function exitScreenRoom() {
-  openRoomOnLoad = false;
-  if (screenRoomDialog.open) screenRoomDialog.close();
-  if (!roomTrigger) return;
-  const trigger = roomTrigger.isConnected ? roomTrigger : screenRoomEntry;
-  roomTrigger = null;
-  if (routeView() === 'gallery') {
-    if (history.state?.vaultScreenRoom) history.back();
-    else history.replaceState(history.state, '', roomUrl('catalog'));
-  }
-  trigger.focus({ preventScroll: true });
+  if (viewMode !== 'gallery') return;
+  if (history.state?.vaultScreenRoom) history.back();
+  else selectViewMode('grid');
+  screenRoomEntry.focus({ preventScroll: true });
 }
 
-screenRoomEntry.addEventListener('click', () => openScreenRoom());
-addEventListener('popstate', () => {
-  openRoomOnLoad = routeView() === 'gallery';
-  if (!openRoomOnLoad && screenRoomDialog.open) exitScreenRoom();
-  const mode = history.state?.vaultDisplayMode;
-  setViewMode(VIEW_MODES.includes(mode) ? mode : routedViewMode(), false);
-});
+addEventListener('popstate', () => setViewMode(routedViewMode()));
 const catalogFilms = new Map([
   [DALA_HOMEPAGE_URL, 'catalog-media/dala-homepage.mp4'],
   [FRUIT_JELLY_URL, 'catalog-media/fruit-jelly.mp4'],
@@ -446,7 +416,7 @@ const catalogFilms = new Map([
   ['https://sugarvei.github.io/idea-vault/assets/pelican-ride.mp4', 'catalog-media/pelican-ride.mp4']
 ]);
 
-function catalogItem(item) {
+function roomItem(item) {
   const idea = state.ideas[item.index];
   const wallSrc = item.coverSrc.startsWith('assets/') ? item.coverSrc : compactArtwork(item).src;
   const weatherPreview = !item.locked && idea.url === WEATHERGLASS_URL;
@@ -454,7 +424,6 @@ function catalogItem(item) {
     ...item, wallSrc, url: item.locked ? '' : idea.url, category: idea.category || 'other',
     roomFilm: weatherPreview ? 'room-media/weather-film.mp4' : '',
     roomPoster: weatherPreview ? 'room-media/weather-still.webp' : '',
-    year: idea.year || '', date: idea.published_at || idea.created_at || '',
     titleZh: idea.title_zh || '', titleEn: idea.title_en || '', description: item.locked ? '' : pick(idea, 'line'),
     kindZh: idea.kind_zh, kindEn: idea.kind_en, tagsZh: idea.tags_zh, tagsEn: idea.tags_en,
     motionSrc: item.locked ? '' : catalogFilms.get(idea.url) || ''
@@ -463,8 +432,7 @@ function catalogItem(item) {
 
 function renderViewSwitch() {
   const s = t();
-  const labels = { grid: s.gridView, panorama: s.panoramaView, arc: s.arcView, dissolve: s.dissolveView, compact: s.compactView, catalog: s.catalogView };
-  document.body.classList.toggle('catalog-mode', viewMode === 'catalog');
+  const labels = { grid: s.gridView, panorama: s.panoramaView, arc: s.arcView, dissolve: s.dissolveView, compact: s.compactView, gallery: s.screenRoom };
   $('#view-switch').setAttribute('aria-label', s.viewMode);
   screenRoomDialog.setAttribute('aria-label', s.screenRoom);
   for (const button of document.querySelectorAll('[data-view-mode]')) {
@@ -625,7 +593,7 @@ function syncGalleryViews() {
     return {
       key, index, title: pick(idea, 'title'), locked, accent: accent.startsWith('#') ? accent : '',
       coverSrc,
-      subtitle: locked ? s.passwordRequired : pick(idea, 'kind') || pick(idea, 'line'),
+      subtitle: projectSubtitle(idea, locked),
       coverHtml: galleryCoverHtml(idea, locked, accent, coverSrc), bookmarked: bookmarks.has(bookmark), pinned: pins.includes(bookmark)
     };
   });
@@ -636,7 +604,7 @@ function syncGalleryViews() {
     show: s.panoramaShow, details: s.panoramaDetails, carouselRole: s.carouselRole,
     bookmark: s.bookmark, unbookmark: s.unsave, pin: s.pin, unpin: s.unpin
   };
-  if (viewMode !== 'compact' && viewMode !== 'catalog') {
+  if (viewMode !== 'compact' && viewMode !== 'gallery') {
     panorama.setItems(items, { ...labels, region: s.panoramaRegion });
     arc.setItems(items, { ...labels, region: s.arcRegion });
     dissolve.setItems(items, {
@@ -649,31 +617,37 @@ function syncGalleryViews() {
   dissolve.setActive(viewMode === 'dissolve' && items.length > 0);
   compactHost.hidden = viewMode !== 'compact' || !items.length;
   if (viewMode === 'compact') compact.setItems(items, { ...labels, actions: s.cardActions, region: s.compactView });
-  const browsingCatalog = viewMode === 'catalog';
-  catalogIntro.hidden = !browsingCatalog;
-  catalogHost.hidden = !browsingCatalog;
-  roomProjects = items.map(catalogItem);
-  screenRoomEntry.disabled = !roomProjects.length;
-  if (browsingCatalog) {
-    catalogGallery ??= new CatalogGallery(catalogHost, { onOpen: openScreenRoom, onBookmark: galleryActions.onBookmark });
-    catalogGallery.setItems(roomProjects, state.lang);
+  screenRoomEntry.disabled = !items.length;
+  if (viewMode === 'gallery' && items.length) {
+    screenRoomViewer ??= new ScreenRoomViewer(screenRoomDialog, { onDetails: galleryActions.onOpen, onExit: exitScreenRoom });
+    screenRoomViewer.setItems(items.map(roomItem), state.lang);
+    if (!screenRoomDialog.open) screenRoomViewer.open();
+  } else if (screenRoomDialog.open) {
+    screenRoomDialog.close();
   }
-  if (screenRoomDialog.open) screenRoomViewer.setItems(roomProjects, state.lang);
-  else if (openRoomOnLoad && roomProjects.length) openScreenRoom();
-  catalogGallery?.setActive?.(browsingCatalog);
 }
 
-function setViewMode(mode, persist = true) {
-  if (!VIEW_MODES.includes(mode)) return;
-  viewMode = mode;
-  if (persist) {
-    openRoomOnLoad = false;
+function selectViewMode(mode) {
+  if (!VIEW_MODES.includes(mode) || mode === viewMode) return;
+  const url = new URL(location.href);
+  if (mode === 'gallery') {
+    const origin = { ...history.state, vaultDisplayMode: viewMode };
+    history.replaceState(origin, '');
+    url.searchParams.set('view', 'gallery');
+    history.pushState({ ...origin, vaultScreenRoom: true }, '', url);
+  } else {
     store.set(VIEW_MODE_STORAGE_KEY, mode);
-    const url = new URL(location.href);
-    if (mode === 'catalog') url.searchParams.set('view', 'catalog');
-    else if (catalogInUrl()) url.searchParams.delete('view');
-    if (url.href !== location.href || history.state?.vaultDisplayMode) history.replaceState({ ...history.state, vaultDisplayMode: mode }, '', url);
+    if (['catalog', 'gallery'].includes(url.searchParams.get('view'))) url.searchParams.delete('view');
+    history.replaceState({ ...history.state, vaultDisplayMode: mode, vaultScreenRoom: false }, '', url);
   }
+  setViewMode(mode);
+}
+
+function setViewMode(mode) {
+  if (viewMode === 'gallery' && mode !== 'gallery' && screenRoomDialog.open) {
+    for (const dialog of document.querySelectorAll('dialog[open]:not(#screen-room)')) dialog.close();
+  }
+  viewMode = mode;
   renderTheme();
   if (mode !== 'grid') grid.querySelectorAll('video').forEach(video => video.pause());
   if (mode === 'grid' && gridPreviewsPending) mountGridPreviews();
@@ -683,7 +657,7 @@ function setViewMode(mode, persist = true) {
 }
 
 function renderTheme() {
-  const dark = themePreference === 'dark' || (themePreference !== 'light' && viewMode === 'catalog');
+  const dark = themePreference === 'dark';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   $('meta[name="theme-color"]').content = dark ? '#151516' : '#ffffff';
   themeSwitch.setAttribute('aria-checked', String(dark));
@@ -775,10 +749,25 @@ function projectMediaHtml({ title, locked, photos, url, demo, kind }, { lazy = f
     : '<div class="project-frame" data-kind="' + kind + '" data-preview-url="' + esc(url) + '" data-title="' + previewTitle + '" data-preview-state="cover">' + poster + control + '</div>';
 }
 
+const cardCategories = {
+  zh: { '3d': '三维', '2d': '交互', video: '影像', factory: '工业资源', other: '收藏' },
+  en: { '3d': '3D', '2d': 'Interactive', video: 'Film', factory: 'Industry', other: 'Collection' },
+  ja: { '3d': '3D', '2d': 'インタラクティブ', video: '映像', factory: '産業資料', other: 'コレクション' },
+  ko: { '3d': '3D', '2d': '인터랙티브', video: '영상', factory: '산업 자료', other: '컬렉션' },
+  es: { '3d': '3D', '2d': 'Interactivo', video: 'Vídeo', factory: 'Industria', other: 'Colección' }
+};
+
+function projectSubtitle(idea, locked) {
+  return locked ? t().passwordRequired : pick(idea, 'kind') || pick(idea, 'line');
+}
+
 function cardHtml(idea, index) {
   const s = t();
   const preview = projectPreview(idea);
-  const { title, locked, demo, kind } = preview;
+  const { title, locked, demo } = preview;
+  const subtitle = projectSubtitle(idea, locked);
+  const categories = cardCategories[state.lang];
+  const category = Object.hasOwn(categories, idea.category) ? categories[idea.category] : categories.other;
   const details = esc((locked ? s.passwordRequired + ': ' : s.details) + title);
   const active = bookmarks.has(bookmarkKey(idea));
   const bookmarkLabel = esc((active ? s.unsave : s.bookmark) + ' · ' + title);
@@ -787,12 +776,13 @@ function cardHtml(idea, index) {
   const experienceLink = !locked && SEED_PROJECT_URLS.includes(idea.url)
     ? '<a class="card-repo-link" href="' + esc(idea.url) + '" target="_blank" rel="noopener" aria-label="' + esc(title + ' · ' + s.open) + '">' + esc(s.open) + ' ↗</a>'
     : '';
-  const media = projectMediaHtml(preview, { lazy: index > 5 || viewMode === 'compact' || viewMode === 'catalog' });
-  const hint = locked ? s.passwordRequired : idea.published === false ? s.draft : idea.category === 'factory' ? s.resource : demo ? demoHint(demo, s.demo) : kind === 'film' ? s.film : kind === 'site' ? s.preview : s.cover;
+  const media = projectMediaHtml(preview, { lazy: index > 5 || viewMode === 'compact' || viewMode === 'gallery' });
+  const hint = idea.published === false ? s.draft : demo ? demoHint(demo, s.demo) : '';
   const sourceLabel = idea.url === STILLROOM_URL ? 'GitHub' : s.source;
   const repoLink = !locked && isHttp(idea.repo)
     ? '<a class="card-repo-link" href="' + esc(idea.repo) + '" target="_blank" rel="noopener" aria-label="' + esc(title + ' · ' + sourceLabel) + '">' + esc(sourceLabel) + ' ↗</a>'
     : '';
+  const actions = experienceLink + repoLink + (hint ? '<span class="card-hint">' + esc(hint) + '</span>' : '');
   return '<article class="project-card" data-index="' + index + '" style="--preview-accent:' + previewAccent(idea) + '"' + (locked ? ' data-password-required="true"' : '') + '>' +
     '<div class="stage">' +
       '<button type="button" class="stage-details" data-card-details aria-label="' + details + '"></button>' +
@@ -800,8 +790,13 @@ function cardHtml(idea, index) {
       '<button type="button" class="pin-button" data-pin aria-pressed="' + pinned + '" aria-label="' + pinLabel + '" title="' + pinLabel + '">' + icon('pin') + '<span>' + esc(pinned ? s.pinned : s.pin) + '</span></button>' +
       '<button type="button" class="bookmark icon-button" data-bookmark aria-pressed="' + active + '" aria-label="' + bookmarkLabel + '" title="' + bookmarkLabel + '">' + icon('bookmark') + '</button>' +
     '</div>' +
-    '<div class="card-caption"><h2><button type="button" class="project-title" data-card-details aria-label="' + details + '">' + esc(title) + '</button></h2>' +
-    '<span class="card-caption-meta">' + experienceLink + repoLink + '<span class="project-kind">' + esc(hint) + '</span></span></div>' +
+    '<div class="card-caption"><div class="card-caption-heading"><h2><button type="button" class="project-title" data-card-details aria-label="' + details + '">' + esc(title) + '</button></h2>' +
+      '<span class="card-category">' + esc(category) + '</span></div>' +
+      (subtitle || actions ? '<div class="card-caption-details">' +
+        (subtitle ? '<p class="project-kind">' + esc(subtitle) + '</p>' : '') +
+        (actions ? '<div class="card-caption-actions">' + actions + '</div>' : '') +
+      '</div>' : '') +
+    '</div>' +
   '</article>';
 }
 
@@ -809,8 +804,7 @@ function renderGrid() {
   grid.hidden = viewMode !== 'grid';
   // Reconcile previously mounted views after a catalog or account refresh.
   if (viewMode !== 'compact' && compact.cards.size) compact.setItems([], { region: t().compactView });
-  if (viewMode !== 'catalog' && catalogGallery?.items.length) catalogGallery.setItems([], state.lang);
-  if (viewMode === 'compact' || viewMode === 'catalog') {
+  if (viewMode === 'compact' || viewMode === 'gallery') {
     if (arc.items.length) arc.setItems([], arc.labels);
     if (dissolve.items.length) dissolve.setItems([], dissolve.labels);
   }
@@ -819,7 +813,7 @@ function renderGrid() {
     (state.isAdmin ? '<button type="button" class="stage import-card" data-act="add"><span aria-hidden="true">+</span>' + esc(t().add) + '</button>' : '');
   grid.removeAttribute('aria-busy');
   applyPinOrder(false);
-  gridPreviewsPending = viewMode === 'compact' || viewMode === 'catalog';
+  gridPreviewsPending = viewMode === 'compact' || viewMode === 'gallery';
   if (gridPreviewsPending) livePreviews.reset([]);
   else mountGridPreviews();
   applyFilter();
@@ -1143,8 +1137,7 @@ function showSheet(idea, origin) {
   sheet.querySelector('[data-delete]')?.addEventListener('click', () => deleteIdea(idea));
   sheet.querySelector('[data-tutorial]')?.addEventListener('click', () => openTutorial(idea.url));
   sheet.showModal();
-  const galleryPreview = viewMode === 'catalog' || screenRoomDialog.open;
-  enhanceCatalogPreview(sheet, galleryPreview ? {
+  enhanceCatalogPreview(sheet, screenRoomDialog.open ? {
     motionSrc: catalogFilms.get(idea.url) || '', type: pick(idea, 'kind'), previewLabel: s.preview
   } : null);
   if (origin) {
@@ -1558,7 +1551,7 @@ async function reload() { await loadIdeas(); renderAll(); }
 
 document.addEventListener('click', event => {
   const viewButton = event.target.closest('[data-view-mode]');
-  if (viewButton) setViewMode(viewButton.dataset.viewMode);
+  if (viewButton) selectViewMode(viewButton.dataset.viewMode);
   const filter = event.target.closest('[data-filter]');
   if (filter) {
     state.filter = filter.dataset.filter;
@@ -1596,8 +1589,10 @@ addEventListener('storage', event => {
     themePreference = store.get('vault-theme');
     renderTheme();
   }
-  if (event.key === VIEW_MODE_STORAGE_KEY || event.key === null) {
-    setViewMode(routedViewMode(), false);
+  if ((event.key === VIEW_MODE_STORAGE_KEY || event.key === null) && viewMode !== 'gallery') {
+    const mode = readViewMode();
+    history.replaceState({ ...history.state, vaultDisplayMode: mode }, '');
+    setViewMode(mode);
   }
   if (event.key !== PIN_STORAGE_KEY && event.key !== null) return;
   pins = readPins();

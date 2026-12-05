@@ -215,10 +215,9 @@ export class ScreenRoomViewer {
     else this.showOverview(Boolean(previous) && !document.querySelector('dialog[open]:not(#screen-room)'));
   }
 
-  open(originalIndex, trigger) {
+  open() {
     if (!this.items.length) return;
     this.search.reset();
-    this.trigger = trigger;
     if (!this.dialog.open) this.dialog.showModal();
     if (!this.scene) {
       try { this.scene = createScreenRoom(this.canvas, {onReady: () => this.invalidate()}); }
@@ -226,11 +225,9 @@ export class ScreenRoomViewer {
     }
     this.scene?.setItems(this.items);
     this.chosen = -1;
-    const selected = originalIndex == null ? -1 : this.items.findIndex(item => item.index === originalIndex);
-    this.angle = this.target = Math.max(0, selected);
+    this.angle = this.target = 0;
     this.updateLabels();
-    if (selected >= 0) this.present(selected, false);
-    else this.showOverview(true);
+    this.showOverview(true);
   }
 
   updateLabels() {

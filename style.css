@@ -136,11 +136,7 @@ svg { display: block; flex: none; }
 }
 .view-switch-button:hover, .view-switch-button[aria-pressed="true"] { color: var(--switch-active); background: var(--switch-fill); }
 .view-switch-button svg { width: 16px; height: 16px; }
-.view-switch-room {
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-  width: auto; padding-inline: 9px; border-radius: 999px; font-size: 12px; white-space: nowrap;
-}
-.view-switch-room:disabled { opacity: .5; cursor: default; }
+.view-switch-button:disabled { opacity: .5; cursor: default; }
 @media (max-width: 760px) {
   .gallery-toolbar { flex-wrap: wrap; }
   .gallery-toolbar .chips { flex: 1 1 100%; }

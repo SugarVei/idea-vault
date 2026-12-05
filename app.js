@@ -4,8 +4,8 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=6';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=7';
-import { CompactGallery } from './compact-gallery.js?v=17';
-import { compactArtwork } from './compact-artwork.js?v=17';
+import { CompactGallery } from './compact-gallery.js?v=18';
+import { compactArtwork } from './compact-artwork.js?v=18';
 import { ScreenRoomViewer } from './screen-room-viewer.js?v=5';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
@@ -154,9 +154,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=try-on-orbit'),
-  ja: () => import('./locales/ja-content.js?v=try-on-orbit'),
-  es: () => import('./locales/es-content.js?v=try-on-orbit')
+  ko: () => import('./locales/ko-content.js?v=canvas-motion'),
+  ja: () => import('./locales/ja-content.js?v=canvas-motion'),
+  es: () => import('./locales/es-content.js?v=canvas-motion')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -202,7 +202,7 @@ const PROCEDURAL_BUILDINGS_URL = 'https://sugarvei.github.io/procedural-building
 const PUNCH_DRIVE_URL = 'https://works.sugarv.mom/sumo-cars/';
 const STILLROOM_URL = 'https://stillroom-studio-1.vercel.app/';
 const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
-const GRID_COVER_URLS = new Set([SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL, 'https://works.sugarv.mom/agent-loading-states/']);
+const GRID_COVER_URLS = new Set([SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL]);
 const SEED_PROJECT_URLS = [SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
 const PROJECT_DOWNLOADS = new Map([
   [SUGARV_CANVAS_URL, { path: './sugarv-canvas/source.zip', name: 'sugarv-canvas-studio-source.zip', label: 'downloadSourceZip' }],
@@ -407,7 +407,6 @@ addEventListener('popstate', () => setViewMode(routedViewMode()));
 const catalogFilms = new Map([
   [DALA_HOMEPAGE_URL, 'catalog-media/dala-homepage.mp4'],
   [FRUIT_JELLY_URL, 'catalog-media/fruit-jelly.mp4'],
-  ['https://works.sugarv.mom/agent-loading-states/', 'catalog-media/agent-loading-states.mp4'],
   [CASE_STUDIO_URL, 'catalog-media/case-studio.mp4'],
   [WEATHERGLASS_URL, 'catalog-media/weatherglass.mp4'],
   [IPHONE_PRODUCT_URL, 'catalog-media/iphone-18-pro-design-system.mp4'],

@@ -2,7 +2,7 @@ export const projects = {
   "https://works.sugarv.mom/sugarv-canvas/": {
     "title": "SugarV Canvas",
     "kind": "Editor de páginas web interactivas",
-    "line": "Arrastra los componentes de una biblioteca de 47 piezas interactivas para crear tu propia página web.",
+    "line": "Crea tu página con componentes interactivos y 20 animaciones de carga para tareas como buscar, planificar o escribir.",
     "lead": "Coloca componentes, texto e imágenes libremente y ajusta por separado las versiones para escritorio y móvil. Prueba las interacciones en la vista previa. El borrador se guarda en tu navegador y puedes exportar la página como un único archivo HTML que funciona sin conexión.",
     "tags": [
       "Lienzo libre",
@@ -140,21 +140,6 @@ export const projects = {
       "estilos arquitectónicos",
       "nodos de geometría",
       "ambientes de iluminación"
-    ]
-  },
-  "https://works.sugarv.mom/agent-loading-states/": {
-    "title": "Agent · Estados de carga",
-    "kind": "Colección de componentes interactivos",
-    "line": "Sigue el punto que recorre una línea o el precio que se detiene. Abre una tarjeta para repetir su animación.",
-    "lead": "Recreación en Canvas de 20 animaciones de «agent loading states», de Ben Louis. Puedes verlas juntas, ampliar una tarjeta o cambiar de estado con un gesto o las flechas del teclado. La galería también funciona sin conexión en un único archivo HTML.",
-    "tags": [
-      "Animaciones de carga",
-      "Interfaces de agentes",
-      "Componentes de interfaz"
-    ],
-    "facts": [
-      "estados de carga",
-      "archivo HTML sin conexión"
     ]
   },
   "https://works.sugarv.mom/case-studio/": {

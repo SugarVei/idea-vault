@@ -205,6 +205,7 @@ const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
 const GRID_COVER_URLS = new Set([SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL]);
 const SEED_PROJECT_URLS = [SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
 const PROJECT_DOWNLOADS = new Map([
+  [CASE_STUDIO_URL, { path: 'https://github.com/SugarVei/case-studio/archive/refs/heads/main.zip', name: 'case-studio-source.zip', label: 'downloadSourceZip' }],
   [SUGARV_CANVAS_URL, { path: './sugarv-canvas/source.zip', name: 'sugarv-canvas-studio-source.zip', label: 'downloadSourceZip' }],
   [MIRE_URL, { path: './mire/source.zip', name: 'mire-after-hours-source.zip', label: 'downloadSourceZip' }],
   [MIRA_BENTO_URL, { path: './mira-bento/index.html', name: 'mira-okafor.html', label: 'downloadHtml' }],

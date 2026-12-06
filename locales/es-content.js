@@ -51,7 +51,7 @@ export const projects = {
     "title": "SugarV Canvas",
     "kind": "Editor de páginas web interactivas",
     "line": "Crea tu página con componentes interactivos y 20 animaciones de carga para tareas como buscar, planificar o escribir.",
-    "lead": "Coloca componentes, texto e imágenes libremente y ajusta por separado las versiones para escritorio y móvil. Prueba las interacciones en la vista previa. El borrador se guarda en tu navegador y puedes exportar la página como un único archivo HTML que funciona sin conexión.",
+    "lead": "Coloca componentes, texto e imágenes libremente y ajusta por separado las versiones para escritorio y móvil. Prueba las interacciones en la vista previa. Como visitante, tus borradores se guardan en este navegador. Al iniciar sesión, los borradores de tu cuenta se sincronizan con la nube. Puedes exportar la página como un único archivo HTML que funciona sin conexión.",
     "tags": [
       "Lienzo libre",
       "Diseño web",

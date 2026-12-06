@@ -158,8 +158,8 @@
     "kind_en": "Interactive website editor",
     "line_zh": "把交互组件拖进画布，搭建网页，也能加入搜索、规划、写作等 20 种 Agent 加载动效。",
     "line_en": "Build a web page with interactive components, including 20 agent loading animations for tasks such as searching, planning and writing.",
-    "lead_zh": "把组件、文字和图片自由摆放在画布上，分别调整桌面和手机布局。切换到预览即可试玩。草稿保存在当前浏览器，完成后可导出一个离线也能交互的 HTML 文件。",
-    "lead_en": "Arrange components, text and images on a freeform canvas, then adjust the desktop and mobile layouts separately. Switch to preview to try the page. Drafts are saved in your browser, and the finished page exports as a single HTML file that works offline.",
+    "lead_zh": "把组件、文字和图片自由摆放在画布上，分别调整桌面和手机布局。切换到预览即可试玩。访客草稿保存在当前浏览器。登录后，账号中的草稿会同步到云端。完成后可导出一个离线也能交互的 HTML 文件。",
+    "lead_en": "Arrange components, text and images on a freeform canvas, then adjust the desktop and mobile layouts separately. Switch to preview to try the page. Guest drafts stay in this browser. When you sign in, your account drafts sync to the cloud. The finished page exports as a single HTML file that works offline.",
     "tags_zh": [
       "自由画布",
       "网页设计",

@@ -1,5 +1,40 @@
 [
   {
+    "sort": -16,
+    "published": true,
+    "published_at": "2026-12-06",
+    "category": "3d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#bd935d",
+    "url": "https://works.sugarv.mom/aerive/",
+    "repo": "https://github.com/SugarVei/aerive-zh",
+    "images": [
+      "assets/aerive-cover.webp"
+    ],
+    "title_zh": "AERIVE 私人航空",
+    "title_en": "AERIVE Private Aviation",
+    "kind_zh": "私人航空与 3D 订座",
+    "kind_en": "Private aviation & 3D seat booking",
+    "line_zh": "穿过舷窗看云海，再走进客舱，为里斯本飞往东京的航班选座。",
+    "line_en": "Look out over the clouds, then step inside the cabin to choose a seat from Lisbon to Tokyo.",
+    "lead_zh": "中文版 AERIVE 保留了舷窗开场与机队展示。进入 Sterna，点选座椅看窗外风景，或参观空中官邸的会客厅、卧室和浴室。预留座位后可查看登机牌。",
+    "lead_en": "The Chinese edition of AERIVE opens on a cabin window and introduces the fleet. Enter Sterna to try the view from a seat or tour the Loft’s lounge, bedroom and bath. Reserve a seat to see your boarding pass.",
+    "tags_zh": [
+      "机舱选座",
+      "舷窗视角",
+      "登机牌"
+    ],
+    "tags_en": [
+      "Cabin seat map",
+      "Window views",
+      "Boarding pass"
+    ],
+    "facts": [],
+    "tech": "Three.js · WebGL · JavaScript",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -15,
     "published": true,
     "published_at": "2026-12-06",

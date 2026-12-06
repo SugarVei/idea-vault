@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/aerive/": {
+    "title": "AERIVE · Aviación privada",
+    "kind": "Aviación privada y reserva de asientos en 3D",
+    "line": "Mira las nubes por la ventanilla y entra en la cabina para elegir tu asiento de Lisboa a Tokio.",
+    "lead": "La edición china de AERIVE presenta su flota desde una ventanilla. En Sterna puedes ver el paisaje desde tu asiento o recorrer el salón, el dormitorio y el baño de la suite Loft. Reserva un asiento para ver tu tarjeta de embarque.",
+    "tags": [
+      "Plano de cabina",
+      "Vista desde la ventanilla",
+      "Tarjeta de embarque"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/swayline/": {
     "title": "Swayline",
     "kind": "Péndulo 3D interactivo",

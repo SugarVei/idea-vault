@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/aerive/": {
+    "title": "AERIVE 프라이빗 항공",
+    "kind": "프라이빗 항공과 3D 좌석 예약",
+    "line": "창밖으로 구름을 바라보고, 리스본에서 도쿄로 향하는 기내에서 좌석을 골라 보세요.",
+    "lead": "중국어판 AERIVE는 기내 창문에서 시작해 항공기를 소개합니다. Sterna에서는 좌석에 앉아 창밖 풍경을 보거나 로프트의 라운지, 침실, 욕실을 둘러볼 수 있습니다. 좌석을 예약하면 탑승권이 표시됩니다.",
+    "tags": [
+      "기내 좌석 배치도",
+      "창가 전망",
+      "탑승권"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/swayline/": {
     "title": "Swayline",
     "kind": "인터랙티브 3D 진자",

@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/swayline/": {
+    "title": "Swayline",
+    "kind": "Péndulo 3D interactivo",
+    "line": "Arrastra la plomada de latón y suéltala. Al oscilar, la cuerda revela el texto del otro lado.",
+    "lead": "Recreación de la vista previa pública de Swayline, de Scrolltide. Cada uno de los ocho temas, desde un estudio de arquitectura hasta un club de boxeo, tiene un objeto 3D distinto que puedes agarrar y balancear. Cambia el tema y ajusta la velocidad y los colores.",
+    "tags": [
+      "Física del péndulo",
+      "WebGL",
+      "Tipografía cinética"
+    ],
+    "facts": []
+  },
   "https://sugarvei.github.io/halston-zh/": {
     "title": "Halston Inmobiliaria",
     "kind": "Sitio inmobiliario en chino",

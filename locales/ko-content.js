@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/swayline/": {
+    "title": "Swayline",
+    "kind": "인터랙티브 3D 진자",
+    "line": "황동 추를 끌었다가 놓으면 흔들리는 줄 너머로 다른 문구가 나타납니다.",
+    "lead": "Scrolltide의 Swayline 공개 미리보기를 바탕으로 재현했습니다. 건축 스튜디오부터 복싱 클럽까지 여덟 가지 테마마다 서로 다른 3D 물체를 잡고 흔들 수 있습니다. 테마를 바꾸고 흔들리는 속도와 색상도 조절해 보세요.",
+    "tags": [
+      "진자 운동",
+      "WebGL",
+      "키네틱 타이포그래피"
+    ],
+    "facts": []
+  },
   "https://sugarvei.github.io/halston-zh/": {
     "title": "Halston 부동산",
     "kind": "중국어 부동산 웹사이트",

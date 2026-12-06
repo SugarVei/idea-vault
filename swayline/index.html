@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#242629"><title>Swayline · Plumbline atelier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23242629'/%3E%3Cpath d='M18 1l-5 19' stroke='%23e6e1cf'/%3E%3Cpath d='M10 19l6 2-6 8z' fill='%23c79c45'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-theme="0">
+<h1 class="sr" id="description">Plumbline atelier</h1>
+<div class="world question" aria-hidden="true"><div class="phrase"></div><footer><b></b><small></small></footer></div>
+<div class="world answer" aria-hidden="true"><div class="phrase"></div><footer><b></b><small></small></footer></div>
+<div class="beam" aria-hidden="true"></div><div class="cord" aria-hidden="true"></div><div id="object" aria-hidden="true"></div>
+<button class="grab" aria-label="Swing the pendant. Drag to throw, or use the arrow keys." title="Grab and throw"></button>
+<header>
+<div class="identity"><span class="mark"></span><span><strong></strong><span class="suffix"></span></span></div>
+<nav aria-label="Business themes" id="themes"></nav>
+<button id="cta"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7"/></svg></button>
+</header>
+<button id="customise" aria-expanded="false" aria-controls="options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h10m5 0h5M2 17h3m6 0h11"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Customise</button>
+<section id="options" hidden role="dialog" aria-labelledby="settings-title">
+<div class="panel-head"><h2 id="settings-title">Customise</h2><button id="close" class="icon" aria-label="Close settings">×</button></div>
+<div class="fields">
+<label>Question<textarea rows="2" id="edit-question" maxlength="100"></textarea></label>
+<label>Answer<textarea rows="2" id="edit-answer" maxlength="100"></textarea></label>
+<div class="pair"><label>Left background<input type="color" id="left-color"></label><label>Right background<input type="color" id="right-color"></label></div>
+<label><span>Swing speed <output id="speed-value"></output></span><input type="range" id="speed" min="0.4" max="1.8" step=".05"></label>
+<label><span>Swing arc <output id="arc-value"></output></span><input type="range" id="arc" min=".45" max="1.25" step=".05"></label>
+<div class="panel-actions"><button id="reset">Reset theme</button><button id="motion" aria-pressed="false">Pause swing</button></div>
+</div>
+</section>
+<div id="status" class="sr" role="status"></div>
+</main>
+<script src="vendor/three.min.js"></script><script src="objects.js"></script><script src="type-assets/manifest.js"></script><script src="brands.js"></script><script src="app.js"></script>
+</body></html>

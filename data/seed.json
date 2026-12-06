@@ -1,5 +1,40 @@
 [
   {
+    "sort": -15,
+    "published": true,
+    "published_at": "2026-12-06",
+    "category": "3d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#bd9a57",
+    "url": "https://works.sugarv.mom/swayline/",
+    "repo": "https://github.com/SugarVei/swayline",
+    "images": [
+      "assets/swayline-cover.webp"
+    ],
+    "title_zh": "Swayline",
+    "title_en": "Swayline",
+    "kind_zh": "3D 摆锤交互",
+    "kind_en": "Interactive 3D pendulum",
+    "line_zh": "拖动一枚黄铜线锤，松手，让摆绳扫出另一侧的文字。",
+    "line_en": "Drag the brass plumb bob and release it. The swinging cord reveals the words on the other side.",
+    "lead_zh": "依据 Scrolltide 的 Swayline 公开预览重建。从建筑工作室到拳击俱乐部，八个主题各有一件可拖动的 3D 挂饰。切换主题，再调整摆动速度和配色。",
+    "lead_en": "Reconstructed from Scrolltide’s public Swayline preview. Eight themes, from an architecture studio to a boxing club, each have a different 3D object to grab and swing. Switch themes, then adjust the speed and colours.",
+    "tags_zh": [
+      "摆锤物理",
+      "WebGL",
+      "动态排版"
+    ],
+    "tags_en": [
+      "Pendulum physics",
+      "WebGL",
+      "Kinetic typography"
+    ],
+    "facts": [],
+    "tech": "Three.js · WebGL · JavaScript",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -14,
     "published": true,
     "published_at": "2026-12-06",

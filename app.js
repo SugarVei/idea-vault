@@ -4,8 +4,8 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=6';
 import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=7';
-import { CompactGallery } from './compact-gallery.js?v=18';
-import { compactArtwork } from './compact-artwork.js?v=18';
+import { CompactGallery } from './compact-gallery.js?v=19';
+import { compactArtwork } from './compact-artwork.js?v=19';
 import { ScreenRoomViewer } from './screen-room-viewer.js?v=6';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
@@ -154,9 +154,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=canvas-motion'),
-  ja: () => import('./locales/ja-content.js?v=canvas-motion'),
-  es: () => import('./locales/es-content.js?v=canvas-motion')
+  ko: () => import('./locales/ko-content.js?v=halston'),
+  ja: () => import('./locales/ja-content.js?v=halston'),
+  es: () => import('./locales/es-content.js?v=halston')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -189,6 +189,7 @@ function pick(idea, field) {
 
 /* ---------------- 数据 ---------------- */
 
+const HALSTON_URL = 'https://sugarvei.github.io/halston-zh/';
 const SUGARV_CANVAS_URL = 'https://works.sugarv.mom/sugarv-canvas/';
 const MIRE_URL = 'https://works.sugarv.mom/mire/';
 const MIRA_BENTO_URL = 'https://works.sugarv.mom/mira-bento/';
@@ -202,8 +203,8 @@ const PROCEDURAL_BUILDINGS_URL = 'https://sugarvei.github.io/procedural-building
 const PUNCH_DRIVE_URL = 'https://works.sugarv.mom/sumo-cars/';
 const STILLROOM_URL = 'https://stillroom-studio-1.vercel.app/';
 const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
-const GRID_COVER_URLS = new Set([SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL]);
-const SEED_PROJECT_URLS = [SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
+const GRID_COVER_URLS = new Set([HALSTON_URL, SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL]);
+const SEED_PROJECT_URLS = [HALSTON_URL, SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
 const PROJECT_DOWNLOADS = new Map([
   [CASE_STUDIO_URL, { path: 'https://github.com/SugarVei/case-studio/archive/refs/heads/main.zip', name: 'case-studio-source.zip', label: 'downloadSourceZip' }],
   [SUGARV_CANVAS_URL, { path: './sugarv-canvas/source.zip', name: 'sugarv-canvas-studio-source.zip', label: 'downloadSourceZip' }],

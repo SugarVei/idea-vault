@@ -1,5 +1,40 @@
 [
   {
+    "sort": -14,
+    "published": true,
+    "published_at": "2026-12-06",
+    "category": "2d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#204936",
+    "url": "https://sugarvei.github.io/halston-zh/",
+    "repo": "https://github.com/SugarVei/halston-zh",
+    "images": [
+      "assets/halston-cover.webp"
+    ],
+    "title_zh": "Halston 霍尔斯顿地产",
+    "title_en": "Halston Real Estate",
+    "kind_zh": "中文房产网站",
+    "kind_en": "Real estate website in Chinese",
+    "line_zh": "按区域和预算找房，打开相册和地图，收藏心仪房源。",
+    "line_en": "Browse by area and budget, explore photos and maps, and save your favourite homes.",
+    "lead_zh": "基于 Modulify 的 Halston 模板制作的中文版。八套房源配有照片、户型图和地图，价格统一使用人民币符号。",
+    "lead_en": "A Chinese adaptation of Modulify’s Halston template. Eight homes include photos, floor plans and maps, with prices displayed using the yuan sign.",
+    "tags_zh": [
+      "房源筛选",
+      "中文排版",
+      "响应式网页"
+    ],
+    "tags_en": [
+      "Property search",
+      "Chinese typography",
+      "Responsive web"
+    ],
+    "facts": [],
+    "tech": "Next.js · React · CSS",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -8,
     "published": true,
     "published_at": "2026-12-04",

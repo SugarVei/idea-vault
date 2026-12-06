@@ -1,4 +1,16 @@
 export const projects = {
+  "https://sugarvei.github.io/halston-zh/": {
+    "title": "Halston Inmobiliaria",
+    "kind": "Sitio inmobiliario en chino",
+    "line": "Busca por zona y presupuesto, consulta fotos y mapas y guarda tus viviendas favoritas.",
+    "lead": "Adaptación al chino de la plantilla Halston de Modulify. Las ocho viviendas incluyen fotos, planos y mapas. Los precios se muestran con el símbolo del yuan.",
+    "tags": [
+      "Búsqueda de vivienda",
+      "Tipografía china",
+      "Diseño adaptable"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/sugarv-canvas/": {
     "title": "SugarV Canvas",
     "kind": "Editor de páginas web interactivas",

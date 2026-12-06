@@ -1,4 +1,16 @@
 export const projects = {
+  "https://sugarvei.github.io/halston-zh/": {
+    "title": "Halston 부동산",
+    "kind": "중국어 부동산 웹사이트",
+    "line": "지역과 예산으로 매물을 찾고, 사진과 지도를 살펴본 뒤 마음에 드는 집을 저장하세요.",
+    "lead": "Modulify의 Halston 템플릿을 중국어로 옮겼습니다. 매물 8곳의 사진, 평면도, 지도를 제공하며 가격은 위안화 기호로 표시합니다.",
+    "tags": [
+      "매물 검색",
+      "중국어 타이포그래피",
+      "반응형 웹"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/sugarv-canvas/": {
     "title": "SugarV Canvas",
     "kind": "인터랙티브 웹페이지 편집기",

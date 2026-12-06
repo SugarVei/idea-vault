@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/odaline/": {
+    "title": "Odaline · Pasarela de otoño e invierno",
+    "kind": "Catálogo de moda interactivo",
+    "line": "Desliza la pasarela para recorrer ocho conjuntos de otoño e invierno y descubrir las prendas, el calzado y los accesorios de cada modelo.",
+    "lead": "Inspirado en la presentación de Odaline de Scrolltide, este catálogo reúne ocho retratos de modelos y 24 imágenes de producto creadas para sus conjuntos. Explora el punto, el cuero y la sastrería, guarda tus favoritos o añádelos a la cesta en tu dispositivo.",
+    "tags": [
+      "Pasarela de moda",
+      "Fotografía de producto",
+      "Catálogo en 4K"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/aerive/": {
     "title": "AERIVE · Aviación privada",
     "kind": "Aviación privada y reserva de asientos en 3D",

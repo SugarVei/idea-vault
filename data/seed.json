@@ -1,5 +1,40 @@
 [
   {
+    "sort": -17,
+    "published": true,
+    "published_at": "2026-12-06",
+    "category": "2d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#9f694e",
+    "url": "https://works.sugarv.mom/odaline/",
+    "repo": "https://github.com/SugarVei/odaline-lookbook",
+    "images": [
+      "assets/odaline-cover.webp"
+    ],
+    "title_zh": "Odaline 秋冬秀场",
+    "title_en": "Odaline Runway",
+    "kind_zh": "互动时装画册",
+    "kind_en": "Interactive fashion lookbook",
+    "line_zh": "拖动秀场切换八套秋冬造型，点开模特身上的衣服、鞋履和配饰。",
+    "line_en": "Drag through eight autumn and winter looks, then explore the clothes, shoes and accessories on each model.",
+    "lead_zh": "以 Scrolltide 的 Odaline 预览为参考，重新绘制了八位模特与 24 件单品。在秀场中查看针织纹理、皮革和剪裁，收藏喜欢的款式，或放进本机购物袋。",
+    "lead_en": "Inspired by Scrolltide’s Odaline preview, this lookbook pairs eight newly generated model portraits with 24 matching product photographs. Explore the knits, leather and tailoring, save favourite pieces or add them to a bag on your device.",
+    "tags_zh": [
+      "时装秀场",
+      "商品摄影",
+      "4K 画册"
+    ],
+    "tags_en": [
+      "Fashion runway",
+      "Product photography",
+      "4K lookbook"
+    ],
+    "facts": [],
+    "tech": "HTML · CSS · JavaScript · WebP",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -16,
     "published": true,
     "published_at": "2026-12-06",

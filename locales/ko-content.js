@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/odaline/": {
+    "title": "Odaline 가을·겨울 런웨이",
+    "kind": "인터랙티브 패션 룩북",
+    "line": "런웨이를 드래그해 여덟 가지 가을·겨울 룩을 살펴보고, 모델이 착용한 옷과 신발, 액세서리를 자세히 볼 수 있습니다.",
+    "lead": "Scrolltide의 Odaline 미리보기에서 영감을 받아 모델 여덟 명과 각 착장에 어울리는 상품 사진 24장을 새로 제작했습니다. 니트 조직과 가죽, 재단을 살펴보고 마음에 드는 제품을 찜하거나 이 기기의 장바구니에 담을 수 있습니다.",
+    "tags": [
+      "패션 런웨이",
+      "상품 사진",
+      "4K 룩북"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/aerive/": {
     "title": "AERIVE 프라이빗 항공",
     "kind": "프라이빗 항공과 3D 좌석 예약",

@@ -87,6 +87,9 @@ export class Panorama {
     this.stage.addEventListener('pointermove', event => this.pointerMove(event));
     this.stage.addEventListener('pointerup', event => this.pointerEnd(event));
     this.stage.addEventListener('pointercancel', event => this.pointerEnd(event, true));
+    this.stage.addEventListener('pointerleave', event => {
+      if (this.drag?.id === event.pointerId && !this.drag.moved) this.pointerEnd(event, true);
+    });
     this.stage.addEventListener('lostpointercapture', event => {
       // Touch starts with implicit capture on the card. Transferring that capture
       // to the stage bubbles the card's loss event; it must not cancel the drag.
@@ -110,9 +113,11 @@ export class Panorama {
       if (Math.abs(delta) < 2) return;
       event.preventDefault();
       const now = performance.now();
-      const freshGesture = now - (this.lastWheel || 0) > 180;
+      const direction = Math.sign(delta);
+      if (direction === this.lastWheelDirection && now - this.lastWheel < 200) return;
       this.lastWheel = now;
-      if (freshGesture) this.step(Math.sign(delta));
+      this.lastWheelDirection = direction;
+      this.step(direction);
     }, { passive: false });
     this.stage.addEventListener('keydown', event => {
       if (event.target.closest('.carousel-preview') || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -163,7 +168,7 @@ export class Panorama {
       if (focus >= 0) this.resumeAt = performance.now() + 1200;
       this.target = null;
       this.hoverKey = null;
-      this.drag = null;
+      this.releaseDrag();
     }
     this.stage.setAttribute('aria-label', labels.region);
     this.stage.setAttribute('aria-roledescription', labels.carouselRole);
@@ -186,20 +191,18 @@ export class Panorama {
       for (const card of this.cards) card.remove();
       this.cards.length = 0;
       this.sleep();
-      this.drag = null;
+      this.releaseDrag();
       this.hovered = false;
       this.focused = false;
       this.resumeRequested = false;
       this.hoverKey = null;
-      this.stage.classList.remove('is-dragging');
     }
   }
 
   measure() {
     const width = this.stage.clientWidth;
     if (!width) return;
-    // Keep the outside panels beyond the viewport even on ultrawide displays.
-    this.cardWidth = Math.min(width * .74, clamp(width * .27, 282, Math.max(360, width * .16)));
+    this.cardWidth = Math.min(width * .74, clamp(width * .27, 282, 360));
     this.spacing = this.cardWidth * 1.07;
     this.radius = this.spacing / Math.sin(ANGLE);
     this.stage.style.perspective = `${this.radius * 1.05}px`;
@@ -207,7 +210,6 @@ export class Panorama {
   }
 
   nearestOffset(index) {
-    if (this.items.length < 5) return index - this.position;
     const length = this.items.length;
     return mod(index - this.position + length / 2, length) - length / 2;
   }
@@ -215,15 +217,14 @@ export class Panorama {
   step(direction) {
     this.resumeRequested = false;
     this.hoverKey = null;
-    const next = Math.round(this.target ?? this.position) + direction;
-    this.go(this.items.length < 5 ? mod(next, this.items.length) : next);
+    this.go(Math.round(this.target ?? this.position) + direction);
   }
 
   go(position) {
-    if (!this.items.length) return;
+    if (this.items.length < 2) return;
     this.resumeAt = performance.now() + 3500;
     this.hoverKey = null;
-    this.target = this.items.length < 5 ? clamp(position, 0, this.items.length - 1) : position;
+    this.target = position;
     if (this.reduceMotion.matches) {
       this.position = this.target;
       this.target = null;
@@ -259,18 +260,23 @@ export class Panorama {
     const movement = -(event.clientX - drag.x) / this.spacing;
     drag.velocity = drag.velocity * .35 + movement / Math.max(8, now - drag.time) * .65;
     this.position += movement;
-    if (this.items.length < 5) this.position = clamp(this.position, 0, this.items.length - 1);
     drag.x = event.clientX;
     drag.time = now;
     this.paint();
   }
 
+  releaseDrag() {
+    const drag = this.drag;
+    if (!drag) return;
+    this.drag = null;
+    this.stage.classList.remove('is-dragging');
+    if (this.stage.hasPointerCapture(drag.id)) this.stage.releasePointerCapture(drag.id);
+  }
+
   pointerEnd(event, cancelled = false) {
     const drag = this.drag;
     if (!drag || drag.id !== event.pointerId) return;
-    this.drag = null;
-    this.stage.classList.remove('is-dragging');
-    if (this.stage.hasPointerCapture(event.pointerId)) this.stage.releasePointerCapture(event.pointerId);
+    this.releaseDrag();
     if (drag.moved) {
       this.suppressClickUntil = performance.now() + 400;
       const velocity = cancelled || performance.now() - drag.time > 100 ? 0 : drag.velocity;
@@ -280,7 +286,7 @@ export class Panorama {
 
   captionItem() {
     const centered = this.items[mod(Math.round(this.position), this.items.length)];
-    if (this.host.classList.contains('is-preview-engaged')) return centered;
+    if (this.drag || this.target !== null || this.host.classList.contains('is-preview-engaged')) return centered;
     return this.items.find(item => item.key === this.hoverKey) || centered;
   }
 
@@ -340,9 +346,11 @@ export class Panorama {
       return;
     }
     const centerSlot = Math.round(this.position);
-    const slots = count < 5 ? Array.from({ length: count }, (_, i) => i) : Array.from({ length: 9 }, (_, i) => centerSlot + i - 4);
-    while (this.cards.length > slots.length) this.cards.pop().remove();
-    while (this.cards.length < slots.length) {
+    // Scroll through continuous slots. Only the artwork index wraps at the seam.
+    const radius = count > 1 ? 4 : 0;
+    const poolSize = 2 * radius + 1;
+    while (this.cards.length > poolSize) this.cards.pop().remove();
+    while (this.cards.length < poolSize) {
       const card = document.createElement('div');
       card.className = 'panorama-card';
       const coverButton = document.createElement('button');
@@ -352,7 +360,7 @@ export class Panorama {
       card.coverButton = coverButton;
       card.append(coverButton);
       card.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'touch' || this.drag || this.host.classList.contains('is-preview-engaged')) return;
+        if (event.pointerType === 'touch' || this.drag || this.target !== null || this.host.classList.contains('is-preview-engaged')) return;
         this.hoverKey = card.dataset.key;
         this.paintCaption();
       });
@@ -365,10 +373,10 @@ export class Panorama {
     }
     let centerCard = null;
     let centerItem;
-    for (let i = 0; i < slots.length; i++) {
-      const slot = slots[i];
+    for (let slot = centerSlot - radius; slot <= centerSlot + radius; slot++) {
       const item = this.items[mod(slot, count)];
-      const card = this.cards[i];
+      // Reuse only the departing panel. Its neighbours keep their decoded covers.
+      const card = this.cards[mod(slot, poolSize)];
       const identity = `${item.key}|${item.title}|${item.coverHtml}`;
       if (card._identity !== identity) {
         card._identity = identity;
@@ -381,10 +389,14 @@ export class Panorama {
       const selected = slot === centerSlot;
       card.coverButton.setAttribute('aria-label', `${selected ? this.labels.details : this.labels.show}: ${item.title}`);
       card.coverButton.setAttribute('aria-current', String(selected));
-      const angle = (slot - this.position) * ANGLE;
+      const offset = slot - this.position;
+      const angle = offset * ANGLE;
       const visible = Math.abs(angle) < .88;
+      // Keep both sides clickable for short lists, with one accessible button per work.
+      const duplicate = offset < -count / 2 || offset >= count / 2;
+      if (card.coverButton.inert !== duplicate) card.coverButton.inert = duplicate;
       card.style.visibility = visible ? 'visible' : 'hidden';
-      card.setAttribute('aria-hidden', String(!visible));
+      card.setAttribute('aria-hidden', String(!visible || duplicate));
       if (!visible) continue;
       const x = Math.sin(angle) * this.radius;
       const z = (1 - Math.cos(angle)) * this.radius;
@@ -457,13 +469,8 @@ export class Panorama {
         }
         this.paint();
       } else if (this.canAutoplay() && time >= this.resumeAt) {
-        if (this.items.length < 5) {
-          this.go(mod(Math.round(this.position) + 1, this.items.length));
-          this.announceAtRest = false;
-        } else {
-          this.position = mod(this.position + dt * .000075, this.items.length);
-          this.paint();
-        }
+        this.position += dt * .000075;
+        this.paint();
       }
     }
     this.wake();

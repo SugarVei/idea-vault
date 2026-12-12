@@ -70,7 +70,7 @@ export class ScreenRoomViewer {
         <canvas class="room-wall" aria-hidden="true"></canvas>
         <div class="room-optics" aria-hidden="true"></div>
         <div class="room-projection" hidden>
-          <div class="room-picture"><img class="room-poster" alt=""><span class="room-initial" aria-hidden="true"></span></div>
+          <div class="room-picture"><img class="room-poster" alt="" draggable="false"><span class="room-initial" aria-hidden="true"></span></div>
           <button class="room-card-close" type="button">${svg('close')}</button>
           <a class="room-enter" target="_blank" rel="noopener noreferrer"><span></span>${svg('ext')}</a>
         </div>
@@ -377,7 +377,7 @@ export class ScreenRoomViewer {
 
   step(direction) {
     if (this.items.length < 2) return;
-    if (this.isPresenting()) this.present(wrap(this.chosen + direction, this.items.length));
+    if (this.isPresenting()) this.present(wrap(this.chosen + direction, this.items.length), true, direction);
     else {
       this.canvas.removeAttribute('title');
       this.target = Math.round(this.target) + direction;
@@ -385,7 +385,7 @@ export class ScreenRoomViewer {
     }
   }
 
-  present(index, animate = true) {
+  present(index, animate = true, step = 0) {
     if (!this.items[index] || this.chosen === index) return;
     const entering = !this.isPresenting();
     if (entering) {
@@ -394,7 +394,8 @@ export class ScreenRoomViewer {
       this.wheelTime = this.nextWheel = this.wheelPixels = 0;
     }
     const distance = wrap(index - this.chosen, this.items.length);
-    const direction = entering ? 0 : distance > this.items.length / 2 ? -1 : 1;
+    // With two works, previous and next both point at the same index.
+    const direction = entering ? 0 : step || (distance > this.items.length / 2 ? -1 : 1);
     this.chosen = index;
     this.setStage(true);
     this.paintSelection(animate, direction);
@@ -431,7 +432,7 @@ export class ScreenRoomViewer {
     this.poster.hidden=!src;
     if (src) this.poster.src=src; else this.poster.removeAttribute('src');
     this.setFilm(item.locked?'':(item.roomFilm || item.motionSrc));
-    this.paintIndex();
+    this.paintIndex(animate ? direction : 0);
     this.stopReveal();
     if (animate && !this.reduced.matches && this.picture.animate) {
       // Keep the projection frame, pointer coordinates and playback controls stationary.
@@ -448,17 +449,23 @@ export class ScreenRoomViewer {
     this.invalidate();
   }
 
-  paintIndex() {
+  paintIndex(direction) {
     const count=this.items.length,limit=Math.min(7,count);
-    const start=Math.max(0,Math.min(this.chosen-3,count-limit));
+    const scroll = count > limit;
+    const start = scroll ? this.chosen - Math.floor(limit / 2) : 0;
     const focused=this.index.contains(document.activeElement);
     this.index.replaceChildren();
-    for (let i=start;i<start+limit;i++) {
+    for (let slot=0;slot<limit;slot++) {
+      const i = wrap(start + slot, count);
       const btn=document.createElement('button');
       btn.type='button'; btn.dataset.position=i;
       btn.textContent=workName(this.items[i]); btn.title=this.items[i].title;
       if (i===this.chosen) btn.setAttribute('aria-current','true');
       this.index.append(btn);
+      if (scroll && direction && !this.reduced.matches && btn.animate) {
+        btn.animate([{ transform: `translateY(${direction * 100}%)`, opacity: .6 }, { transform: 'none' }],
+          { duration: 375, easing: 'cubic-bezier(.19,.92,.24,1)' });
+      }
     }
     if (focused) this.index.querySelector('[aria-current]')?.focus({preventScroll:true});
   }

@@ -11,19 +11,19 @@
   <meta property="og:image" content="assets/harbor-1.jpg">
   <link rel="icon" href="assets/sugarv-mark.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/fonts/Geist-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=gallery-views-4">
+  <link rel="stylesheet" href="style.css?v=gallery-views-5">
   <link rel="stylesheet" href="theme-switch.css?v=1">
   <link rel="stylesheet" href="language-picker.css?v=2">
-  <link rel="stylesheet" href="panorama.css?v=5">
-  <link rel="stylesheet" href="arc-coverflow.css?v=4">
-  <link rel="stylesheet" href="dissolve-carousel.css?v=4">
-  <link rel="stylesheet" href="compact-gallery.css?v=4">
+  <link rel="stylesheet" href="panorama.css?v=6">
+  <link rel="stylesheet" href="arc-coverflow.css?v=5">
+  <link rel="stylesheet" href="dissolve-carousel.css?v=5">
+  <link rel="stylesheet" href="compact-gallery.css?v=5">
   <link rel="stylesheet" href="catalog-preview.css?v=2">
   <link rel="stylesheet" href="screen-room.css?v=motion-1">
   <link rel="stylesheet" href="room-search.css?v=1">
   <link rel="stylesheet" href="motion.css?v=2">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-  <script type="module" src="app.js?v=portfolio-motion-3"></script>
+  <script type="module" src="app.js?v=portfolio-motion-4"></script>
 </head>
 <body>
   <header class="topbar">
@@ -51,8 +51,8 @@
       <h1 id="title" data-t="title">Sugar 的仓库</h1>
     </section>
 
-    <section class="work-section" id="works" aria-label="作品">
-      <div class="wrap profile-actions">
+    <section class="wrap work-section" id="works" aria-label="作品">
+      <div class="profile-actions">
         <a class="profile-link profile-rednote" href="https://www.xiaohongshu.com/user/profile/5f2ea8180000000001008b56" target="_blank" rel="noopener noreferrer">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/social-marks.svg#xiaohongshu"/></svg>
           <span class="visually-hidden" data-t="rednoteProfile">SugarV 的小红书主页（在新标签页打开）</span>
@@ -63,7 +63,7 @@
         </a>
         <div class="admin-bar" id="adminBar" hidden></div>
       </div>
-      <div class="wrap gallery-toolbar">
+      <div class="gallery-toolbar">
         <div class="chips" id="chips" role="group" aria-label="作品分类"></div>
         <div class="gallery-view-tools">
           <p class="count" id="count" role="status"></p>
@@ -82,7 +82,7 @@
       <div id="arc-coverflow" hidden></div>
       <div id="dissolve-carousel" hidden></div>
       <div id="compact-gallery" hidden></div>
-      <div class="wrap empty-results" id="empty-results" hidden>
+      <div class="empty-results" id="empty-results" hidden>
         <p id="empty-message"></p>
         <button class="pill" id="reset-filters" type="button" data-t="showAll">查看全部作品</button>
       </div>

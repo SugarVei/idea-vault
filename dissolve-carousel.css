@@ -1,13 +1,19 @@
 .dissolve-gallery {
   --dissolve-cover-base: #eeeff0;
+  max-width: 1320px;
+  margin-inline: auto;
   padding: 5px 0 34px;
 }
 :root[data-theme="dark"] .dissolve-gallery { --dissolve-cover-base: #242528; }
 .dissolve-stage {
   position: relative;
   isolation: isolate;
-  height: clamp(238px, 34vw, max(410px, 22vw));
+  height: clamp(238px, 34vw, 410px);
   overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 50% 53%,
+    color-mix(in srgb, var(--dissolve-accent, var(--ink)) 12%, var(--well)), var(--well) 68%);
   cursor: grab;
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -21,8 +27,8 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  /* Soften only the top where rising particles leave the canvas. */
-  mask-image: linear-gradient(to bottom, transparent, #000 10%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .dissolve-card {
   position: absolute;
@@ -47,7 +53,7 @@
   display: grid;
   justify-items: center;
   gap: clamp(12px, 1.4vw, 18px);
-  padding: clamp(20px, 2.4vw, 32px) 16px 0;
+  padding: clamp(20px, 2.4vw, 32px) 4px 0;
   text-align: center;
 }
 .dissolve-title {
@@ -105,7 +111,11 @@
 
 @media (max-width: 680px) {
   .dissolve-gallery { padding-top: 1px; padding-bottom: 26px; }
-  .dissolve-stage { height: clamp(176px, 59vw, 310px); }
+  .dissolve-stage { height: clamp(176px, 59vw, 310px); border-radius: 21px; }
+  .dissolve-dust {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
   .dissolve-card { border-radius: 12px; }
 }
 @media (pointer: coarse) {

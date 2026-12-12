@@ -1,5 +1,5 @@
 .arc-coverflow {
-  --arc-width: clamp(250px, 30vw, max(360px, 21vw));
+  --arc-width: clamp(250px, 30vw, 360px);
   --arc-radius: calc(7.2 * var(--arc-width));
   overflow: clip;
   padding: 16px 0 40px;
@@ -8,13 +8,15 @@
 .arc-stage {
   position: relative;
   height: calc(1.1 * var(--arc-width) + 16px);
+  max-width: 1440px;
+  margin: 0 auto;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
 .arc-stage.is-dragging { cursor: grabbing; }
-.arc-stage:focus-visible { outline-offset: -4px; }
+.arc-stage:focus-visible { outline-offset: -4px; border-radius: 16px; }
 .arc-card {
   position: absolute;
   top: 16px;
@@ -28,15 +30,10 @@
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   transform-origin: 50% calc(100% + var(--arc-radius));
   filter: saturate(.6) brightness(.85);
-  transition: transform 700ms cubic-bezier(.22,1,.36,1), opacity 700ms cubic-bezier(.22,1,.36,1), filter 700ms cubic-bezier(.22,1,.36,1), visibility 700ms;
   cursor: inherit;
 }
 .arc-card[aria-current="true"] { filter: none; }
-.arc-card.is-wrapping { transition: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .arc-card.is-wrapping:not(.is-outside) { animation: arc-edge-in .3s ease-out; }
-}
-@keyframes arc-edge-in { from { opacity: 0; } }
+.arc-stage.is-dragging .arc-card { will-change: transform; }
 .arc-caption {
   position: relative;
   z-index: 21;
@@ -54,11 +51,8 @@
 .arc-count { min-width: 56px; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .arc-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 767px) {
-  .arc-coverflow { --arc-width: min(74vw, 280px); --arc-radius: calc(6.1 * var(--arc-width)); padding-top: 8px; padding-bottom: 32px; }
+  .arc-coverflow { --arc-width: min(68vw, 280px); padding-top: 8px; padding-bottom: 32px; }
   .arc-stage { height: calc(.78 * var(--arc-width) + 16px); }
   .arc-caption { margin-top: 4px; padding-inline: 12px; }
   .arc-actions .pill { min-height: 44px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .arc-card { transition: none; }
 }

@@ -3,6 +3,7 @@ import { DissolveEffect } from './dissolve-effect.js?v=3';
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const wrap = (value, count) => ((value % count) + count) % count;
 const VISIBLE_DISTANCE = 1.48;
+const MIRROR = Symbol('second copy of the neighbouring work');
 
 export class DissolveCarousel {
   constructor(host, actions, icon) {
@@ -69,8 +70,8 @@ export class DissolveCarousel {
     this.stage.addEventListener('pointerup', event => this.pointerEnd(event));
     this.stage.addEventListener('pointercancel', event => this.pointerEnd(event, true));
     this.stage.addEventListener('touchstart', event => {
-      const button = event.target.closest('.carousel-card-cover');
-      this.coverTap = button && event.touches.length === 1 ? { button, point: event.changedTouches[0] } : null;
+      const card = !event.target.closest('.carousel-preview') && event.target.closest('.dissolve-card');
+      this.coverTap = card && event.touches.length === 1 ? { card, point: event.changedTouches[0] } : null;
     }, { passive: true });
     this.stage.addEventListener('touchcancel', () => { this.coverTap = null; });
     this.stage.addEventListener('touchend', event => this.finishCoverTap(event), { passive: false });
@@ -101,7 +102,7 @@ export class DissolveCarousel {
   }
 
   get looping() {
-    return this.items.length > 2;
+    return this.items.length > 1;
   }
 
   get inMotion() {
@@ -177,7 +178,7 @@ export class DissolveCarousel {
     const height = this.stage.clientHeight;
     if (!width || !height) return;
     this.compact = width < 600;
-    this.cardWidth = this.compact ? width * .74 : clamp(width * .47, 320, Math.max(562, width * .32));
+    this.cardWidth = this.compact ? width * .74 : Math.min(562, Math.max(320, width * .47));
     this.cardHeight = this.cardWidth * 9 / 16;
     this.pitch = this.cardWidth * (this.compact ? .85 : .89) + clamp(width * .018, 10, 26);
     this.width = width;
@@ -187,17 +188,21 @@ export class DissolveCarousel {
     this.paint();
   }
 
-  coverCard(item) {
-    let card = this.cards.get(item.key);
+  coverCard(item, key = item.key) {
+    let card = this.cards.get(key);
     if (!card) {
       const element = document.createElement('div');
       element.className = 'dissolve-card';
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'carousel-card-cover';
+      if (key === MIRROR) {
+        element.setAttribute('aria-hidden', 'true');
+        button.inert = true;
+      }
       element.append(button);
       card = { element, button };
-      this.cards.set(item.key, card);
+      this.cards.set(key, card);
       this.stage.append(element);
     }
     if (card.html !== item.coverHtml) {
@@ -213,7 +218,7 @@ export class DissolveCarousel {
   }
 
   paint() {
-    if (!this.active || !this.width) return;
+    if (!this.active || !this.width || !this.items.length) return;
     const motionAllowed = !this.reducedMotion.matches;
     if (motionAllowed && this.items.length > 1 && !this.effect) {
       this.effect = new DissolveEffect(this.canvas);
@@ -223,11 +228,18 @@ export class DissolveCarousel {
     const dark = document.documentElement.dataset.theme === 'dark';
     const visible = new Set();
     const layers = [];
-    for (const [index, item] of this.items.entries()) {
-      const offset = this.offsetFromCenter(index);
+    // The three nearby slots stay in order even as the work number rolls over.
+    // In a two-work list, the same neighbour appears on both sides of the centre.
+    const center = Math.round(this.position);
+    const radius = this.looping ? 1 : 0;
+    for (let slot = center - radius; slot <= center + radius; slot++) {
+      const index = wrap(slot, this.items.length);
+      const item = this.items[index];
+      const offset = slot - this.position;
       const distance = Math.abs(offset);
       if (distance >= VISIBLE_DISTANCE) continue;
-      const card = this.coverCard(item);
+      const duplicate = this.items.length === 2 && (offset < -1 || offset >= 1);
+      const card = this.coverCard(item, duplicate ? MIRROR : item.key);
       const { element, button, image } = card;
       const scale = 1 - .30 * distance;
       const opacity = clamp((VISIBLE_DISTANCE - distance) / .35, 0, 1);
@@ -235,12 +247,13 @@ export class DissolveCarousel {
       const y = distance * (this.compact ? 3 : 5);
       const erosion = Math.max(0, distance - .065) * (this.compact ? .90 : .87);
       const fragmented = motionAllowed && this.effect?.ready && image?.naturalWidth > 0 && erosion > 0;
-      const selected = index === this.index && !this.inMotion;
+      const selected = slot === center && !this.inMotion;
       const label = `${selected ? this.labels.details : this.labels.show} · ${item.title}`;
 
       visible.add(card);
       element.hidden = false;
       element.dataset.index = String(index);
+      element.dataset.slot = String(slot);
       element.dataset.workIndex = item.index;
       element.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
       element.style.zIndex = String(2 + Math.round((VISIBLE_DISTANCE - distance) * 20));
@@ -278,14 +291,14 @@ export class DissolveCarousel {
     const item = this.items[this.index];
     this.title.textContent = item.title;
     this.subtitle.textContent = item.subtitle;
+    this.host.style.setProperty('--dissolve-accent', item.accent || 'var(--ink)');
     const count = `${this.index + 1} / ${this.items.length}`;
     this.count.textContent = count;
     this.bookmark.querySelector('span').textContent = item.bookmarked ? this.labels.unbookmark : this.labels.bookmark;
     this.bookmark.setAttribute('aria-pressed', String(item.bookmarked));
     this.pin.querySelector('span').textContent = item.pinned ? this.labels.unpin : this.labels.pin;
     this.pin.setAttribute('aria-pressed', String(item.pinned));
-    this.previous.disabled = !this.looping && this.index === 0;
-    this.next.disabled = !this.looping && this.index === this.items.length - 1;
+    this.previous.disabled = this.next.disabled = !this.looping;
     const announcement = `${item.title}, ${count}`;
     if (this.announcement.textContent !== announcement) this.announcement.textContent = announcement;
   }
@@ -318,11 +331,12 @@ export class DissolveCarousel {
     if (!this.active || this.inMotion || !tap?.point || !end || event.touches.length ||
         tap.point.identifier !== end.identifier ||
         Math.hypot(end.clientX - tap.point.clientX, end.clientY - tap.point.clientY) > 10) return;
-    const card = tap.button.parentElement;
+    const card = tap.card;
     if (!card?.isConnected || card.hidden) return;
     // The browser may omit a native click on the first tap after a captured swipe.
     event.preventDefault();
-    tap.button.focus({ preventScroll: true });
+    const target = card.firstElementChild.inert ? this.stage : card.firstElementChild;
+    target.focus({ preventScroll: true });
     this.activateCard(card);
   }
 
@@ -332,7 +346,7 @@ export class DissolveCarousel {
       this.openCurrent(card.firstElementChild);
       return;
     }
-    this.moveTo(Math.round(this.position + this.offsetFromCenter(index)));
+    this.moveTo(Number(card.dataset.slot));
   }
 
   keyDown(event) {
@@ -359,33 +373,29 @@ export class DissolveCarousel {
     if (!horizontal && !event.shiftKey && !this.stage.contains(document.activeElement)) return;
     const delta = horizontal ? event.deltaX : event.deltaY;
     const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? this.pitch : 1;
-    if (!delta || !this.canStep(Math.sign(delta))) return;
+    if (!delta) return;
     event.preventDefault();
     const now = performance.now();
-    if (now - this.wheelTime > 140 || Math.sign(this.wheelOffset) !== Math.sign(delta)) this.wheelOffset = 0;
+    const direction = Math.sign(delta);
+    if (now - this.wheelTime > 140 || Math.sign(this.wheelOffset) !== direction) this.wheelOffset = 0;
     this.wheelTime = now;
     this.wheelOffset += delta * multiplier;
-    if (Math.abs(this.wheelOffset) < 28 || now - this.lastWheelStep < 220) return;
+    if (Math.abs(this.wheelOffset) < 28 || (direction === this.lastWheelDirection && now - this.lastWheelStep < 220)) return;
     this.lastWheelStep = now;
+    this.lastWheelDirection = direction;
     this.wheelOffset = 0;
-    this.step(Math.sign(delta));
-  }
-
-  canStep(direction) {
-    const target = this.target + direction;
-    return this.looping || (target >= 0 && target < this.items.length);
+    this.step(direction);
   }
 
   step(direction) {
-    if (this.canStep(direction)) this.moveTo(this.target + direction);
+    this.moveTo(this.target + direction);
   }
 
-  moveTo(position) {
-    if (!this.active || !this.items.length) return;
+  moveTo(target) {
+    if (!this.active || !this.looping) return;
     this.releaseDrag();
     this.stopAnimation();
     const start = this.position;
-    const target = this.looping ? position : clamp(position, 0, this.items.length - 1);
     this.target = target;
     if (this.reducedMotion.matches || Math.abs(target - start) < .001) {
       this.settle(target);
@@ -409,8 +419,7 @@ export class DissolveCarousel {
   }
 
   settle(position) {
-    const index = Math.round(position);
-    this.index = this.looping ? wrap(index, this.items.length) : clamp(index, 0, this.items.length - 1);
+    this.index = wrap(Math.round(position), this.items.length);
     this.position = this.target = this.index;
     this.updateCaption();
     this.paint();
@@ -449,8 +458,7 @@ export class DissolveCarousel {
     }
     drag.travel = delta / this.pitch;
     if (this.reducedMotion.matches) return;
-    const position = drag.start + drag.travel;
-    this.position = this.looping ? position : clamp(position, 0, this.items.length - 1);
+    this.position = drag.start + drag.travel;
     this.paint();
   }
 

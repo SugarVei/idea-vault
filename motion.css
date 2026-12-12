@@ -144,3 +144,96 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   dialog.sheet::backdrop { transition: none; }
 }
+
+/* Fade a single opaque snapshot over the live view, never two half-empty layers. */
+@keyframes surface-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes tile-out { to { opacity: 0; transform: translateY(-6px) scale(.975); } }
+@keyframes tile-in { from { opacity: 0; transform: translateY(9px) scale(.975); } }
+@keyframes swap-cover { 0%, 48% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes approach-room { from { transform: scale(1.045); } }
+@keyframes leave-room { to { opacity: 0; transform: scale(1.035); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-view-blend] {
+    --blend-time: .52s;
+    --blend-ease: cubic-bezier(.38, .06, .21, 1);
+  }
+  :root[data-view-blend="catalog"] #view-switch { view-transition-name: mode-switch; }
+  :root[data-view-blend="catalog"] .panorama-caption { view-transition-name: panorama-label; }
+  :root[data-view-blend="catalog"] .arc-caption { view-transition-name: arc-label; }
+  :root[data-view-blend="catalog"] .dissolve-footer { view-transition-name: dissolve-label; }
+  :root[data-view-blend="catalog"] .dissolve-dust { view-transition-name: dust; }
+  :root[data-view-blend="catalog"] :is(.project-frame, .demo-view, .compact-open, .panorama-card, .arc-card, .dissolve-card) {
+    view-transition-class: artwork;
+  }
+  :root[data-view-blend="catalog"] .shared-artwork { view-transition-class: artwork paired; }
+  :root[data-view-blend="catalog"]::view-transition-group(.paired) { z-index: 1; }
+  .carousel-preview [data-preview-state="loading"] .preview-status > span:first-child {
+    animation: surface-out .12s ease .5s reverse both;
+  }
+  :root[data-view-blend="catalog"] .compact-card:not([data-locked="true"]) { background: transparent; }
+  :root[data-view-blend="catalog"] :is(.compact-caption, .card-caption) { view-transition-class: tile-label; }
+  :root[data-view-blend="catalog"]::view-transition-image-pair(.artwork) {
+    overflow: clip;
+    border-radius: 14px;
+  }
+  :root[data-view-blend="catalog"]::view-transition-old(.artwork),
+  :root[data-view-blend="catalog"]::view-transition-new(.artwork) { object-fit: cover; }
+  :root[data-view-blend="catalog"]::view-transition-group(.tile-label) {
+    z-index: 3; overflow: clip; border-radius: 0 0 12px 12px;
+  }
+  :root[data-view-blend="catalog"]::view-transition-group(*) {
+    animation-duration: var(--blend-time);
+    animation-timing-function: var(--blend-ease);
+  }
+  :root[data-view-blend="catalog"]::view-transition-old(*),
+  :root[data-view-blend="catalog"]::view-transition-new(*) {
+    mix-blend-mode: normal;
+    height: 100%;
+    animation: none;
+  }
+  :root[data-view-blend="catalog"]::view-transition-old(*) {
+    z-index: 1;
+    animation: swap-cover var(--blend-time) ease-in-out both;
+  }
+  :root[data-view-blend="catalog"]::view-transition-old(*):only-child {
+    animation: tile-out .19s ease-out both;
+  }
+  :root[data-view-blend="catalog"]::view-transition-new(*):only-child {
+    animation: tile-in .32s var(--motion-settle) .2s both;
+  }
+  :root[data-view-blend="catalog"]::view-transition-old(.tile-label):only-child {
+    animation: surface-out .11s ease-out both;
+  }
+  :root[data-view-blend="catalog"]::view-transition-new(.tile-label):only-child {
+    animation: surface-out .18s ease-in .34s reverse both;
+  }
+  :root[data-view-blend]::view-transition { pointer-events: none; }
+  :root[data-view-blend]::view-transition-group(root),
+  :root[data-view-blend]::view-transition-group(mode-switch),
+  :root[data-view-blend]::view-transition-new(mode-switch),
+  :root[data-view-blend]::view-transition-new(root) {
+    animation: none; mix-blend-mode: normal;
+  }
+  :root[data-view-blend]::view-transition-old(mode-switch) { animation: none; opacity: 0; }
+  :root[data-view-blend]::view-transition-old(root) {
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: surface-out var(--blend-time) var(--blend-ease) both;
+  }
+  :root[data-view-blend]::view-transition-group(work-cover) {
+    z-index: 2;
+  }
+  :root[data-view-blend]::view-transition-image-pair(work-cover) {
+    overflow: hidden;
+    border-radius: 15px;
+    isolation: isolate;
+  }
+  #screen-room.room-crossfade[open], #screen-room.room-crossfade[open]::backdrop { animation: none; }
+  :root[data-view-blend="enter"]::view-transition-new(root) {
+    animation: approach-room .62s var(--motion-settle) both;
+  }
+  :root[data-view-blend="exit"]::view-transition-old(root) {
+    animation: leave-room var(--blend-time) var(--blend-ease) both;
+  }
+}

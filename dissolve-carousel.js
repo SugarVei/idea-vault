@@ -114,7 +114,7 @@ export class DissolveCarousel {
     return this.looping ? wrap(offset + half, this.items.length) - half : offset;
   }
 
-  setItems(items, labels) {
+  setItems(items, labels, focus = -1) {
     const previousKey = this.items[this.index]?.key;
     const sameOrder = items.length === this.items.length && items.every((item, index) => item.key === this.items[index].key);
     this.items = items;
@@ -132,10 +132,10 @@ export class DissolveCarousel {
     for (const item of items) {
       if (item.locked && this.cards.has(item.key)) this.coverCard(item);
     }
-    if (!sameOrder) {
+    if (!sameOrder || focus >= 0) {
       this.releaseDrag();
       this.stopAnimation();
-      this.index = Math.max(0, items.findIndex(item => item.key === previousKey));
+      this.index = focus >= 0 ? focus : Math.max(0, items.findIndex(item => item.key === previousKey));
       this.position = this.target = this.index;
       const keys = new Set(items.map(item => item.key));
       for (const [key, card] of this.cards) {
@@ -241,6 +241,7 @@ export class DissolveCarousel {
       visible.add(card);
       element.hidden = false;
       element.dataset.index = String(index);
+      element.dataset.workIndex = item.index;
       element.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
       element.style.zIndex = String(2 + Math.round((VISIBLE_DISTANCE - distance) * 20));
       element.style.opacity = opacity;

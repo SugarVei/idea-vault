@@ -152,14 +152,15 @@ export class Panorama {
     });
   }
 
-  setItems(items, labels) {
+  setItems(items, labels, focus = -1) {
     const previousKey = this.items.length ? this.items[mod(Math.round(this.position), this.items.length)].key : null;
     const sameOrder = items.length === this.items.length && items.every((item, i) => item.key === this.items[i].key);
     this.items = items;
     if (labels.region !== this.labels.region && this.announcement.textContent) this.announceAtRest = true;
     this.labels = labels;
-    if (!sameOrder) {
-      this.position = Math.max(0, items.findIndex(item => item.key === previousKey));
+    if (!sameOrder || focus >= 0) {
+      this.position = focus >= 0 ? focus : Math.max(0, items.findIndex(item => item.key === previousKey));
+      if (focus >= 0) this.resumeAt = performance.now() + 1200;
       this.target = null;
       this.hoverKey = null;
       this.drag = null;
@@ -374,6 +375,7 @@ export class Panorama {
         card.coverButton.querySelectorAll('img').forEach(img => { img.draggable = false; });
       }
       card.dataset.key = item.key;
+      card.dataset.index = item.index;
       card.dataset.slot = String(slot);
       const selected = slot === centerSlot;
       card.coverButton.setAttribute('aria-label', `${selected ? this.labels.details : this.labels.show}: ${item.title}`);

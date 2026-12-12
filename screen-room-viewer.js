@@ -100,15 +100,17 @@ export class ScreenRoomViewer {
     this.search = new RoomSearch(get('search-host'), {onSelect: index => this.present(index)});
     this.back.addEventListener('click', () => this.returnToOverview());
     bindCloseButton(this.cardClose, () => this.returnToOverview());
-    bindCloseButton(this.closeBtn, () => dialog.close());
+    // Let the route change capture the wall before closing and releasing the canvas.
+    const exit = () => actions.onExit ? actions.onExit() : dialog.close();
+    bindCloseButton(this.closeBtn, exit);
     dialog.addEventListener('cancel', event => {
       if (this.search.deactivate()) {
         event.preventDefault();
         return;
       }
-      if (!this.isPresenting()) return;
       event.preventDefault();
-      this.returnToOverview();
+      if (this.isPresenting()) this.returnToOverview();
+      else exit();
     });
     this.prev.addEventListener('click', () => this.step(-1));
     this.next.addEventListener('click', () => this.step(1));

@@ -1,4 +1,4 @@
-// Motion is progressive. Rendering, focus, history and media lifecycles stay synchronous.
+// Keep native focus, navigation and media lifecycles independent of the visual effects.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const enabled = () => !reduced.matches && !document.hidden && !!Element.prototype.animate;
 const settle = 'cubic-bezier(.19, .92, .24, 1)';
@@ -27,7 +27,6 @@ const profile = document.querySelector('.profile-actions');
 const intro = document.querySelector('.intro');
 const count = document.querySelector('#count');
 const empty = document.querySelector('#empty-results');
-const switcher = document.querySelector('#view-switch');
 // Only reserve space on platforms with a physical scrollbar.
 document.documentElement.classList.toggle('has-scrollbars', innerWidth > document.documentElement.clientWidth);
 const carousels = {
@@ -67,12 +66,12 @@ function measure(mode, observe = false) {
     intro: !intro.hidden, empty: !empty.hidden };
 }
 
-function revealCarousel(mode, direction, switchMode) {
+function revealCarousel(mode, initial) {
   const host = carousels[mode];
   if (!host || host.hidden) return;
   const stage = host.querySelector('.' + mode + '-stage');
   const caption = host.querySelector('.' + mode + '-caption, .dissolve-footer');
-  if (!switchMode) {
+  if (!initial) {
     arrive(stage, 'translateY(9px) scale(.984)', 300, 0, .55);
   } else if (mode === 'dissolve') {
     play(stage, [
@@ -80,15 +79,14 @@ function revealCarousel(mode, direction, switchMode) {
       { clipPath: 'inset(0% 0% round 20px)', opacity: 1, transform: 'none' }
     ], 510);
   } else if (mode === 'arc') {
-    arrive(stage, `translateY(32px) rotate(${direction * 3.5}deg) scale(.94)`, 570);
+    arrive(stage, 'translateY(32px) rotate(3.5deg) scale(.94)', 570);
   } else {
-    arrive(stage, `translateX(${direction * 4}%) scale(.95)`, 520);
+    arrive(stage, 'translateX(4%) scale(.95)', 520);
   }
-  arrive(caption, 'translateY(12px)', 380, switchMode ? 82 : 15);
+  arrive(caption, 'translateY(12px)', 380, initial ? 82 : 15);
 }
 
-function positionCards(before, after, reason, direction) {
-  const switching = before.mode !== after.mode;
+function positionCards(before, after, reason) {
   const dense = after.mode === 'compact';
   let order = 0;
   for (const [key, { card, rect }] of after.cards) {
@@ -100,24 +98,131 @@ function positionCards(before, after, reason, direction) {
       const dx = old.left + old.width / 2 - rect.left - rect.width / 2;
       const dy = old.top + old.height / 2 - rect.top - rect.height / 2;
       const scale = Math.min(1.55, Math.max(.55, old.width / rect.width));
-      if (Math.abs(dx) + Math.abs(dy) < 1 && Math.abs(1 - scale) < .002 && previous.opacity === 1 && !switching) continue;
+      if (Math.abs(dx) + Math.abs(dy) < 1 && Math.abs(1 - scale) < .002 && previous.opacity === 1) continue;
       const travel = `translate(${dx}px, ${dy}px) scale(${scale})`;
-      const opacity = switching ? Math.min(.55, previous.opacity) : previous.opacity;
-      play(card, [{ transform: travel, opacity }, { transform: 'none', opacity: 1 }],
-        switching ? 480 : reason === 'search' ? 270 : 395, 0, glide);
+      play(card, [{ transform: travel, opacity: previous.opacity }, { transform: 'none', opacity: 1 }],
+        reason === 'search' ? 270 : 395, 0, glide);
     } else {
-      const x = switching ? direction * (dense ? 16 : 10) : 0;
       const y = reason === 'load' ? 28 : dense ? 10 : 16;
       const scale = dense ? .88 : .98;
       const fast = reason === 'search';
-      arrive(card, `translate(${x}px, ${y}px) scale(${scale})`, fast ? 270 : 460,
+      arrive(card, `translateY(${y}px) scale(${scale})`, fast ? 270 : 460,
         fast ? delay * .35 : delay, fast ? .35 : .08);
     }
   }
 }
 
-// Capture in-flight positions before interrupting a filter or display change.
-export function arrange(reason, mode, next, update) {
+const root = document.documentElement;
+const room = document.querySelector('#screen-room');
+const displays = { grid, compact, ...carousels, gallery: room };
+let viewRequest = 0;
+let viewTransition;
+let exitFade;
+
+function focusForView(from, to, current) {
+  if (!carousels[to] || carousels[from] || from === 'gallery') return current;
+  const cards = [...displays[from].querySelectorAll('article:not([hidden])')];
+  const onscreen = cards.filter(card => visible(card.getBoundingClientRect()));
+  if (onscreen.some(card => Number(card.dataset.index) === current)) return current;
+  // Start on an actual visible work, including after filtering or pinning.
+  const picked = to === 'arc' ? onscreen[Math.min(4, Math.floor(onscreen.length / 2))] : onscreen[0];
+  return picked ? Number(picked.dataset.index) : current;
+}
+
+const named = new Set();
+function nameCovers(mode, focus, previous) {
+  const host = displays[mode];
+  if (host.hidden) return;
+  const covers = new Map();
+  const nodes = host.querySelectorAll('article:not([hidden]), .panorama-card[aria-hidden=false], .arc-card[aria-hidden=false], .dissolve-card.is-centered');
+  for (const node of nodes) {
+    const cover = carousels[mode] ? node : node.querySelector('.project-frame, .demo-view, .compact-open');
+    if (!cover) continue;
+    const rect = cover.getBoundingClientRect();
+    if (!visible(rect) || rect.right <= 0 || rect.left >= innerWidth) continue;
+    const index = Number(node.dataset.workIndex ?? node.dataset.index);
+    // Small, looping panoramas can show the same artwork more than once.
+    if (!covers.has(index) || node.querySelector('[aria-current=true]')) covers.set(index, cover);
+  }
+  for (const [index, cover] of covers) {
+    cover.style.viewTransitionName = index === focus ? 'work-cover' : 'tile-' + index;
+    if (previous?.has(index)) cover.classList.add('shared-artwork');
+    named.add(cover);
+    const title = cover.closest('article')?.querySelector('.compact-caption, .card-caption');
+    if (title) {
+      title.style.viewTransitionName = mode + '-label-' + index;
+      named.add(title);
+    }
+  }
+  return covers;
+}
+
+function releaseCovers() {
+  for (const cover of named) {
+    cover.style.removeProperty('view-transition-name');
+    cover.classList.remove('shared-artwork');
+  }
+  named.clear();
+}
+
+// Keep the painted frame while the next view lays out. Match by work, not slot.
+export function changeView(from, to, current, update) {
+  const request = ++viewRequest;
+  viewTransition?.skipTransition();
+  exitFade?.cancel();
+  clearViewNames();
+  if (from === to) return;
+  const focus = focusForView(from, to, current);
+  const commit = () => {
+    if (request !== viewRequest) return;
+    if (approach) approach.disconnect();
+    update(focus);
+    if (enabled()) measure(to, true);
+  };
+  if (!enabled()) return commit();
+
+  const immersive = from === 'gallery' || to === 'gallery';
+  if (!document.startViewTransition) {
+    // Older engines still ease out the previous surface before changing the DOM.
+    const old = displays[from];
+    const fade = exitFade = play(old, [{ opacity: getComputedStyle(old).opacity }, { opacity: .12 }], 135, 0, 'ease-in');
+    fade.finished.then(() => {
+      if (request !== viewRequest) return;
+      commit();
+      if (to !== 'gallery') arrive(displays[to], 'translateY(5px)', 260, 0, .12);
+    }, () => {});
+    return;
+  }
+
+  themeTransition?.skipTransition();
+  root.dataset.viewBlend = immersive ? (to === 'gallery' ? 'enter' : 'exit') : 'catalog';
+  const previous = immersive ? null : nameCovers(from, focus);
+
+  const transition = viewTransition = document.startViewTransition(() => {
+    if (request !== viewRequest) return;
+    releaseCovers();
+    if (to === 'gallery') room.classList.add('room-crossfade');
+    commit();
+    if (!immersive && root.dataset.viewBlend) nameCovers(to, focus, previous);
+  });
+  transition.ready.catch(() => {});
+  transition.finished.then(() => {
+    if (request !== viewRequest) return;
+    viewTransition = null;
+    clearViewNames();
+  });
+}
+
+function clearViewNames() {
+  delete root.dataset.viewBlend;
+  releaseCovers();
+}
+room.addEventListener('close', () => {
+  if (!room.open) room.classList.remove('room-crossfade');
+});
+
+// Capture in-flight positions before interrupting a filter or pin change.
+export function arrange(reason, mode, update) {
   if (!enabled()) return update();
   const before = measure(mode);
   for (const [el, animation] of running) {
@@ -125,11 +230,8 @@ export function arrange(reason, mode, next, update) {
   }
   if (approach) approach.disconnect();
   update();
-  if (next === 'gallery') return;
-  const after = measure(next, true);
-  const buttons = [...switcher.children];
-  const index = name => buttons.findIndex(button => button.dataset.viewMode === name);
-  const direction = Math.sign(index(next) - index(mode)) || 1;
+  if (mode === 'gallery') return;
+  const after = measure(mode, true);
   const shift = before.top - after.top;
   if (reason !== 'load' && Math.abs(shift) > 1 && Math.abs(shift) < innerHeight) {
     for (const el of [toolbar, profile]) arrive(el, `translateY(${shift}px)`, 360, 0, 1);
@@ -138,9 +240,9 @@ export function arrange(reason, mode, next, update) {
   if (before.count !== after.count) arrive(count, 'translateY(5px)', 260);
   if (after.empty && (!before.empty || reason !== 'search')) arrive(empty, 'translateY(12px) scale(.98)', 330);
   if (after.empty) return;
-  positionCards(before, after, reason, direction);
+  positionCards(before, after, reason);
   if (reason !== 'pin' && !(reason === 'search' && before.count === after.count)) {
-    revealCarousel(next, direction, reason === 'load' || mode !== next);
+    revealCarousel(mode, reason === 'load');
   }
 }
 
@@ -239,6 +341,8 @@ for (const dialog of document.querySelectorAll('#sheet, #tutorial')) {
 let themeTransition;
 export function changeTheme(button, update) {
   if (!enabled() || !document.startViewTransition) return update();
+  viewTransition?.skipTransition();
+  clearViewNames();
   themeTransition?.skipTransition();
   const box = button.getBoundingClientRect();
   const x = box.left + box.width / 2, y = box.top + box.height / 2;
@@ -287,6 +391,7 @@ document.addEventListener('click', event => {
 
 reduced.addEventListener('change', () => {
   if (!reduced.matches) return;
+  viewTransition?.skipTransition();
   themeTransition?.skipTransition();
   if (approach) approach.disconnect();
   for (const animation of running.values()) {

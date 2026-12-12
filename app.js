@@ -1,13 +1,13 @@
 import { SUPABASE_URL, SUPABASE_KEY, BUCKET } from './config.js';
 import { LivePreviews, previewUrl } from './live-previews.js?v=sugar-vault-3';
 import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-demos.js?v=4';
-import { Panorama } from './panorama.js?v=6';
-import { ArcCoverflow } from './arc-coverflow.js?v=4';
-import { DissolveCarousel } from './dissolve-carousel.js?v=7';
+import { Panorama } from './panorama.js?v=7';
+import { ArcCoverflow } from './arc-coverflow.js?v=5';
+import { DissolveCarousel } from './dissolve-carousel.js?v=8';
 import { CompactGallery } from './compact-gallery.js?v=22';
 import { compactArtwork } from './compact-artwork.js?v=22';
-import { ScreenRoomViewer } from './screen-room-viewer.js?v=motion-1';
-import { arrange, changeTheme, dismissSheet, expandSheet, translatePage } from './motion.js?v=1';
+import { ScreenRoomViewer } from './screen-room-viewer.js?v=motion-2';
+import { arrange, changeTheme, changeView, dismissSheet, expandSheet, translatePage } from './motion.js?v=2';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
@@ -373,6 +373,8 @@ function routedViewMode() {
 }
 
 let viewMode = routedViewMode();
+let requestedMode = viewMode;
+let centeredIndex;
 let gridPreviewsPending = false;
 const panoramaHost = $('#panorama');
 const arcHost = $('#arc-coverflow');
@@ -405,15 +407,20 @@ const compact = new CompactGallery(compactHost, galleryActions, icon);
 const screenRoomDialog = $('#screen-room');
 const screenRoomEntry = $('[data-view-mode="gallery"]');
 let screenRoomViewer;
+let exitingRoom = false;
 
 function exitScreenRoom() {
-  if (viewMode !== 'gallery') return;
-  if (history.state?.vaultScreenRoom) history.back();
-  else selectViewMode('grid');
-  screenRoomEntry.focus({ preventScroll: true });
+  if (requestedMode !== 'gallery' || exitingRoom) return;
+  if (history.state?.vaultScreenRoom) {
+    exitingRoom = true;
+    history.back();
+  } else selectViewMode('grid');
 }
 
-addEventListener('popstate', () => setViewMode(routedViewMode()));
+addEventListener('popstate', () => {
+  exitingRoom = false;
+  setViewMode(routedViewMode());
+});
 const catalogFilms = new Map([
   [DALA_HOMEPAGE_URL, 'catalog-media/dala-homepage.mp4'],
   [FRUIT_JELLY_URL, 'catalog-media/fruit-jelly.mp4'],
@@ -462,6 +469,7 @@ function updateCenteredPreview(view, card, index) {
     if (centeredPreview?.view === view) removeCenteredPreview();
     return;
   }
+  if (card) centeredIndex = index;
   const idea = card ? state.ideas[index] : null;
   const preview = idea && projectPreview(idea, true);
   const identity = preview && JSON.stringify(preview);
@@ -589,7 +597,7 @@ function galleryCoverHtml(idea, locked, accent, cover) {
     '<span>' + esc(t().enterPassword) + '</span></div></div>';
 }
 
-function syncGalleryViews() {
+function syncGalleryViews(preferredIndex) {
   const s = t();
   // DOM order includes the visitor's pins; hidden cards already reflect every filter.
   const cards = [...grid.querySelectorAll('.project-card:not([hidden])')];
@@ -616,13 +624,14 @@ function syncGalleryViews() {
     show: s.panoramaShow, details: s.panoramaDetails, carouselRole: s.carouselRole,
     bookmark: s.bookmark, unbookmark: s.unsave, pin: s.pin, unpin: s.unpin
   };
-  if (viewMode === 'panorama') panorama.setItems(items, { ...labels, region: s.panoramaRegion });
-  if (viewMode === 'arc') arc.setItems(items, { ...labels, region: s.arcRegion });
+  const focus = preferredIndex == null ? -1 : items.findIndex(item => item.index === preferredIndex);
+  if (viewMode === 'panorama') panorama.setItems(items, { ...labels, region: s.panoramaRegion }, focus);
+  if (viewMode === 'arc') arc.setItems(items, { ...labels, region: s.arcRegion }, focus);
   if (viewMode === 'dissolve') {
     dissolve.setItems(items, {
       ...labels, region: s.dissolveRegion, previous: s.dissolvePrevious, next: s.dissolveNext,
       desktopHelp: s.dissolveDesktopHelp, touchHelp: s.dissolveTouchHelp
-    });
+    }, focus);
   }
   panorama.setActive(viewMode === 'panorama' && items.length > 0);
   arc.setActive(viewMode === 'arc' && items.length > 0);
@@ -640,10 +649,10 @@ function syncGalleryViews() {
 }
 
 function selectViewMode(mode) {
-  if (!VIEW_MODES.includes(mode) || mode === viewMode) return;
+  if (!VIEW_MODES.includes(mode) || mode === requestedMode) return;
   const url = new URL(location.href);
   if (mode === 'gallery') {
-    const origin = { ...history.state, vaultDisplayMode: viewMode };
+    const origin = { ...history.state, vaultDisplayMode: requestedMode };
     history.replaceState(origin, '');
     url.searchParams.set('view', 'gallery');
     history.pushState({ ...origin, vaultScreenRoom: true }, '', url);
@@ -656,12 +665,15 @@ function selectViewMode(mode) {
 }
 
 function setViewMode(mode) {
-  if (mode === viewMode) return;
-  arrange('view', viewMode, mode, () => applyViewMode(mode));
+  if (mode === requestedMode) return;
+  requestedMode = mode;
+  $('#view-switch').style.setProperty('--selection', VIEW_MODES.indexOf(mode));
+  changeView(viewMode, mode, centeredIndex, focus => applyViewMode(mode, focus));
 }
 
-function applyViewMode(mode) {
-  if (viewMode === 'gallery' && mode !== 'gallery' && screenRoomDialog.open) {
+function applyViewMode(mode, focus) {
+  const leavingRoom = viewMode === 'gallery' && mode !== 'gallery';
+  if (leavingRoom && screenRoomDialog.open) {
     for (const dialog of document.querySelectorAll('dialog[open]:not(#screen-room)')) dialog.close();
   }
   viewMode = mode;
@@ -669,7 +681,8 @@ function applyViewMode(mode) {
   if (mode !== 'grid') grid.querySelectorAll('video').forEach(video => video.pause());
   if (mode === 'grid' && gridPreviewsPending) mountGridPreviews();
   renderViewSwitch();
-  syncGalleryViews();
+  syncGalleryViews(focus);
+  if (leavingRoom) screenRoomEntry.focus({ preventScroll: true });
   livePreviews.schedule();
 }
 
@@ -853,7 +866,7 @@ function mountGridPreviews() {
 }
 
 function applyFilter(reason = 'filter') {
-  arrange(reason, viewMode, viewMode, filterCatalog);
+  arrange(reason, viewMode, filterCatalog);
 }
 
 function filterCatalog() {
@@ -947,7 +960,7 @@ function togglePin(button, idea, restoreFocus = true) {
   if (active) pins.unshift(key);
   const persisted = store.set(PIN_STORAGE_KEY, JSON.stringify(pins));
   updatePinButtons();
-  arrange('pin', viewMode, viewMode, () => {
+  arrange('pin', viewMode, () => {
     applyPinOrder();
     // Keep keyboard focus visible before measuring the new viewport.
     if (restoreFocus) {
@@ -1624,7 +1637,7 @@ addEventListener('storage', event => {
     themePreference = store.get('vault-theme');
     renderTheme();
   }
-  if ((event.key === VIEW_MODE_STORAGE_KEY || event.key === null) && viewMode !== 'gallery') {
+  if ((event.key === VIEW_MODE_STORAGE_KEY || event.key === null) && requestedMode !== 'gallery') {
     const mode = readViewMode();
     history.replaceState({ ...history.state, vaultDisplayMode: mode }, '');
     setViewMode(mode);

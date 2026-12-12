@@ -90,13 +90,13 @@ export class ArcCoverflow {
     });
   }
 
-  setItems(items, labels) {
+  setItems(items, labels, focus = -1) {
     const previousKey = this.items[this.index]?.key;
     const sameOrder = items.length === this.items.length && items.every((item, index) => item.key === this.items[index].key);
     if (!sameOrder) this.resetDrag();
     this.items = items;
     this.labels = labels;
-    const previousIndex = items.findIndex(item => item.key === previousKey);
+    const previousIndex = focus >= 0 ? focus : items.findIndex(item => item.key === previousKey);
     this.index = previousIndex >= 0 ? previousIndex : Math.min(4, Math.floor(Math.max(0, items.length - 1) / 2));
     this.stage.setAttribute('aria-label', labels.region);
     this.stage.setAttribute('aria-roledescription', labels.carouselRole);

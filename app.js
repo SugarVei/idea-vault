@@ -4,8 +4,8 @@ import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-dem
 import { Panorama } from './panorama.js?v=9';
 import { ArcCoverflow } from './arc-coverflow.js?v=7';
 import { DissolveCarousel } from './dissolve-carousel.js?v=10';
-import { CompactGallery } from './compact-gallery.js?v=22';
-import { compactArtwork } from './compact-artwork.js?v=22';
+import { CompactGallery } from './compact-gallery.js?v=23';
+import { compactArtwork } from './compact-artwork.js?v=23';
 import { ScreenRoomViewer } from './screen-room-viewer.js?v=motion-3';
 import { arrange, changeTheme, changeView, dismissSheet, expandSheet, translatePage } from './motion.js?v=4';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
@@ -155,9 +155,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=odaline'),
-  ja: () => import('./locales/ja-content.js?v=odaline'),
-  es: () => import('./locales/es-content.js?v=odaline')
+  ko: () => import('./locales/ko-content.js?v=exuvia'),
+  ja: () => import('./locales/ja-content.js?v=exuvia'),
+  es: () => import('./locales/es-content.js?v=exuvia')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -190,6 +190,7 @@ function pick(idea, field) {
 
 /* ---------------- 数据 ---------------- */
 
+const EXUVIA_URL = 'https://works.sugarv.mom/exuvia/';
 const ODALINE_URL = 'https://works.sugarv.mom/odaline/';
 const AERIVE_URL = 'https://works.sugarv.mom/aerive/';
 const SWAYLINE_URL = 'https://works.sugarv.mom/swayline/';
@@ -207,9 +208,10 @@ const PROCEDURAL_BUILDINGS_URL = 'https://sugarvei.github.io/procedural-building
 const PUNCH_DRIVE_URL = 'https://works.sugarv.mom/sumo-cars/';
 const STILLROOM_URL = 'https://stillroom-studio-1.vercel.app/';
 const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
-const GRID_COVER_URLS = new Set([ODALINE_URL, AERIVE_URL, SWAYLINE_URL, HALSTON_URL, SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL]);
-const SEED_PROJECT_URLS = [ODALINE_URL, AERIVE_URL, SWAYLINE_URL, HALSTON_URL, SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
+const GRID_COVER_URLS = new Set([EXUVIA_URL, ODALINE_URL, AERIVE_URL, SWAYLINE_URL, HALSTON_URL, SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL]);
+const SEED_PROJECT_URLS = [EXUVIA_URL, ODALINE_URL, AERIVE_URL, SWAYLINE_URL, HALSTON_URL, SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
 const PROJECT_DOWNLOADS = new Map([
+  [EXUVIA_URL, { path: './exuvia/source.zip', name: 'exuvia-replica-source.zip', label: 'downloadSourceZip' }],
   [ODALINE_URL, { path: 'https://github.com/SugarVei/odaline-lookbook/archive/refs/heads/main.zip', name: 'odaline-lookbook-source.zip', label: 'downloadSourceZip' }],
   [AERIVE_URL, { path: 'https://github.com/SugarVei/aerive-zh/archive/refs/heads/main.zip', name: 'aerive-zh-source.zip', label: 'downloadSourceZip' }],
   [SWAYLINE_URL, { path: './swayline/swayline-source.zip', name: 'swayline-source.zip', label: 'downloadSourceZip' }],
@@ -422,6 +424,7 @@ addEventListener('popstate', () => {
   setViewMode(routedViewMode());
 });
 const catalogFilms = new Map([
+  [EXUVIA_URL, 'catalog-media/exuvia.mp4'],
   [DALA_HOMEPAGE_URL, 'catalog-media/dala-homepage.mp4'],
   [FRUIT_JELLY_URL, 'catalog-media/fruit-jelly.mp4'],
   [CASE_STUDIO_URL, 'catalog-media/case-studio.mp4'],

@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/exuvia/": {
+    "title": "Exuvia · Laca en movimiento",
+    "kind": "Recreación web interactiva en 3D",
+    "line": "Aléjate de las gotas del sombrero para ver la figura entera. Gírala y alterna entre el amanecer, las hojas de otoño y la nieve nocturna.",
+    "lead": "Estudio de Exuvia, obra de Meng To en ThreeUI. La máscara, los dedos articulados y la capa doble se recrearon con Blender y Three.js. Pulsa Full figure y arrastra para ver los pliegues de la espalda. Cambia la hora y el clima abajo a la izquierda para observar los reflejos en la armadura lacada.",
+    "tags": [
+      "Recreación web",
+      "Iluminación en tiempo real",
+      "Control del clima"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/odaline/": {
     "title": "Odaline · Pasarela de otoño e invierno",
     "kind": "Catálogo de moda interactivo",

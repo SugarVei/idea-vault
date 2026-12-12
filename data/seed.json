@@ -1,5 +1,43 @@
 [
   {
+    "sort": -18,
+    "published": true,
+    "published_at": "2026-12-12",
+    "category": "3d",
+    "status": "live",
+    "year": 2026,
+    "hue": "#a7433e",
+    "url": "https://works.sugarv.mom/exuvia/",
+    "repo": "https://github.com/SugarVei/exuvia-replica",
+    "images": [
+      "assets/exuvia-cover.webp",
+      "assets/exuvia-full.webp",
+      "assets/exuvia-dusk.webp",
+      "assets/exuvia-snow.webp"
+    ],
+    "title_zh": "Exuvia · 黑漆行者",
+    "title_en": "Exuvia · Lacquer in Motion",
+    "kind_zh": "3D 交互网页复刻",
+    "kind_en": "Interactive 3D web study",
+    "line_zh": "从帽檐下的雨滴拉远到全身，拖动旋转黑甲行者，切换晨光、落叶与夜雪。",
+    "line_en": "Pull back from raindrops on the brim, orbit the figure and switch from morning light to falling leaves or night snow.",
+    "lead_zh": "复刻 Meng To 在 ThreeUI 上的 Exuvia。用 Blender 和 Three.js 重建面甲、分节手指和双层披风。点右下角的 Full figure 查看全身，拖动看披风背面的褶皱，再从左下角切换时间和天气，观察光线在黑漆甲片上的变化。",
+    "lead_en": "A study of Meng To’s Exuvia on ThreeUI. The mask, articulated fingers and layered mantle were rebuilt in Blender and Three.js. Select Full figure, drag to inspect the folds at the back, then change the time and weather to see how the lacquer catches the light.",
+    "tags_zh": [
+      "网页复刻",
+      "实时光影",
+      "天气交互"
+    ],
+    "tags_en": [
+      "Web study",
+      "Real-time lighting",
+      "Weather controls"
+    ],
+    "facts": [],
+    "tech": "Three.js · WebGL · Blender · GLSL",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -17,
     "published": true,
     "published_at": "2026-12-06",

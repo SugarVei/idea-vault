@@ -1,4 +1,16 @@
 export const projects = {
+  "https://works.sugarv.mom/exuvia/": {
+    "title": "Exuvia · 검은 옻칠의 여행자",
+    "kind": "3D 인터랙티브 웹 재현",
+    "line": "삿갓 끝의 빗방울에서 전신으로 시야를 넓히고 인물을 돌려 보세요. 아침 햇살과 낙엽, 밤눈을 선택할 수 있습니다.",
+    "lead": "ThreeUI에 공개된 Meng To의 Exuvia를 바탕으로 Blender와 Three.js에서 가면과 손가락 관절, 두 겹의 망토를 재현했습니다. 오른쪽 아래의 Full figure를 누르고 드래그해 등 뒤의 주름을 살펴보세요. 왼쪽 아래에서 시간과 날씨를 바꾸면 검은 갑옷에 반사되는 빛도 달라집니다.",
+    "tags": [
+      "웹 재현",
+      "실시간 조명",
+      "날씨 전환"
+    ],
+    "facts": []
+  },
   "https://works.sugarv.mom/odaline/": {
     "title": "Odaline 가을·겨울 런웨이",
     "kind": "인터랙티브 패션 룩북",

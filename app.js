@@ -1,13 +1,13 @@
 import { SUPABASE_URL, SUPABASE_KEY, BUCKET } from './config.js';
 import { LivePreviews, previewUrl } from './live-previews.js?v=sugar-vault-3';
 import { cardDemo, demoHint, mountCardDemo, mountCoverPreview } from './card-demos.js?v=4';
-import { Panorama } from './panorama.js?v=7';
-import { ArcCoverflow } from './arc-coverflow.js?v=5';
-import { DissolveCarousel } from './dissolve-carousel.js?v=8';
+import { Panorama } from './panorama.js?v=8';
+import { ArcCoverflow } from './arc-coverflow.js?v=6';
+import { DissolveCarousel } from './dissolve-carousel.js?v=9';
 import { CompactGallery } from './compact-gallery.js?v=22';
 import { compactArtwork } from './compact-artwork.js?v=22';
 import { ScreenRoomViewer } from './screen-room-viewer.js?v=motion-2';
-import { arrange, changeTheme, changeView, dismissSheet, expandSheet, translatePage } from './motion.js?v=2';
+import { arrange, changeTheme, changeView, dismissSheet, expandSheet, translatePage } from './motion.js?v=3';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';

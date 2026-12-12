@@ -177,7 +177,7 @@ export class DissolveCarousel {
     const height = this.stage.clientHeight;
     if (!width || !height) return;
     this.compact = width < 600;
-    this.cardWidth = this.compact ? width * .74 : Math.min(562, Math.max(320, width * .47));
+    this.cardWidth = this.compact ? width * .74 : clamp(width * .47, 320, Math.max(562, width * .32));
     this.cardHeight = this.cardWidth * 9 / 16;
     this.pitch = this.cardWidth * (this.compact ? .85 : .89) + clamp(width * .018, 10, 26);
     this.width = width;
@@ -278,7 +278,6 @@ export class DissolveCarousel {
     const item = this.items[this.index];
     this.title.textContent = item.title;
     this.subtitle.textContent = item.subtitle;
-    this.host.style.setProperty('--dissolve-accent', item.accent || 'var(--ink)');
     const count = `${this.index + 1} / ${this.items.length}`;
     this.count.textContent = count;
     this.bookmark.querySelector('span').textContent = item.bookmarked ? this.labels.unbookmark : this.labels.bookmark;

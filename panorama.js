@@ -198,7 +198,8 @@ export class Panorama {
   measure() {
     const width = this.stage.clientWidth;
     if (!width) return;
-    this.cardWidth = Math.min(width * .74, clamp(width * .27, 282, 360));
+    // Keep the outside panels beyond the viewport even on ultrawide displays.
+    this.cardWidth = Math.min(width * .74, clamp(width * .27, 282, Math.max(360, width * .16)));
     this.spacing = this.cardWidth * 1.07;
     this.radius = this.spacing / Math.sin(ANGLE);
     this.stage.style.perspective = `${this.radius * 1.05}px`;

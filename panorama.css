@@ -1,10 +1,8 @@
 .panorama { padding: 8px 0 32px; }
 .panorama-stage {
-  position: relative; height: clamp(240px, 27vw, 360px); margin: 0 auto;
-  overflow: hidden; border-radius: 24px; cursor: grab; touch-action: pan-y;
+  position: relative; height: clamp(240px, 27vw, max(360px, 16vw));
+  overflow: hidden; cursor: grab; touch-action: pan-y;
   user-select: none; -webkit-user-select: none;
-  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
 }
 .panorama-stage.is-dragging { cursor: grabbing; }
 .panorama-stage:focus-visible { outline-offset: -4px; }
@@ -30,7 +28,7 @@
 .panorama-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 600px) {
   .panorama { padding-top: 0; padding-bottom: 24px; }
-  .panorama-stage { height: clamp(175px, 56vw, 240px); margin-inline: -8px; }
+  .panorama-stage { height: clamp(175px, 56vw, 240px); }
   .panorama-caption { padding-inline: 12px; min-height: 112px; }
   .panorama-title { font-size: 18px; }
   .panorama-subtitle { font-size: 12px; }

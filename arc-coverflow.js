@@ -1,6 +1,7 @@
 // Independent implementation of the publicly visible Coverflow 5 arc layout.
 // The application owns project data, saved state and protected project access.
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const wrap = (value, count) => ((value % count) + count) % count;
 const ANGLE = 8;
 const DRAG_STEP = 90;
 
@@ -144,7 +145,7 @@ export class ArcCoverflow {
 
   go(index) {
     if (!this.items.length) return;
-    const next = clamp(index, 0, this.items.length - 1);
+    const next = wrap(index, this.items.length);
     if (next === this.index) return;
     this.index = next;
     this.paint();
@@ -162,12 +163,19 @@ export class ArcCoverflow {
 
   paint() {
     const current = this.items[this.index];
+    const count = this.items.length;
+    const half = Math.floor(count / 2);
     for (let index = 0; index < this.items.length; index++) {
       const item = this.items[index];
       const card = this.cards.get(item.key);
-      const offset = index - this.index;
+      const delta = index - this.index;
+      const offset = count < 3 ? delta : wrap(delta + half, count) - half;
       const selected = offset === 0;
       const visible = Math.abs(offset) <= 2;
+      // A panel wrapping to the far side must not sweep through the centre.
+      const wrapsSide = card.arcOffset * offset < 0 && Math.abs(card.arcOffset - offset) > count / 2;
+      card.classList.toggle('is-wrapping', wrapsSide);
+      card.arcOffset = offset;
       card.style.transform = `rotate(${clamp(offset, -7, 7) * ANGLE}deg)`;
       card.style.zIndex = String(20 - Math.min(19, Math.abs(offset)));
       card.style.visibility = visible ? 'visible' : 'hidden';

@@ -72,16 +72,13 @@ function revealCarousel(mode, initial) {
   const stage = host.querySelector('.' + mode + '-stage');
   const caption = host.querySelector('.' + mode + '-caption, .dissolve-footer');
   if (!initial) {
-    arrive(stage, 'translateY(9px) scale(.984)', 300, 0, .55);
+    arrive(stage, 'translateY(9px)', 300, 0, .55);
   } else if (mode === 'dissolve') {
-    play(stage, [
-      { clipPath: 'inset(7% 32% round 36px)', opacity: .25, transform: 'scale(.94)' },
-      { clipPath: 'inset(0% 0% round 20px)', opacity: 1, transform: 'none' }
-    ], 510);
+    arrive(stage, 'translateY(16px) scale(1.04)', 510, 0, .25);
   } else if (mode === 'arc') {
-    arrive(stage, 'translateY(32px) rotate(3.5deg) scale(.94)', 570);
+    arrive(stage, 'translateY(32px) rotate(3.5deg) scale(1.045)', 570);
   } else {
-    arrive(stage, 'translateX(4%) scale(.95)', 520);
+    arrive(stage, 'translateX(2%) scale(1.05)', 520);
   }
   arrive(caption, 'translateY(12px)', 380, initial ? 82 : 15);
 }

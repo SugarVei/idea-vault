@@ -1,0 +1,146 @@
+/* The original catalog is the resting state. Motion never gates visibility. */
+:root { --motion-settle: cubic-bezier(.19, .92, .24, 1); }
+#sheet, #tutorial {
+  transform: none;
+  transition: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#sheet[open], #tutorial[open] { opacity: 1; }
+dialog.sheet[data-closing]::backdrop {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  transition: background .21s ease-in;
+}
+dialog[data-closing] > * { pointer-events: none; }
+.sheet-controls { position: sticky; top: 0; height: 0; z-index: 3; }
+:is(#sheet, #tutorial) .sheet-controls .close { position: absolute; top: 22px; right: 18px; }
+@media (max-width: 760px) {
+  :is(#sheet, #tutorial) .sheet-controls .close {
+    top: 10px; right: 10px; width: 42px; height: 42px;
+    background: var(--glass-strong); box-shadow: var(--shadow);
+  }
+}
+body:has(dialog.sheet[open]) { overflow: hidden; }
+html { background: var(--bg); }
+html.has-scrollbars:not(:has(#screen-room[open])) { scrollbar-gutter: stable; }
+main { overflow-x: clip; }
+.work-section { overflow-anchor: none; }
+
+@keyframes assemble {
+  from { opacity: 0; translate: 0 var(--rise, 12px); }
+}
+@keyframes unfold {
+  from { opacity: .1; scale: .88; translate: 0 -5px; }
+}
+@keyframes aperture {
+  from { clip-path: circle(0 at var(--theme-x) var(--theme-y)); }
+  to { clip-path: circle(var(--theme-radius) at var(--theme-x) var(--theme-y)); }
+}
+@keyframes accept {
+  0% { scale: .94; }
+  55% { scale: 1.04; }
+}
+@keyframes icon-turn {
+  0% { rotate: -18deg; scale: .65; }
+  65% { rotate: 9deg; scale: 1.12; }
+}
+@keyframes cover-in {
+  from { opacity: .2; }
+}
+@keyframes shimmer {
+  from { translate: -100% 0; }
+  to { translate: 100% 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand, .header-actions, .search, #title, .profile-link, .gallery-toolbar {
+    animation: assemble .54s var(--motion-settle) backwards;
+  }
+  .brand, .header-actions, .search { --rise: -8px; }
+  .brand-mark { animation: icon-turn .58s var(--motion-settle); }
+  .search { animation-delay: 35ms; }
+  .header-actions { animation-delay: 65ms; }
+  #title { --rise: 22px; animation-delay: 55ms; }
+  .profile-link { animation-delay: 110ms; }
+  .profile-link + .profile-link { animation-delay: 135ms; }
+  .gallery-toolbar { animation-delay: 110ms; }
+  .skeleton { overflow: hidden; }
+  .skeleton::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 25%, color-mix(in srgb, var(--bg) 84%, transparent), transparent 75%);
+    animation: shimmer 1.45s ease-in-out infinite;
+  }
+  .skeleton:nth-child(2)::after { animation-delay: .13s; }
+  .skeleton:nth-child(3)::after { animation-delay: .26s; }
+
+  /* The switch thumb traverses icon centers, even during rapid changes. */
+  .view-switch { position: relative; isolation: isolate; }
+  .view-switch::before {
+    content: ''; position: absolute; left: 2px; top: 2px; width: 34px; height: 34px;
+    background: var(--switch-fill); border-radius: 50%; z-index: -1; pointer-events: none;
+    transform: translateX(calc(var(--selection, 0) * 35px));
+    transition: transform .43s cubic-bezier(.24,.94,.25,1.08);
+  }
+  .view-switch-button { transition: color .2s, background-color .18s, scale .22s var(--motion-settle); }
+  .view-switch-button[aria-pressed="true"] { background: transparent; }
+  .view-switch-button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--switch-fill) 48%, transparent); }
+  .chip { transition: color .2s, background-color .22s, scale .24s var(--motion-settle); }
+  .chips { scroll-behavior: smooth; }
+  .chip[aria-pressed="true"] { animation: accept .36s var(--motion-settle); }
+  .search { transition: border-color .2s, box-shadow .25s, background-color .25s; }
+  .search > svg, .brand-mark, .profile-link svg, .view-switch-button svg, .dissolve-navigation button::after {
+    transition: rotate .45s var(--ease-out), scale .36s var(--ease-out), translate .36s var(--ease-out);
+  }
+  .search:focus-within { box-shadow: 0 0 0 4px var(--hair); background: var(--bg); }
+  .search:focus-within > svg { rotate: -12deg; scale: 1.1; }
+  .search-clear:not([hidden]), .compact-options[open] .compact-menu {
+    transform-origin: top right;
+    animation: unfold .28s var(--motion-settle);
+  }
+  .stage, .stage > .project-frame, .stage > .card-demo, .compact-open {
+    transition: translate .44s var(--motion-settle), scale .46s var(--motion-settle), box-shadow .35s, border-color .35s;
+  }
+  .compact-art img { transition: opacity .34s; }
+  .carousel-preview-content, .project-frame[data-preview-state="ready"] .site-preview,
+  .project-frame > video { animation: cover-in .34s var(--motion-settle); }
+  .pin-button, .card-repo-link, .pill, .close, .btn, .thumbs button, .dissolve-navigation button, .compact-options summary {
+    transition: background-color .18s, color .18s, border-color .18s, opacity .18s, box-shadow .23s,
+                translate .32s var(--motion-settle), scale .3s var(--motion-settle), rotate .36s var(--motion-settle),
+                transform .3s var(--motion-settle);
+  }
+  .project-title { width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .34s var(--motion-settle); }
+  .thumbs button[aria-current="true"] { animation: accept .33s var(--motion-settle); }
+  .form-sheet[open] .form { animation: assemble .35s var(--motion-settle) .04s backwards; }
+  .form-msg.bad:not(:empty) { --rise: 5px; animation: assemble .25s var(--motion-settle); }
+  .toast { transition: opacity .23s, translate .23s var(--motion-settle); }
+  .toast.is-leaving { opacity: 0; translate: 0 9px; }
+  :is(.chip, .pill, .btn, .view-switch-button, .close, .card-repo-link, .thumbs button, .pin-button, .compact-open, .dissolve-navigation button, .compact-options summary):active {
+    scale: .94; transition-duration: .085s;
+  }
+  .stage:has(.stage-details:active) { scale: .983; transition-duration: .1s; }
+  .theme-reveal::view-transition { pointer-events: none; }
+  .theme-reveal::view-transition-group(root), .theme-reveal::view-transition-old(root),
+  .theme-reveal::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  .theme-reveal::view-transition-new(root) { animation: aperture .53s cubic-bezier(.38,.04,.18,1) both; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand:hover .brand-mark { rotate: -22deg; scale: 1.08; }
+  .profile-link:hover svg { scale: 1.08; rotate: -6deg; }
+  .view-switch-button:hover svg { translate: 0 -1px; scale: 1.08; }
+  .stage:is(:hover, :focus-within) {
+    border-color: color-mix(in srgb, var(--preview-accent, var(--ink)) 28%, var(--edge));
+    box-shadow: 0 9px 24px -12px rgb(20 20 18 / 18%);
+  }
+  .stage:has(.stage-details:is(:hover, :focus-visible)) > :is(.project-frame, .card-demo),
+  .project-card:has(.project-title:hover) .stage > :is(.project-frame, .card-demo) {
+    translate: 0 -4px; scale: 1.024;
+  }
+  .project-title:hover { background-size: 100% 1px; text-decoration: none; }
+  .card-repo-link:hover, .thumbs button:hover { translate: 0 -2px; }
+  .close:hover { rotate: 90deg; background-color: var(--hover); }
+  .dissolve-previous:hover::after { translate: -2px; }
+  .dissolve-next:hover::after { translate: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet::backdrop { transition: none; }
+}

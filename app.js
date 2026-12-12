@@ -6,7 +6,8 @@ import { ArcCoverflow } from './arc-coverflow.js?v=4';
 import { DissolveCarousel } from './dissolve-carousel.js?v=7';
 import { CompactGallery } from './compact-gallery.js?v=22';
 import { compactArtwork } from './compact-artwork.js?v=22';
-import { ScreenRoomViewer } from './screen-room-viewer.js?v=6';
+import { ScreenRoomViewer } from './screen-room-viewer.js?v=motion-1';
+import { arrange, changeTheme, dismissSheet, expandSheet, translatePage } from './motion.js?v=1';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
 import { mountThemeSwitch } from './theme-switch.js?v=1';
 import { mountLanguagePicker } from './language-picker.js?v=2';
@@ -346,6 +347,7 @@ const updateLanguagePicker = mountLanguagePicker(languageButton, async lang => {
   state.lang = lang;
   store.set('vault-lang', lang);
   renderAll();
+  translatePage();
 });
 let savedOnly = false;
 let indexedIdeas = [];
@@ -441,6 +443,7 @@ function renderViewSwitch() {
   const s = t();
   const labels = { grid: s.gridView, panorama: s.panoramaView, arc: s.arcView, dissolve: s.dissolveView, compact: s.compactView, gallery: s.screenRoom };
   $('#view-switch').setAttribute('aria-label', s.viewMode);
+  $('#view-switch').style.setProperty('--selection', VIEW_MODES.indexOf(viewMode));
   screenRoomDialog.setAttribute('aria-label', s.screenRoom);
   for (const button of document.querySelectorAll('[data-view-mode]')) {
     const label = labels[button.dataset.viewMode];
@@ -589,7 +592,9 @@ function galleryCoverHtml(idea, locked, accent, cover) {
 function syncGalleryViews() {
   const s = t();
   // DOM order includes the visitor's pins; hidden cards already reflect every filter.
-  const items = [...grid.querySelectorAll('.project-card:not([hidden])')].map(card => {
+  const cards = [...grid.querySelectorAll('.project-card:not([hidden])')];
+  // Grid filters need only the count. Don't construct three hidden carousels on every keystroke.
+  const items = viewMode === 'grid' ? [] : cards.map(card => {
     const index = Number(card.dataset.index);
     const idea = state.ideas[index];
     const bookmark = bookmarkKey(idea);
@@ -606,14 +611,14 @@ function syncGalleryViews() {
   });
   grid.hidden = viewMode !== 'grid';
   const showsImportCard = !grid.hidden && grid.querySelector('.import-card:not([hidden])');
-  $('#empty-results').hidden = grid.hasAttribute('aria-busy') || items.length > 0 || (Boolean(showsImportCard) && state.source !== 'unavailable');
+  $('#empty-results').hidden = grid.hasAttribute('aria-busy') || cards.length > 0 || (Boolean(showsImportCard) && state.source !== 'unavailable');
   const labels = {
     show: s.panoramaShow, details: s.panoramaDetails, carouselRole: s.carouselRole,
     bookmark: s.bookmark, unbookmark: s.unsave, pin: s.pin, unpin: s.unpin
   };
-  if (viewMode !== 'compact' && viewMode !== 'gallery') {
-    panorama.setItems(items, { ...labels, region: s.panoramaRegion });
-    arc.setItems(items, { ...labels, region: s.arcRegion });
+  if (viewMode === 'panorama') panorama.setItems(items, { ...labels, region: s.panoramaRegion });
+  if (viewMode === 'arc') arc.setItems(items, { ...labels, region: s.arcRegion });
+  if (viewMode === 'dissolve') {
     dissolve.setItems(items, {
       ...labels, region: s.dissolveRegion, previous: s.dissolvePrevious, next: s.dissolveNext,
       desktopHelp: s.dissolveDesktopHelp, touchHelp: s.dissolveTouchHelp
@@ -624,7 +629,7 @@ function syncGalleryViews() {
   dissolve.setActive(viewMode === 'dissolve' && items.length > 0);
   compactHost.hidden = viewMode !== 'compact' || !items.length;
   if (viewMode === 'compact') compact.setItems(items, { ...labels, actions: s.cardActions, region: s.compactView });
-  screenRoomEntry.disabled = !items.length;
+  screenRoomEntry.disabled = !cards.length;
   if (viewMode === 'gallery' && items.length) {
     screenRoomViewer ??= new ScreenRoomViewer(screenRoomDialog, { onDetails: galleryActions.onOpen, onExit: exitScreenRoom });
     screenRoomViewer.setItems(items.map(roomItem), state.lang);
@@ -651,6 +656,11 @@ function selectViewMode(mode) {
 }
 
 function setViewMode(mode) {
+  if (mode === viewMode) return;
+  arrange('view', viewMode, mode, () => applyViewMode(mode));
+}
+
+function applyViewMode(mode) {
   if (viewMode === 'gallery' && mode !== 'gallery' && screenRoomDialog.open) {
     for (const dialog of document.querySelectorAll('dialog[open]:not(#screen-room)')) dialog.close();
   }
@@ -811,10 +821,9 @@ function renderGrid() {
   grid.hidden = viewMode !== 'grid';
   // Reconcile previously mounted views after a catalog or account refresh.
   if (viewMode !== 'compact' && compact.cards.size) compact.setItems([], { region: t().compactView });
-  if (viewMode === 'compact' || viewMode === 'gallery') {
-    if (arc.items.length) arc.setItems([], arc.labels);
-    if (dissolve.items.length) dissolve.setItems([], dissolve.labels);
-  }
+  if (viewMode !== 'panorama' && panorama.items.length) panorama.setItems([], panorama.labels);
+  if (viewMode !== 'arc' && arc.items.length) arc.setItems([], arc.labels);
+  if (viewMode !== 'dissolve' && dissolve.items.length) dissolve.setItems([], dissolve.labels);
   indexedIdeas = state.ideas.map(searchIndex);
   grid.innerHTML = state.ideas.map(cardHtml).join('') +
     (state.isAdmin ? '<button type="button" class="stage import-card" data-act="add"><span aria-hidden="true">+</span>' + esc(t().add) + '</button>' : '');
@@ -823,7 +832,7 @@ function renderGrid() {
   gridPreviewsPending = viewMode === 'compact' || viewMode === 'gallery';
   if (gridPreviewsPending) livePreviews.reset([]);
   else mountGridPreviews();
-  applyFilter();
+  applyFilter('load');
 }
 
 function mountGridPreviews() {
@@ -843,7 +852,11 @@ function mountGridPreviews() {
   livePreviews.reset(grid.querySelectorAll('.project-frame[data-preview-url]:not([data-kind="cover"])'));
 }
 
-function applyFilter() {
+function applyFilter(reason = 'filter') {
+  arrange(reason, viewMode, viewMode, filterCatalog);
+}
+
+function filterCatalog() {
   const query = searchText(search.value).trim();
   const terms = query ? query.split(/\s+/) : [];
   let count = 0;
@@ -934,13 +947,14 @@ function togglePin(button, idea, restoreFocus = true) {
   if (active) pins.unshift(key);
   const persisted = store.set(PIN_STORAGE_KEY, JSON.stringify(pins));
   updatePinButtons();
-  applyPinOrder();
-  // Keep the activated control in view after its card moves, including when
-  // using Enter / Space to pin or unpin a card deep in the gallery.
-  if (restoreFocus) {
-    button.focus({ preventScroll: true });
-    button.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-  }
+  arrange('pin', viewMode, viewMode, () => {
+    applyPinOrder();
+    // Keep keyboard focus visible before measuring the new viewport.
+    if (restoreFocus) {
+      button.focus({ preventScroll: true });
+      button.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+  });
   toast((active ? t().pinned : t().unpinned) + ' · ' + pick(idea, 'title') +
     (persisted ? '' : ' · ' + t().pinSessionOnly));
 }
@@ -1120,7 +1134,7 @@ function showSheet(idea, origin) {
     main.src = b.dataset.src;
     sheet.querySelectorAll('.thumbs button').forEach(x => x.setAttribute('aria-current', String(x === b)));
   }));
-  sheet.querySelector('.close').addEventListener('click', () => sheet.close());
+  sheet.querySelector('.close').addEventListener('click', () => dismissSheet(sheet));
   sheet.querySelector('[data-work-password]')?.addEventListener('click', () => {
     if (!state.isAdmin || !sb || !idea.id) return;
     openWorkPasswordSettings({
@@ -1147,10 +1161,7 @@ function showSheet(idea, origin) {
   enhanceCatalogPreview(sheet, screenRoomDialog.open ? {
     motionSrc: catalogFilms.get(idea.url) || '', type: pick(idea, 'kind'), previewLabel: s.preview
   } : null);
-  if (origin) {
-    const c = origin.getBoundingClientRect();
-    sheet.style.transformOrigin = `${c.left + c.width / 2 - sheet.offsetLeft}px ${c.top + c.height / 2 - sheet.offsetTop}px`;
-  }
+  expandSheet(sheet, origin);
 }
 
 /* ---------------- 教程 ---------------- */
@@ -1186,12 +1197,17 @@ function openTutorial(url) {
     img.alt = caption.textContent = im.caption;
     tutorialDlg.querySelectorAll('.thumbs button').forEach(x => x.setAttribute('aria-current', String(x === b)));
   }));
-  tutorialDlg.querySelector('.close').addEventListener('click', () => tutorialDlg.close());
+  tutorialDlg.querySelector('.close').addEventListener('click', () => dismissSheet(tutorialDlg));
   tutorialDlg.showModal();
+  expandSheet(tutorialDlg, sheet.querySelector('.main'));
 }
 
 for (const d of document.querySelectorAll('dialog.sheet')) {
-  d.addEventListener('click', e => { if (e.target === d && d.id !== 'editor' && d.id !== 'memory-access') d.close(); });
+  d.addEventListener('click', e => {
+    if (e.target !== d || d.id === 'editor' || d.id === 'memory-access') return;
+    if (d === sheet || d === tutorialDlg) dismissSheet(d);
+    else d.close();
+  });
 }
 sheet.addEventListener('close', () => {
   if (!sheet.open) { sheet.querySelector('video')?.pause(); sheet.replaceChildren(); }
@@ -1547,9 +1563,13 @@ function download(name, data) {
 let toastTimer;
 function toast(text) {
   const el = $('#toast');
+  el.classList.remove('is-leaving');
   el.textContent = text; el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+  toastTimer = setTimeout(() => {
+    el.classList.add('is-leaving');
+    toastTimer = setTimeout(() => { el.hidden = true; }, 240);
+  }, 2560);
 }
 
 async function reload() { await loadIdeas(); renderAll(); }
@@ -1563,6 +1583,14 @@ document.addEventListener('click', event => {
   if (filter) {
     state.filter = filter.dataset.filter;
     applyFilter();
+    const row = filter.parentElement;
+    if (row.scrollWidth > row.clientWidth) {
+      const bounds = filter.getBoundingClientRect();
+      const frame = row.getBoundingClientRect();
+      if (bounds.left < frame.left || bounds.right > frame.right) {
+        row.scrollBy({ left: bounds.left + bounds.width / 2 - frame.left - frame.width / 2 });
+      }
+    }
   }
   const card = event.target.closest('.project-card');
   if (card) {
@@ -1608,8 +1636,8 @@ addEventListener('storage', event => {
 });
 
 function updateSearch() {
-  applyFilter();
   if (search.value.trim()) scrollTo({ top: 0, behavior: 'instant' });
+  applyFilter('search');
 }
 search.addEventListener('input', updateSearch);
 $('#search-form').addEventListener('submit', event => {
@@ -1637,9 +1665,9 @@ $('#saved').addEventListener('click', () => {
   $('#works').scrollIntoView({ block: 'start' });
 });
 themeSwitch.addEventListener('click', () => {
-  themePreference = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  themePreference = themePreference === 'dark' ? 'light' : 'dark';
   store.set('vault-theme', themePreference);
-  renderTheme();
+  changeTheme(themeSwitch, renderTheme);
 });
 $('#shortcut').textContent = navigator.platform.toLowerCase().includes('mac') ? '⌘ K' : 'Ctrl K';
 document.addEventListener('keydown', event => {

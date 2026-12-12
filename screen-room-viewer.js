@@ -161,7 +161,12 @@ export class ScreenRoomViewer {
     });
     this.resize = new ResizeObserver(()=>this.invalidate());
     this.resize.observe(this.stage);
-    this.reduced.addEventListener('change', () => { this.paused=this.reduced.matches; this.playback(); this.invalidate(); });
+    this.reduced.addEventListener('change', () => {
+      this.paused = this.reduced.matches;
+      if (this.reduced.matches) this.stopReveal();
+      this.playback();
+      this.invalidate();
+    });
     document.addEventListener('visibilitychange',()=>this.playback());
     const stacked = new MutationObserver(()=>this.playback());
     for (const other of document.querySelectorAll('dialog')) if (other!==dialog) stacked.observe(other,{attributes:true,attributeFilter:['open']});
@@ -348,6 +353,7 @@ export class ScreenRoomViewer {
   }
 
   showOverview(focus) {
+    this.stopReveal();
     this.chosen = -1;
     this.clearFilm();
     this.poster.removeAttribute('src');
@@ -385,13 +391,20 @@ export class ScreenRoomViewer {
       this.clearDrag();
       this.wheelTime = this.nextWheel = this.wheelPixels = 0;
     }
+    const distance = wrap(index - this.chosen, this.items.length);
+    const direction = entering ? 0 : distance > this.items.length / 2 ? -1 : 1;
     this.chosen = index;
     this.setStage(true);
-    this.paintSelection(animate);
+    this.paintSelection(animate, direction);
     if (entering) this.name.focus({preventScroll:true});
   }
 
-  paintSelection(animate) {
+  stopReveal() {
+    this.pictureReveal?.cancel();
+    this.captionReveal?.cancel();
+  }
+
+  paintSelection(animate, direction = 0) {
     const item=this.items[this.chosen], txt=this.txt;
     const accessibleName = workName(item);
     const detailLabel=(item.locked?txt.unlock:txt.details);
@@ -417,9 +430,18 @@ export class ScreenRoomViewer {
     if (src) this.poster.src=src; else this.poster.removeAttribute('src');
     this.setFilm(item.locked?'':(item.roomFilm || item.motionSrc));
     this.paintIndex();
-    if (animate && !this.reduced.matches) {
-      this.picture.animate([{opacity:.3,transform:'scale(.965)'},{opacity:1,transform:'scale(1)'}],{duration:430,easing:'cubic-bezier(.18,.72,.22,1)'});
-      this.caption.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:270});
+    this.stopReveal();
+    if (animate && !this.reduced.matches && this.picture.animate) {
+      // Keep the projection frame, pointer coordinates and playback controls stationary.
+      const easing = 'cubic-bezier(.19,.92,.24,1)';
+      const transform = direction ? `translateX(${direction * 4}%) scale(1.07)` : 'scale(1.12)';
+      this.pictureReveal = this.picture.animate([
+        { opacity: .25, transform }, { opacity: 1, transform: 'none' }
+      ], { duration: direction ? 430 : 560, easing });
+      this.captionReveal = this.caption.animate([
+        { opacity: 0, transform: `translate(${direction * 12}px, 10px)` },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 375, delay: 45, fill: 'backwards', easing });
     }
     this.invalidate();
   }

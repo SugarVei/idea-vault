@@ -1,20 +1,13 @@
-# 重拳飞车 · 盐炉高台
+# PUNCH DRIVE · 重拳飞车 4.2
 
-双击 `index.html` 即可在支持 WebGL 的浏览器里离线游玩。首页的「快速开赛」会直接进入盐炉高台的三回合相扑。自定义比赛可以更换场地、赛制、对手和车辆。原有五种玩法都可从首页进入。
+[正式入口](https://works.sugarv.mom/sumo-cars/) · [游戏源码](https://github.com/SugarVei/sumo-cars) · [本次构建对应的提交](https://github.com/SugarVei/sumo-cars/commit/ddd84728270e67247594e9f27d648b01c29b26ea) · [操作说明](https://github.com/SugarVei/sumo-cars/blob/main/使用说明.md)
 
-| 操作 | 按键 |
-| --- | --- |
-| 加速、倒车、转向 | W / S / A / D |
-| 漂移并积攒氮气 | Shift + 转向 |
-| 释放氮气 | 空格 |
-| 出拳 | 鼠标左键点按，按住可蓄力，J 也可出拳 |
-| 使用道具 | 鼠标右键或 Q，熔毁模式中用于氮气小跳 |
-| 暂停 | Esc |
+首页点「快速开赛」进入工业测试场 3v3。WASD 或方向键驾驶，Shift 漂移，空格释放氮气。按住鼠标左键或 J 蓄力，右键快拳。Q 使用竞速道具或熔毁小跳。单人擂台按 V 切换全场和跟车视角，Esc 暂停，结算按空格或 Enter 再来一局。
 
-相扑拾取的强化拳和涡轮加速会存入一个道具位，使用后持续 7 秒。双人模式的第二名车手仍用方向键及独立的动作键。触屏操作在比赛中提供虚拟摇杆和独立动作按钮。
+## 发布方式
 
-## 模型和修改
+1. 在 SugarVei/sumo-cars 仓库运行 `npm ci`、`npm run typecheck`、`npm run build`，按该仓库 README 运行验收。
+2. 把构建产物 `Sumo Cars.html` 原样复制为此处的 `index.html`，同步 `THIRD-PARTY-LICENSES.txt` 和作品集预览图。
+3. 记录源码提交号，核对 GitHub Pages 部署后的文件与离线包一致。
 
-- `foundry.js` 定义盐炉高台的场地材质、碰撞布置和场景道具。`models/saltworks-arena.glb` 是首回合的静态模型，缩圈、灯光和碰撞由游戏运行时配置。
-- `saltworks-vehicles.js` 定义疾风、悍将和重锤的车壳及车轮。`models/saltworks-vehicles/` 提供三款独立 GLB，游戏使用原有的涂装与动态特效系统。
-- `saltworks-ui.css` 和 `match-mouse.js` 分别包含界面样式和鼠标输入。改完后从此目录运行 `python -B rebuild.py`，把修改打包回单文件 `index.html`。脚本读取已有 Git 历史中的固定上游版本，也可用 `--baseline` 指定原版 HTML。
+当前 HTML 的 SHA-256 为 `811dc490c00928fbbef04b26ce2e35a3667018efcabf49180de24d9ca47a3269`。网页运行无需外部资源。目录原有的 Saltworks 模型、独立样式、脚本与 Python 重打包工具保留作历史资料，当前构建不调用这些文件。

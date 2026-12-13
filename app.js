@@ -5,7 +5,7 @@ import { Panorama } from './panorama.js?v=9';
 import { ArcCoverflow } from './arc-coverflow.js?v=7';
 import { DissolveCarousel } from './dissolve-carousel.js?v=10';
 import { CompactGallery } from './compact-gallery.js?v=23';
-import { compactArtwork } from './compact-artwork.js?v=23';
+import { compactArtwork } from './compact-artwork.js?v=24';
 import { ScreenRoomViewer } from './screen-room-viewer.js?v=motion-3';
 import { arrange, changeTheme, changeView, dismissSheet, expandSheet, translatePage } from './motion.js?v=4';
 import { enhanceCatalogPreview } from './catalog-preview.js?v=2';
@@ -146,7 +146,8 @@ const store = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const isHttp = u => /^https?:\/\/\S+$/i.test(u || '');
-const imgSrc = p => (isHttp(p) || /^assets\/[\w./-]+$/.test(p || '')) ? p : '';
+const updatedCovers = new Set(['assets/odaline-cover.webp', 'assets/aerive-cover.webp', 'assets/swayline-cover.webp', 'assets/sugarv-canvas-cover.webp', 'assets/mira-bento-cover.webp']);
+const imgSrc = p => (isHttp(p) || /^assets\/[\w./-]+$/.test(p || '')) ? (updatedCovers.has(p) ? p + '?v=20261213' : p) : '';
 // 在线地址是 mp4 时当作视频作品：详情里直接播放，封面用同名的 .jpg
 const isVideo = u => isHttp(u) && /\.mp4(?=$|[?#])/i.test(u);
 

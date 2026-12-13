@@ -34,7 +34,7 @@
     list.innerHTML = collection.map((item, index) => {
       if (!bag[index]) return '';
       return `<article class="bag-item">
-        <img src="assets/shop/${index}.webp" alt="">
+        <img src="assets/shop/${index}.webp?v=4k-1" alt="">
         <div><div class="shop-code">${item.code}</div>
           <h3>${item.name}</h3>
           <div class="qty">

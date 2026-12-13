@@ -7,7 +7,7 @@
       <header class="ed-meta ed-ruled"><h2 id="lookbook-title">(02) Lookbook</h2><span>2 frames · Shot 12.11.2026</span></header>
       <div class="ed-spread">
         <figure class="ed-front">
-          <img width="603" height="875" src="assets/editorial/front.webp" loading="lazy" alt="Sera faces the camera in a cherry velvet top, ivory trousers and black gloves.">
+          <img width="603" height="875" src="assets/editorial/front.webp?v=4k-1" loading="lazy" alt="Sera faces the camera in a cherry velvet top, ivory trousers and black gloves.">
           <figcaption class="ed-meta"><b>Look 01 — Front, 19:42</b><span>35 mm · F/2 · 1/250</span></figcaption>
         </figure>
         <div class="ed-right">
@@ -22,7 +22,7 @@
             <p>Every Miré drop is shot on one character, in one white room, at golden hour. No retouching of the clothes, no second model.</p>
           </aside>
           <figure class="ed-side">
-            <img width="335" height="594" src="assets/editorial/mid-turn.webp" loading="lazy" alt="In profile, Sera turns in wide ivory trousers and narrow red sunglasses.">
+            <img width="335" height="594" src="assets/editorial/mid-turn.webp?v=4k-1" loading="lazy" alt="In profile, Sera turns in wide ivory trousers and narrow red sunglasses.">
             <figcaption class="ed-meta"><b>Mid-turn, 19:44</b><span>180° of 360° · She didn't blink</span></figcaption>
           </figure>
         </div>

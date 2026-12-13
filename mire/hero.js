@@ -31,10 +31,10 @@
         <p>Drop 01 — After Hours. <span>Move your cursor:<br>she’s watching.</span></p>
         <a href="#the-look">Scroll — she turns ↓</a>
       </div>
-      <img class="film-poster" src="${assets}front.webp" alt="">
+      <img class="film-poster" src="${assets}front.webp?v=4k-1" alt="">
       <canvas class="film-model" width="540" height="680" role="img"
         aria-label="Sera models the five-piece After Hours look in red velvet, cream trousers and cherry oval sunglasses."></canvas>
-      ${products.map(item => `<img class="film-float" alt="" hidden src="${assets}${item.file}.webp">`).join('')}
+      ${products.map(item => `<img class="film-float" alt="" hidden src="${assets}${item.file}.webp?v=4k-1">`).join('')}
       <div class="film-turn-copy" hidden>
         <div><strong>Look 01, a full turn</strong><small>Five pieces, one look</small></div>
         <div><strong>Worn by Sera, 24</strong><small>Shot at golden hour, Milan</small></div>
@@ -69,6 +69,7 @@
   let painted = '';
   let raf = 0;
   let width, height, figureHeight, figureTop, trackStart, travel;
+  let highResolution = false;
   let introHeight, introTop;
   let targetGaze = .78;
   let gaze = targetGaze;
@@ -96,6 +97,26 @@
     return img;
   }
 
+  // Load individual enhanced frames when data saving is not requested. A bounded cache and
+  // the original sprite sheets keep interaction responsive during slow loads.
+  const hdCache = new Map();
+  function getEnhancedFrame(sequence, frame) {
+    if (frame < 0 || frame >= frameCount[sequence]) return;
+    const key = sequence + '-' + String(frame).padStart(3, '0');
+    if (hdCache.has(key)) {
+      const image = hdCache.get(key);
+      hdCache.delete(key);
+      hdCache.set(key, image);
+      return image;
+    }
+    const image = new Image();
+    hdCache.set(key, image);
+    while (hdCache.size > (width <= 640 ? 3 : 5)) hdCache.delete(hdCache.keys().next().value);
+    image.onload = () => { if (visible) schedule(); };
+    image.src = assets + 'enhanced/' + key + '.webp';
+    return image;
+  }
+
   function drawModel(sequence, frame) {
     if (!context) return;
     const group = Math.floor(frame / 8);
@@ -103,13 +124,27 @@
     getSheet(sequence, group - 1);
     getSheet(sequence, group + 1);
     if (!sheet?.complete || !sheet.naturalWidth) return;
-    const pose = sequence + frame;
+    const enhanced = highResolution ? getEnhancedFrame(sequence, frame) : null;
+    if (highResolution) {
+      getEnhancedFrame(sequence, frame - 1);
+      getEnhancedFrame(sequence, frame + 1);
+    }
+    const ready = enhanced?.complete && enhanced.naturalWidth;
+    const pose = sequence + frame + (ready ? '-hd' : '-standard');
     if (pose === painted) return;
     const w = sequence === 'turn' ? 226 : 540;
     const n = frame % 8;
-    context.clearRect(0, 0, 540, 680);
-    context.drawImage(sheet, (n % 4) * w, Math.floor(n / 4) * 680, w, 680, (540 - w) / 2, 0, w, 680);
+    const scale = canvas.height / 680;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.imageSmoothingQuality = 'high';
+    if (ready) {
+      context.drawImage(enhanced, (540 - w) / 2 * scale, 0, w * scale, 680 * scale);
+    } else {
+      context.drawImage(sheet, (n % 4) * w, Math.floor(n / 4) * 680, w, 680, (540 - w) / 2 * scale, 0, w * scale, 680 * scale);
+    }
     painted = pose;
+    canvas.dataset.quality = ready ? 'enhanced' : 'standard';
+    canvas.dataset.frame = sequence + '-' + frame;
     poster.hidden = true;
   }
 
@@ -119,6 +154,13 @@
     trackStart = hero.getBoundingClientRect().top + window.scrollY;
     travel = Math.max(1, hero.offsetHeight - height);
     const narrow = width <= 640;
+    highResolution = !navigator.connection?.saveData;
+    const scale = highResolution ? (narrow ? 2 : 4) : 1;
+    if (canvas.width !== 540 * scale) {
+      canvas.width = 540 * scale;
+      canvas.height = 680 * scale;
+      painted = '';
+    }
     figureHeight = narrow ? Math.min(height * .79, width * 1.51) : Math.min(height, width * .925);
     figureTop = (height - figureHeight) * (narrow ? .47 : .5);
     const mobileTitleHeight = Math.min(width * .52, height * .245);

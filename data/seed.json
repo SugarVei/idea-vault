@@ -1,5 +1,56 @@
 [
   {
+    "sort": -19,
+    "published": true,
+    "published_at": "2026-12-15",
+    "category": "video",
+    "status": "live",
+    "year": 2026,
+    "hue": "#af3542",
+    "url": "https://works.sugarv.mom/liberty-trio/film.mp4",
+    "repo": "https://github.com/SugarVei/liberty-trio",
+    "images": [
+      "assets/liberty-trio.png"
+    ],
+    "title_zh": "三代蜘蛛侠 · 自由岛夜战",
+    "title_en": "Three Spider-Men · Liberty Island",
+    "kind_zh": "三维动画短片",
+    "kind_en": "3D animated short",
+    "line_zh": "三代蜘蛛侠沿脚手架冲刺，荡过夜色中的海港，先后落在自由女神像的冠尖上。",
+    "line_en": "Three Spider-Men sprint along the scaffolding, swing across the harbor and land on the spikes of the Statue of Liberty’s crown.",
+    "lead_zh": "这是一段以《蜘蛛侠：英雄无归》为参考的三维动画习作。镜头从脚手架上的并肩奔跑开始，跟随三人跃出高台，最后停在三套战衣同时入画的瞬间。\n\n开场几步最考验人物模型。为了让脚掌踩稳踏板，我用双骨逆向运动学约束落脚点，把肩膀和髋部做成连续曲面。落地时，可以留意三副眼罩的轮廓，以及灯光扫过不同蛛网纹理时的反光。",
+    "lead_en": "This fan animation studies a sequence from Spider-Man: No Way Home. The camera tracks the trio along the scaffolding and follows them off the platform before all three suits come together in the landing shot.\n\nThe opening sprint put the character models to the test. I used two-bone inverse kinematics to keep planted feet steady and built continuous surfaces around the shoulders and hips. Watch how the three lens shapes and web patterns catch the light as the heroes land.",
+    "tags_zh": [
+      "角色建模",
+      "战衣材质",
+      "动作重建"
+    ],
+    "tags_en": [
+      "Character modeling",
+      "Suit materials",
+      "Motion reconstruction"
+    ],
+    "facts": [
+      {
+        "n": "15.92",
+        "zh": "秒片长",
+        "en": "seconds"
+      },
+      {
+        "n": "477",
+        "zh": "帧动画",
+        "en": "animation frames"
+      },
+      {
+        "n": "44,513",
+        "zh": "个顶点 / 角色",
+        "en": "vertices per character"
+      }
+    ],
+    "tech": "Blender Cycles · Python · C++ · Metal · FFmpeg",
+    "host": "GitHub Pages"
+  },
+  {
     "sort": -18,
     "published": true,
     "published_at": "2026-12-12",

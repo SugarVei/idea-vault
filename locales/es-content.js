@@ -1,4 +1,20 @@
 export const projects = {
+  "https://works.sugarv.mom/liberty-trio/film.mp4": {
+    "title": "Tres Spider-Man · Noche en la isla de la Libertad",
+    "kind": "Cortometraje de animación 3D",
+    "line": "Los tres Spider-Man corren por los andamios, se balancean sobre el puerto y aterrizan en las puntas de la corona de la Estatua de la Libertad.",
+    "lead": "Este homenaje animado recrea una secuencia de Spider-Man: No Way Home. La cámara sigue a los tres héroes en su carrera y en el salto desde la plataforma hasta reunir los tres trajes en un mismo plano.\n\nPara evitar que los pies resbalaran en la primera carrera, fijé los apoyos con cinemática inversa de dos huesos y modelé los hombros y las caderas con superficies continuas. Al aterrizar se aprecian las distintas formas de los visores y los reflejos sobre las telarañas de cada traje.",
+    "tags": [
+      "Modelado de personajes",
+      "Materiales de los trajes",
+      "Reconstrucción del movimiento"
+    ],
+    "facts": [
+      "segundos",
+      "fotogramas",
+      "vértices por personaje"
+    ]
+  },
   "https://works.sugarv.mom/exuvia/": {
     "title": "Exuvia · Laca en movimiento",
     "kind": "Recreación web interactiva en 3D",

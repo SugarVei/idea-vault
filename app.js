@@ -156,9 +156,9 @@ function requiresCardPassword(idea) {
 }
 
 const catalogLoaders = {
-  ko: () => import('./locales/ko-content.js?v=exuvia'),
-  ja: () => import('./locales/ja-content.js?v=exuvia'),
-  es: () => import('./locales/es-content.js?v=exuvia')
+  ko: () => import('./locales/ko-content.js?v=liberty-20261215'),
+  ja: () => import('./locales/ja-content.js?v=liberty-20261215'),
+  es: () => import('./locales/es-content.js?v=liberty-20261215')
 };
 const savedLanguage = store.get('vault-lang');
 const state = {
@@ -191,6 +191,7 @@ function pick(idea, field) {
 
 /* ---------------- 数据 ---------------- */
 
+const LIBERTY_TRIO_URL = 'https://works.sugarv.mom/liberty-trio/film.mp4';
 const EXUVIA_URL = 'https://works.sugarv.mom/exuvia/';
 const ODALINE_URL = 'https://works.sugarv.mom/odaline/';
 const AERIVE_URL = 'https://works.sugarv.mom/aerive/';
@@ -212,6 +213,7 @@ const CASE_STUDIO_URL = 'https://works.sugarv.mom/case-studio/';
 const GRID_COVER_URLS = new Set([EXUVIA_URL, ODALINE_URL, AERIVE_URL, SWAYLINE_URL, HALSTON_URL, SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, PUNCH_DRIVE_URL, CASE_STUDIO_URL]);
 const SEED_PROJECT_URLS = [EXUVIA_URL, ODALINE_URL, AERIVE_URL, SWAYLINE_URL, HALSTON_URL, SUGARV_CANVAS_URL, MIRE_URL, MIRA_BENTO_URL, JELLY_CLOTHESLINE_URL, FRUIT_JELLY_URL, DALA_HOMEPAGE_URL, IPHONE_PRODUCT_URL, SLUSH_HOMEPAGE_URL, WEATHERGLASS_URL, PROCEDURAL_BUILDINGS_URL, CASE_STUDIO_URL, STILLROOM_URL];
 const PROJECT_DOWNLOADS = new Map([
+  [LIBERTY_TRIO_URL, { path: './liberty-trio/source.zip', name: 'liberty-trio-source.zip', label: 'downloadSourceZip' }],
   [EXUVIA_URL, { path: './exuvia/source.zip', name: 'exuvia-replica-source.zip', label: 'downloadSourceZip' }],
   [ODALINE_URL, { path: 'https://github.com/SugarVei/odaline-lookbook/archive/refs/heads/main.zip', name: 'odaline-lookbook-source.zip', label: 'downloadSourceZip' }],
   [AERIVE_URL, { path: 'https://github.com/SugarVei/aerive-zh/archive/refs/heads/main.zip', name: 'aerive-zh-source.zip', label: 'downloadSourceZip' }],
@@ -425,6 +427,7 @@ addEventListener('popstate', () => {
   setViewMode(routedViewMode());
 });
 const catalogFilms = new Map([
+  [LIBERTY_TRIO_URL, 'liberty-trio/film.mp4'],
   [EXUVIA_URL, 'catalog-media/exuvia.mp4'],
   [DALA_HOMEPAGE_URL, 'catalog-media/dala-homepage.mp4'],
   [FRUIT_JELLY_URL, 'catalog-media/fruit-jelly.mp4'],
@@ -1706,6 +1709,21 @@ grid.innerHTML = '<div class="stage skeleton" aria-hidden="true"></div>'.repeat(
 const session = sb ? (await sb.auth.getSession()).data.session : null;
 await Promise.all([refreshAuth(session), loadIdeas()]);
 renderAll();
+// Share a published project's sheet by its repository name.
+const sharedWork = new URL(location.href).searchParams.get('work');
+if (sharedWork && !screenRoomDialog.open) {
+  const index = state.ideas.findIndex(idea => idea.repo === 'https://github.com/SugarVei/' + sharedWork);
+  if (index >= 0) {
+    const card = grid.querySelector('[data-index="' + index + '"]');
+    openSheet(state.ideas[index], grid.hidden ? null : card);
+    const dialog = requiresCardPassword(state.ideas[index]) ? memoryAccess : sheet;
+    dialog.addEventListener('close', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('work');
+      history.replaceState(history.state, '', url);
+    }, { once: true });
+  }
+}
 if (sb) {
   sb.auth.onAuthStateChange((event, session) => {
     if (event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') return;

@@ -312,6 +312,10 @@ dialog.sheet[open]::backdrop { background: rgba(6, 7, 10, .58); }
 .gallery .main { aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--hair); }
 .gallery .main img { width: 100%; height: 100%; display: block; }
 .gallery .main.video { aspect-ratio: 16 / 9; }
+#sheet .main.video:has(> video[src$="/liberty-trio/film.mp4"]) {
+  aspect-ratio: 12 / 5;
+  background: #0b0a0f;
+}
 .gallery .main video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .gallery .main .media { position: relative; inset: auto; width: 100%; height: 100%; }
 .thumbs { display: flex; gap: 8px; margin-top: 10px; }
@@ -438,6 +442,11 @@ dialog.work-access-settings { width: min(480px, calc(100% - 24px)); }
   .tut-text { padding: 10px 6px 8px; }
   #tutorial .close { position: fixed; top: 22px; right: 22px; z-index: 2; background: var(--glass-strong); }
   .info { padding: 10px 6px 8px; }
+  #sheet:has(video[src$="/liberty-trio/film.mp4"]) #sheet-title {
+    padding-right: 0;
+    font-size: clamp(20px, 6.4vw, 26px);
+    text-wrap: balance;
+  }
   #sheet .close { position: fixed; top: 22px; right: 22px; z-index: 2; background: var(--glass-strong); }
   .admin-actions { margin-left: 0; }
   .facts-edit .row { grid-template-columns: 1fr; }

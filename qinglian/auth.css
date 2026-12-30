@@ -1,0 +1,855 @@
+/* 轻练登录页样式：复刻 Sugar 简历网站登录页（粒子网格 + 轨道表情 + 磨砂卡片 + 滑动确认登录） */
+body.ql-auth-locked > :not(#qlAuthRoot) {
+  display: none !important;
+}
+body.ql-auth-locked {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #faf9f7;
+}
+
+#qlAuthRoot {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+}
+
+.sugar-auth {
+  --sugar-background: #faf9f7;
+  --sugar-surface: #ffffff;
+  --sugar-surface-muted: #f4f0ea;
+  --sugar-ink: #24211e;
+  --sugar-ink-secondary: #534c45;
+  --sugar-muted: #686157;
+  --sugar-line: #e5dfd6;
+  --sugar-line-control: #cfc5b9;
+  --sugar-accent: #bc5936;
+  --sugar-accent-soft: #f8ede4;
+  --sugar-on-accent: #ffffff;
+  --sugar-status-success: #2f5d36;
+  --sugar-status-danger: #a23d24;
+  --sugar-radius-xl: 28px;
+  --sugar-shadow-raised: 0 22px 66px -42px #51464155;
+
+  --auth-ink: var(--sugar-ink);
+  --auth-muted: var(--sugar-muted);
+  --auth-surface: var(--sugar-surface);
+  --auth-soft: var(--sugar-surface-muted);
+  --auth-line: var(--sugar-line-control);
+  --auth-accent: var(--sugar-accent);
+  --auth-panel: var(--sugar-surface);
+  --auth-ease: cubic-bezier(.2,.8,.2,1);
+  --auth-glass-tint: linear-gradient(135deg, rgb(255 255 255 / 66%), rgb(255 252 248 / 40%) 55%, rgb(239 233 226 / 50%));
+  --auth-glass-rim: rgb(255 255 255 / 84%);
+  --auth-glass-edge: rgb(96 79 68 / 14%);
+  --auth-glass-shadow: rgb(58 45 36 / 18%);
+
+  position: relative;
+  isolation: isolate;
+  color-scheme: light;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  --auth-page-y: clamp(14px, 2.2svh, 32px);
+  padding: var(--auth-page-y) clamp(18px, 2.3vw, 44px);
+  background: #faf9f7;
+  color: var(--auth-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+}
+
+.auth-particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: .5;
+  color: #33312f;
+  touch-action: pan-y pinch-zoom;
+}
+
+.sugar-auth .auth-shell {
+  position: relative;
+  width: min(1360px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+  min-height: clamp(515px, calc(100svh - 2 * var(--auth-page-y)), 790px);
+  pointer-events: none;
+  overflow: visible;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.sugar-auth .auth-art {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  padding: clamp(16px, 1.6vw, 26px);
+  gap: 8px;
+  background: transparent;
+}
+
+.sugar-auth .auth-orbit-frame {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+
+.sugar-auth .auth-orbits {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.sugar-auth .auth-orbit {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--auth-ink) 9%, transparent);
+  border-radius: 50%;
+  animation: ql-orbit-spin var(--orbit-period) linear infinite;
+}
+
+.sugar-auth .auth-orbit--outer {
+  inset: 7%;
+  --orbit-period: 82s;
+  --bean-size: 9.333%;
+}
+
+.sugar-auth .auth-orbit--inner {
+  inset: 28.5%;
+  --orbit-period: 56s;
+  --bean-size: 20%;
+  animation-direction: reverse;
+}
+
+.sugar-auth .auth-bean {
+  position: absolute;
+  width: var(--bean-size);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.sugar-auth .auth-bean svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: ql-orbit-spin var(--orbit-period) linear infinite reverse;
+  filter: drop-shadow(0 5px 6px color-mix(in srgb, var(--auth-ink) 12%, transparent));
+}
+
+.sugar-auth .auth-orbit--inner .auth-bean svg {
+  animation-direction: normal;
+}
+
+.sugar-auth .auth-art-name {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  font-weight: 800;
+  font-size: 10cqw;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--auth-ink);
+  text-shadow: 0 0 6px var(--auth-panel), 0 0 12px var(--auth-panel);
+  white-space: nowrap;
+}
+
+.sugar-auth .auth-art-name span {
+  color: var(--auth-accent);
+}
+
+.sugar-auth .auth-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  align-self: center;
+  min-height: min(680px, calc(100svh - 2 * var(--auth-page-y)));
+  padding: 58px clamp(24px, 4vw, 66px);
+  border-radius: clamp(22px, 2vw, 30px);
+  border: 1px solid var(--auth-line);
+  background: var(--auth-panel);
+  box-shadow: var(--sugar-shadow-raised);
+  pointer-events: auto;
+}
+
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .sugar-auth .auth-panel {
+    background: var(--auth-glass-tint);
+    border-color: var(--auth-glass-rim);
+    box-shadow: inset 0 1px 0 var(--auth-glass-rim), 0 0 0 1px var(--auth-glass-edge), 0 20px 50px -22px var(--auth-glass-shadow);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.sugar-auth .auth-stage {
+  width: min(100%, 410px);
+  min-width: 0;
+  animation: auth-stage-in .35s var(--auth-ease) both;
+}
+
+.sugar-auth .auth-stage > header {
+  margin-bottom: 26px;
+}
+
+.sugar-auth .auth-brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--sugar-accent-soft);
+  color: var(--auth-accent);
+  margin-bottom: 16px;
+}
+
+.sugar-auth h1 {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: clamp(26px, 3.1vw, 34px);
+  letter-spacing: -.045em;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  color: var(--auth-ink);
+}
+
+.sugar-auth .auth-stage > header p,
+.sugar-auth .auth-signup {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--auth-muted);
+}
+
+.sugar-auth button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.sugar-auth button:disabled {
+  cursor: default;
+}
+
+.sugar-auth button:focus-visible {
+  outline: 2px solid var(--auth-accent);
+  outline-offset: 3px;
+}
+
+.sugar-auth .auth-providers {
+  display: grid;
+}
+
+.sugar-auth .auth-choice-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows .45s var(--auth-ease), opacity .25s, margin .45s;
+  margin-bottom: 8px;
+}
+
+.sugar-auth .auth-choice-row > div {
+  min-height: 0;
+  overflow: hidden;
+  padding: 3px;
+}
+
+.sugar-auth .auth-choice-row[data-gone="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin: 0;
+  transition-delay: calc(var(--i) * 40ms);
+}
+
+.sugar-auth .auth-choice {
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 17px;
+  text-align: start;
+  font-size: 15px;
+  font-weight: 650;
+  transition: transform .3s cubic-bezier(.34,1.45,.64,1), background .2s;
+}
+
+.sugar-auth .auth-choice span {
+  flex: 1;
+}
+
+.sugar-auth .auth-choice svg:first-child {
+  width: 23px;
+  height: 23px;
+  flex: none;
+}
+
+.sugar-auth .auth-choice svg:last-child:not(:first-child) {
+  opacity: .5;
+}
+
+.sugar-auth .auth-choice:hover:enabled {
+  transform: translateY(-1px);
+}
+
+.sugar-auth .auth-choice:active:enabled {
+  transform: scale(.98);
+}
+
+.sugar-auth .auth-provider {
+  background: var(--auth-surface);
+  color: var(--auth-ink);
+  box-shadow: inset 0 0 0 1.4px var(--auth-line);
+}
+
+.sugar-auth .auth-provider:hover:enabled {
+  background: var(--auth-soft);
+}
+
+.sugar-auth .auth-mail {
+  width: calc(100% - 6px);
+  margin: 0 3px;
+  background: var(--auth-soft);
+  color: var(--auth-ink);
+  height: 50px;
+}
+
+.sugar-auth .auth-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--auth-muted);
+  font-size: 12px;
+  margin: 4px 4px 14px;
+}
+
+.sugar-auth .auth-or::before,
+.sugar-auth .auth-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--auth-line);
+}
+
+.sugar-auth .auth-signup {
+  margin-top: 23px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.sugar-auth .auth-signup button,
+.sugar-auth .auth-forgot,
+.sugar-auth .auth-resend,
+.sugar-auth .auth-back {
+  background: none;
+  border: 0;
+  color: var(--auth-ink);
+  font-size: 13px;
+  font-weight: 650;
+  padding: 5px 2px;
+}
+
+.sugar-auth .auth-signup button,
+.sugar-auth .auth-forgot,
+.sugar-auth .auth-resend {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sugar-auth .auth-back {
+  position: absolute;
+  top: 20px;
+  left: max(clamp(24px, 4vw, 66px), calc((100% - 410px) / 2));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--auth-muted);
+}
+
+.sugar-auth .auth-methods {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--auth-soft);
+  border-radius: 12px;
+  margin: 0 0 20px;
+}
+
+.sugar-auth .auth-methods button {
+  border: 0;
+  border-radius: 9px;
+  flex: 1;
+  padding: 9px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--auth-muted);
+}
+
+.sugar-auth .auth-methods button[aria-pressed="true"] {
+  background: var(--auth-surface);
+  color: var(--auth-ink);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--auth-ink) 10%, transparent);
+}
+
+/* Email field */
+.u434, .u406 {
+  --field-surface: var(--auth-surface);
+  --field-ink: var(--auth-ink);
+  --field-secondary: var(--sugar-ink-secondary);
+  --field-line: var(--auth-line);
+  --field-accent: var(--auth-accent);
+  --field-halo: color-mix(in srgb, var(--field-accent) 16%, transparent);
+  --field-ok: var(--sugar-status-success);
+  --field-error: var(--sugar-status-danger);
+  --field-on-status: #ffffff;
+  --field-ease: cubic-bezier(.2, .8, .2, 1);
+  width: 100%;
+  min-width: 0;
+}
+
+.u434 label, .u406 label {
+  display: block;
+  margin: 0 0 8px 2px;
+  color: var(--field-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.u434 .u434-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 13px 0 16px;
+  border-radius: 14px;
+  background: var(--field-surface);
+  box-shadow: inset 0 0 0 1px var(--field-line), 0 8px 20px -14px #40332733;
+  transition: box-shadow .3s var(--field-ease);
+}
+
+.u434 .u434-field:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--field-accent), 0 0 0 5px var(--field-halo);
+}
+
+.u434[data-state="error"] .u434-field {
+  box-shadow: inset 0 0 0 1.5px var(--field-error), 0 0 0 5px color-mix(in srgb, var(--field-error) 12%, transparent);
+  animation: u434-shake .45s cubic-bezier(.36,.07,.19,.97);
+}
+
+.u434[data-state="ok"] .u434-field {
+  box-shadow: inset 0 0 0 1.5px var(--field-ok), 0 0 0 5px color-mix(in srgb, var(--field-ok) 12%, transparent);
+}
+
+.u434 .u434-field input {
+  flex: 1;
+  min-width: 0;
+  height: calc(100% - 4px);
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--field-ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.u434 .u434-icons {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  pointer-events: none;
+}
+
+.u434 .u434-icons svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  border-radius: 50%;
+  opacity: 0;
+  fill: none;
+  stroke: var(--field-on-status);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(.2) rotate(-40deg);
+  transition: opacity .15s, transform .25s var(--field-ease);
+}
+
+.u434 .u434-valid { background: var(--field-ok); }
+.u434 .u434-invalid { background: var(--field-error); }
+.u434[data-state="ok"] .u434-valid,
+.u434[data-state="error"] .u434-invalid {
+  opacity: 1;
+  transform: none;
+}
+
+.u434 .u434-hint {
+  margin: 7px 0 8px 2px;
+  min-height: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.u434[data-state="ok"] .u434-hint { color: var(--field-ok); }
+.u434[data-state="error"] .u434-hint { color: var(--field-error); }
+
+/* OTP 6-digit boxes */
+.u406 {
+  margin-bottom: 14px;
+}
+.u406 .u406-track {
+  position: relative;
+  width: min(100%, 312px);
+}
+.u406 .u406-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 2;
+  cursor: text;
+}
+.u406 .u406-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.u406 .u406-box {
+  height: 52px;
+  border-radius: 13px;
+  background: var(--field-surface);
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--field-ink);
+  transition: box-shadow .2s var(--field-ease), transform .2s var(--field-ease);
+}
+.u406 .u406-box.is-active {
+  box-shadow: inset 0 0 0 1.5px var(--field-accent), 0 0 0 4px var(--field-halo);
+}
+.u406[data-status="error"] .u406-box {
+  box-shadow: inset 0 0 0 1.5px var(--field-error);
+  animation: u434-shake .45s cubic-bezier(.36,.07,.19,.97);
+}
+.u406[data-status="success"] .u406-box {
+  box-shadow: inset 0 0 0 1.5px var(--field-ok);
+}
+
+/* Password field */
+.sugar-auth .auth-password {
+  margin-bottom: 18px;
+}
+.sugar-auth .auth-password label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 8px 2px;
+  color: var(--sugar-ink-secondary);
+}
+.sugar-auth .auth-password > div {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--auth-line);
+  border-radius: 14px;
+  background: var(--auth-surface);
+  height: 52px;
+  padding: 0 12px 0 16px;
+}
+.sugar-auth .auth-password > div:focus-within {
+  border-color: var(--auth-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--auth-accent) 14%, transparent);
+}
+.sugar-auth .auth-password input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--auth-ink);
+  font-size: 16px;
+}
+.sugar-auth .auth-password button {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--auth-muted);
+}
+
+.sugar-auth .auth-forgot {
+  display: block;
+  margin: 10px 0 0 auto;
+}
+.sugar-auth .auth-primary {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--auth-accent);
+  color: var(--sugar-on-accent);
+  font-size: 15px;
+  font-weight: 650;
+}
+.sugar-auth .auth-primary:disabled,
+.sugar-auth .auth-resend:disabled {
+  opacity: .54;
+}
+.sugar-auth .auth-resend {
+  display: block;
+  margin: 8px 0 13px auto;
+}
+.sugar-auth .auth-message,
+.sugar-auth .auth-note {
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sugar-auth .auth-message { color: var(--sugar-status-danger); }
+.sugar-auth .auth-note { color: var(--auth-muted); }
+
+.sugar-auth .auth-spin {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: auth-choice-spin .7s linear infinite;
+}
+
+/* Slide to sign in */
+.sign-slide {
+  --slide-progress: 0;
+  --slide-ink: var(--auth-ink);
+  --slide-muted: var(--auth-muted);
+  --slide-line: var(--auth-line);
+  --slide-surface: var(--auth-surface);
+  --slide-accent: var(--auth-accent);
+  --slide-on-success: var(--sugar-on-accent);
+  --slide-success: var(--sugar-status-success);
+  --slide-ease: cubic-bezier(.2,.8,.2,1);
+  --slide-spring: cubic-bezier(.34,1.32,.5,1);
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 4px;
+}
+
+.sign-slide__track {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--slide-accent) 7%, var(--slide-surface));
+  box-shadow: inset 0 1px 3px #211a1812, inset 0 0 0 1px var(--slide-line);
+  user-select: none;
+  overflow: hidden;
+  transition: width .62s var(--slide-spring), height .6s var(--slide-spring), border-radius .5s var(--slide-ease), background-color .35s, box-shadow .35s;
+}
+
+.sign-slide__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(60px + (100% - 60px) * var(--slide-progress));
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--slide-accent) 16%, transparent);
+  transition: width .45s var(--slide-spring), opacity .2s;
+}
+
+.sign-slide__label,
+.sign-slide__result {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.sign-slide__label {
+  right: 18px;
+  padding-left: 70px;
+  color: var(--slide-muted);
+  background: linear-gradient(100deg, var(--slide-muted) 42%, var(--slide-ink) 50%, var(--slide-muted) 58%) 0 0 / 300% 100% no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sign-slide-glint 2.6s linear infinite;
+  opacity: calc(1 - var(--slide-progress) * 1.7);
+  transform: translateX(calc(var(--slide-progress) * 18px));
+  transition: opacity .3s var(--slide-ease);
+}
+
+.sign-slide__result {
+  padding-right: 54px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .25s, transform .45s var(--slide-spring);
+  color: var(--slide-ink);
+}
+
+.sign-slide__thumb {
+  position: absolute;
+  top: 4px;
+  left: calc(4px + (100% - 60px) * var(--slide-progress));
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--slide-ink);
+  color: var(--slide-surface);
+  box-shadow: inset 0 1px 0 #ffffff30, 0 5px 12px -6px #211a1850;
+  cursor: grab;
+  touch-action: none;
+  transition: left .45s var(--slide-spring), background-color .35s, color .35s;
+}
+
+.sign-slide__thumb:active { cursor: grabbing; }
+.sign-slide[data-dragging="true"] :is(.sign-slide__thumb, .sign-slide__fill) { transition: none; }
+.sign-slide[data-disabled="true"] { opacity: .55; }
+.sign-slide[data-disabled="true"] .sign-slide__thumb { cursor: not-allowed; }
+.sign-slide[data-status="busy"] .sign-slide__label,
+.sign-slide[data-status="success"] .sign-slide__label { opacity: 0; }
+.sign-slide[data-status="busy"] .sign-slide__result,
+.sign-slide[data-status="success"] .sign-slide__result { opacity: 1; transform: none; }
+.sign-slide[data-status="success"] .sign-slide__track {
+  background: color-mix(in srgb, var(--slide-success) 14%, var(--slide-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--slide-success) 38%, transparent);
+}
+.sign-slide[data-status="success"] .sign-slide__thumb {
+  background: var(--slide-success);
+  color: var(--slide-on-success);
+}
+.sign-slide[data-status="success"] .sign-slide__result {
+  color: var(--slide-success);
+}
+
+/* Loading state */
+.ql-auth-loading {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  color: var(--auth-muted);
+  font-size: 15px;
+}
+
+/* Account card in menu modal */
+.ql-account-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: var(--soft, #f4f0ea);
+  border: 1px solid var(--line, #e5dfd6);
+}
+.ql-account-meta {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.ql-account-email {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink, #24211e);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ql-account-sync {
+  font-size: 12px;
+  color: var(--muted, #686157);
+}
+.ql-account-out {
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a23d24;
+  background: #ffffff;
+  border: 1px solid #e5dfd6;
+}
+.ql-account-out:hover {
+  background: #fae8e8;
+}
+
+@keyframes ql-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes auth-stage-in {
+  from { opacity: 0; transform: translateY(7px); }
+}
+@keyframes auth-choice-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes u434-shake {
+  15%, 85% { transform: translateX(-2px); }
+  30%, 70% { transform: translateX(5px); }
+  45%, 55% { transform: translateX(-7px); }
+}
+@keyframes sign-slide-glint {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@media (max-width: 740px) {
+  .sugar-auth { padding: 18px; }
+  .sugar-auth .auth-shell {
+    display: block;
+    min-height: 0;
+    max-width: 440px;
+  }
+  .sugar-auth .auth-art {
+    display: grid;
+    height: clamp(136px, 22svh, 196px);
+    padding: 0 0 10px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .sugar-auth .auth-orbit--outer { --bean-size: 15%; }
+  .sugar-auth .auth-orbit--inner { --bean-size: 29%; }
+  .sugar-auth .auth-panel {
+    min-height: 0;
+    padding: 54px clamp(21px, 6vw, 36px) 36px;
+  }
+  .sugar-auth .auth-back {
+    left: clamp(21px, 6vw, 36px);
+    top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sugar-auth *, .sugar-auth *::before, .sugar-auth *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

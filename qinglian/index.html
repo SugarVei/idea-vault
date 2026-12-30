@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8066b7"><meta name="description" content="轻练：拖动安排四日训练，14个真人视频，记录每一次进步。"><title>轻练 · 训练与记录</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#426e6a"><meta name="description" content="轻练：按部位和器械选择 32 个动作，制定每日计划，跟着真人视频练习并记录进度。"><title>轻练 · 训练与记录</title>
 <style>
 :root{--bg:#f7f7fa;--paper:#fff;--ink:#292635;--muted:#7a7486;--line:#e7e2ef;--purple:#426e6a;--deep:#315954;--soft:#e8f1ef;--pale:#f4f8f7;--green:#3c7964;--radius:18px;font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-synthesis:none;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0;font-size:15px;line-height:1.65}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:disabled{opacity:.45;cursor:default}button,a,input,select,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #bba5df;outline-offset:3px}button,a{transition:background .16s,color .16s,border-color .16s}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.4;letter-spacing:-1px}h2{font-size:23px;letter-spacing:-.5px}h3{font-size:17px}svg{display:block}.icon{width:20px;height:20px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.muted{color:var(--muted)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.wrap{max-width:1472px;margin:auto;padding:0 32px}.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:41px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;font-weight:550;white-space:nowrap}.button:hover{background:var(--pale);border-color:#cbbadb}.button.primary{color:white;background:var(--purple);border-color:var(--purple)}.button.primary:hover{background:var(--deep)}.button.ghost{border-color:transparent;background:transparent}.button.icon-only{width:40px;padding:8px}.button.soft{background:var(--soft);border-color:var(--soft);color:var(--deep)}.top{background:#ffffffbd;border-bottom:1px solid var(--line)}.top-row{height:76px;display:flex;align-items:center;gap:30px}.brand{font-size:29px;font-weight:800;letter-spacing:-1px}.nav{display:flex;gap:24px;margin-left:22px}.nav a{font-size:15px;color:var(--muted)}.nav a:hover{color:var(--deep)}.top-actions{margin-left:auto;display:flex;gap:8px}.page-head{display:flex;justify-content:space-between;align-items:center;padding:32px 0 20px;gap:20px}.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding-bottom:4px}.week-slot{display:flex;flex-direction:column;gap:7px;min-width:0;position:relative}.week-day-label{text-align:center;font-size:13px;color:var(--muted);font-weight:550;user-select:none;letter-spacing:.02em}.week-card{width:100%;min-height:79px;position:relative;display:flex;justify-content:center;align-items:center;padding:11px 8px 17px;border:1px solid #e5dfed;background:white;border-radius:13px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}.week-card .card-title{font-size:19px;font-weight:650;white-space:nowrap;line-height:1.25}.week-card:after{content:"⠿";color:#a39aaf;font-size:14px;position:absolute;bottom:3px;left:50%;transform:translateX(-50%);line-height:1.1}.week-card[data-type="chest"]{background:#f0eaf8;color:#7452a0}.week-card[data-type="legs"]{background:#f5ecee;color:#9c6676}.week-card[data-type="back"]{background:#e9f1f0;color:#527971}.week-card[data-type="shoulder"]{background:#eaf0fa;color:#647fa8}.week-card[data-type="rest"]{background:#f0eff3;color:#9a95a1}.week-card.is-active{border-color:#8066b7;box-shadow:inset 0 0 0 1px #8066b7}.week-card:hover{border-color:#ad98c8;transform:translateY(-1px)}.week-card.is-dragging{opacity:.24;transform:none}.week-slot.drop-target .week-card{outline:2px dashed #8066b7;outline-offset:3px}.week-ghost{position:fixed;left:0;top:0;z-index:2000;pointer-events:none!important;cursor:grabbing!important;box-shadow:0 18px 42px #42345433!important;opacity:.97;transform:scale(1.035) rotate(-1deg);transition:none!important}.week-tip{text-align:right;color:#9b92a8;font-size:12px;min-height:17px;margin-top:8px;margin-bottom:19px}body.week-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}.workbench{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;scroll-margin-top:22px}.workbar{display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);gap:15px;min-height:67px}.tabs{display:flex;align-self:stretch;gap:5px}.tab{position:relative;padding:16px 19px;font-size:18px;font-weight:650;color:var(--muted)}.tab[aria-selected=true]{color:var(--deep)}.tab[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:15px;right:15px;height:3px;border-radius:4px;background:var(--purple)}.work-tools{display:flex;gap:10px;align-items:center}.work-tools input,.work-tools select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;font-size:14px;min-height:37px}.workspace{display:grid;grid-template-columns:210px minmax(320px,1fr) 325px;min-height:435px}.rail{padding:19px 12px;border-right:1px solid var(--line)}.ex-list{display:flex;flex-direction:column;gap:7px}.ex{display:flex;text-align:left;align-items:center;gap:10px;width:100%;padding:14px 11px;border-radius:10px;font-size:15px;line-height:1.65;min-height:65px}.ex:hover{background:var(--pale)}.ex.selected{background:var(--soft);color:var(--deep)}.ex .n{font-size:17px;color:#9a85b9;min-width:22px;font-weight:600}.ex .name{flex:1}.ex .done-icon{color:var(--green);width:18px;min-width:18px}.media-col{padding:19px 17px;min-width:0}.media-frame{background:#f2eef8;border-radius:13px;position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;min-height:275px}.media-frame video{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;background:#141716;border-radius:13px}.media-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;padding:25px;text-align:center}.media-symbol{width:66px;height:66px;border:1px solid #ccbddf;border-radius:50%;color:#9c86b9;display:grid;place-items:center}.media-symbol .icon{width:28px;height:28px}.media-empty h3{font-size:18px;color:#756286;font-weight:550}.media-tools{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.media-tools .spacer{flex:1}.media-tools .button{padding:7px 11px;min-height:38px}.media-tools select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:white;min-height:38px;font-size:14px}.media-status{font-size:14px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}.detail{padding:22px 21px;border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}.detail h2{font-size:23px;line-height:1.5}.prescription{display:flex;gap:22px;margin:14px 0 20px}.prescription div{font-size:14px;color:var(--muted);white-space:nowrap}.prescription b{font-size:22px;color:var(--ink);font-weight:650;margin-right:3px}.cues{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}.cues li{font-size:14px;line-height:1.8;display:flex;align-items:flex-start;gap:9px}.cues .num{width:22px;height:22px;border:1px solid #c6b3de;border-radius:50%;font-size:14px;color:var(--purple);display:grid;place-items:center;flex:none;margin-top:2px;line-height:1}.details-rule{height:1px;background:var(--line);margin:20px 0 13px}.record-title{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}.set-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}.set-check{height:30px;width:30px;border:1px solid #c6b5da;border-radius:8px;display:grid;place-items:center;color:var(--purple);font-size:14px}.set-check[aria-pressed=true]{background:var(--purple);color:white;border-color:var(--purple)}.set-check .icon{height:17px;width:17px}.set-row label{display:flex;align-items:center;gap:5px;min-width:0;font-size:14px;color:var(--muted)}.set-row input{width:100%;min-width:0;border:1px solid var(--line);background:#fbfafc;border-radius:8px;padding:6px 7px;height:36px;font-size:14px}.set-row .bw{font-size:14px;color:var(--muted)}.record-actions{display:flex;gap:7px;margin-top:13px}.record-actions .button{padding:8px 10px;min-width:0}.record-actions .primary{flex:1}.session-bar{margin:16px 0 0;padding:17px 21px;background:#fff;border:1px solid var(--line);border-radius:15px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}.progress{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:14px}.progress strong{font-weight:650;font-size:17px}.session-checks{display:flex;gap:20px;flex-wrap:wrap}.session-checks label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px}.session-checks input{width:17px;height:17px;accent-color:var(--purple)}.feeling{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:14px}.feeling select{min-height:37px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:14px}.timer-strip{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:13px;padding:15px 21px;border-radius:15px;background:#eeebf5}.timer-modes{display:flex;gap:5px}.timer-modes button{font-size:14px;padding:7px 10px;border-radius:8px;color:var(--muted)}.timer-modes button.active{background:#fff;color:var(--deep)}.timer-clock{font-size:31px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3;margin-left:auto;min-width:95px;text-align:right}.timer-actions{display:flex;gap:8px}.rest-time{font-size:14px;border:1px solid #d9cfe6;padding:6px 8px;background:transparent;border-radius:8px}.records{padding:37px 0 38px;scroll-margin-top:20px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:21px}.section-head select{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0 24px;border-top:1px solid var(--line)}.stat{padding:0 24px;border-left:1px solid var(--line)}.stat:first-child{padding-left:0;border-left:0}.stat label{font-size:14px;color:var(--muted);display:block}.stat strong{font-size:31px;font-weight:650;line-height:1.4;display:block;margin-top:4px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px 25px;min-width:0}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}.panel-title h3{font-size:17px;font-weight:600}.chart-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:16px;margin-top:16px}.chart-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.segmented{display:flex;gap:3px;background:var(--pale);border-radius:8px;padding:3px}.segmented button{font-size:14px;padding:5px 10px;border-radius:6px;color:var(--muted)}.segmented button.active{background:#fff;color:var(--deep);box-shadow:0 1px 3px #4030500d}.chart-controls select{font-size:14px;padding:6px;border:1px solid var(--line);background:white;border-radius:7px}.heatmap-box{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:3px}.heat-legend{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:14px;color:var(--muted)}.heat-legend i{width:13px;height:13px;border-radius:4px;display:block}.activity-heatmap button{transition:outline .12s;min-width:12px;min-height:12px}.activity-heatmap button:hover{outline:2px solid #a98acb;outline-offset:1px}.activity-trend{width:100%;height:auto}.activity-breakdown{font-size:14px}.history-panel{margin-top:16px}.history-table{width:100%;border-collapse:collapse;font-size:14px}.history-table th{text-align:left;color:var(--muted);font-weight:400;padding:8px 10px 11px;border-bottom:1px solid var(--line);white-space:nowrap}.history-table td{padding:12px 10px;border-bottom:1px solid #f0ecf5;white-space:nowrap}.history-table tr:last-child td{border-bottom:0}.history-table th:first-child,.history-table td:first-child{padding-left:0}.history-table button{color:var(--deep);font-size:14px;padding:0}.table-scroll{overflow-x:auto}.empty{color:#9c93a7;text-align:center;font-size:15px;padding:28px 10px}.tone{padding:3px 8px;background:var(--pale);border-radius:6px;color:var(--muted);display:inline-block;font-size:14px}.tone.good{background:#eef5f0;color:#4f7e67}.tone.pain{background:#f8eeee;color:#a16969}.progress-note{border-top:1px solid var(--line);margin-top:18px;padding-top:18px;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.progress-note select{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 7px;font-size:14px;max-width:215px}.progress-note output{color:var(--deep);font-size:14px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#322c3e;color:#fff;padding:12px 19px;border-radius:11px;max-width:min(92vw,620px);font-size:14px;z-index:50;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.storage-alert{font-size:14px;background:#fff2dc;color:#805f2c;padding:10px 15px;border-radius:10px;margin-top:15px}dialog{color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:0;width:min(780px,94vw);max-height:88vh;box-shadow:0 20px 70px #34274422}dialog::backdrop{background:#2b233b55}.dialog-head{padding:21px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;background:white;z-index:2}.dialog-body{padding:22px 24px;font-size:15px}.dialog-actions{padding:16px 24px 22px;display:flex;gap:10px;justify-content:flex-end}.schedule-edit{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.schedule-edit label{display:flex;align-items:center;gap:15px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}.schedule-edit select{flex:1;padding:7px;border:1px solid var(--line);background:#fff;border-radius:7px;min-width:0;font-size:15px}.prompt-select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:15px;margin-bottom:15px}.prompt-text{width:100%;height:330px;resize:vertical;font-size:15px;line-height:1.9;padding:15px;border:1px solid var(--line);border-radius:10px;background:#faf8fd}.backup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.backup-grid .button{white-space:normal;padding:16px}.backup-note{font-size:15px;color:var(--muted);line-height:1.8;margin:0 0 19px}.day-summary{display:flex;gap:22px;margin-bottom:18px;flex-wrap:wrap;font-size:15px}.day-summary strong{color:var(--deep)}.history-label{font-size:17px;margin:20px 0 9px}.future-tip{font-size:14px;color:var(--muted)}#printPlan{display:none}
 @media(max-width:1180px){.wrap{padding:0 22px}.workspace{grid-template-columns:185px minmax(300px,1fr) 295px}.detail{padding:20px 16px}.detail h2{font-size:21px}.prescription{gap:14px}.prescription b{font-size:20px}.ex{font-size:14px;padding:13px 9px}.media-col{padding:17px 13px}.media-tools{gap:6px}.media-tools .button{padding:7px 9px}.nav{margin-left:10px;gap:18px}.session-bar{gap:16px}.feeling{margin-left:0}.timer-strip{gap:10px}.chart-grid{grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr)}}
@@ -8,18 +8,801 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{@page{size:A4;margin:15mm}body{background:white}body>*{display:none!important}#printPlan{display:block!important}#printPlan h1{font-size:22pt;margin-bottom:10pt}#printPlan h2{font-size:15pt;margin-top:18pt}#printPlan table{width:100%;border-collapse:collapse;font-size:11pt}#printPlan td,#printPlan th{border-bottom:1px solid #ddd;text-align:left;padding:8pt}#printPlan p{font-size:11pt;margin:10pt 0}}
 .plan-subtitle{color:var(--muted);font-size:14px;margin-top:3px}.training-guide{background:#edf4f2;border:1px solid #dbe9e5;color:#365e58;border-radius:12px;padding:14px 18px;margin:0 0 20px;font-size:14px}.training-guide strong{color:#294c47}.media-credit{font-size:13px;color:var(--muted);margin-top:9px;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;line-height:1.55}.media-credit a{color:var(--deep);text-decoration:underline;text-underline-offset:3px;word-break:break-word}.media-credit a:hover{color:var(--purple)}@media(max-width:700px){.training-guide{padding:12px;font-size:13px}.media-credit{font-size:12.5px}}
+/* Exercise library and daily queue */
+.page-actions,.rail-head,.quick-add,.pick-row,.order-row,.order-head,.source-switch,.plan-ex,.picker-search,.picker-groups{display:flex;align-items:center}
+.page-actions{gap:10px}
+.page-actions #scheduleBtn{background:transparent;border:0;color:var(--muted);padding:6px 10px}
+#planTabCount{display:inline-grid;place-items:center;min-width:23px;padding:0 6px;height:22px;color:var(--deep);background:var(--soft);font-size:13px;border-radius:7px;margin-left:6px;vertical-align:2px}
+#planTabCount:empty{display:none}
+.workspace{grid-template-columns:252px minmax(0,1fr) 328px}
+.rail{min-width:0;padding:14px 11px}
+.rail-head{margin:0 0 10px;gap:9px;justify-content:space-between}
+.rail-head select,.picker-search input,.picker-search select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:white;font-size:14px;min-height:38px;min-width:0}
+.rail-head select{width:100%}
+.rail-head .button{font-size:13px;padding:5px 10px;min-height:35px}
+#railStatus{font-size:13px;color:var(--muted);white-space:nowrap;padding:0 4px}
+.ex-list{gap:3px;max-height:540px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#dedbea transparent;overscroll-behavior:contain}
+.plan-ex{flex:none;min-width:0;border-radius:10px;padding-right:4px}
+.plan-ex:hover{background:var(--pale)}
+.plan-ex.selected{background:var(--soft);color:var(--deep)}
+.plan-ex .ex{min-height:59px;flex:1;min-width:0;gap:8px;padding:7px 6px 7px 9px;line-height:1.45;border:0;background:transparent}
+.ex .n{font-size:14px;min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.ex .n .icon{width:16px;height:16px}
+.ex .name{min-width:0;font-weight:550;font-size:14px}
+.ex .name small,.pick-row small,.order-row small{display:block;font-weight:400;color:#736e80;font-size:12px;margin-top:2px}
+.plan-ex.selected .name small{color:#4a736e}
+.quick-add{justify-content:center;width:34px;height:36px;flex:none;color:#80788e;border-radius:8px}
+.quick-add .icon{width:18px;height:18px}
+.quick-add:hover{background:#e2eeea;color:var(--deep)}
+.quick-add[aria-pressed=true]{color:var(--deep)}
+.quick-add[aria-pressed=true] .icon{background:var(--purple);color:white;border-radius:50%;padding:2px}
+.plan-thumb{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:62px;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#383c3d;color:white}
+.plan-thumb img{object-fit:cover;width:100%;height:100%;opacity:.85}
+.plan-thumb .icon{position:absolute;filter:drop-shadow(0 1px 3px #0008);width:17px}
+.plan-ex .done-icon{width:auto;min-width:0;margin-right:3px}
+.plan-ex .done-icon .icon{width:16px}
+#equipmentLabel{color:var(--deep);font-weight:500;font-size:14px;margin:4px 0 0}
+#detailPlan{width:100%;margin-top:18px;font-size:14px}
+#detailPlan .icon{height:17px;width:17px}
+#backToday{font-size:13px;color:var(--deep);white-space:nowrap;padding:4px}
+#planNote{font-size:13px;color:var(--deep);margin-top:10px}
+#futureHint{font-size:14px;color:var(--deep);background:var(--pale);border-radius:8px;padding:12px}
+.prescription{gap:16px;justify-content:space-between}
+.prescription b{font-size:21px}
+.media-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#101515}
+.source-switch{gap:3px;border-radius:9px;background:#f3f4f6;padding:3px}
+.source-switch button{padding:5px 10px;border-radius:6px;font-size:14px;color:#6e6a7a}
+.source-switch button[aria-pressed=true]{background:#fff;color:var(--deep);font-weight:650;box-shadow:0 1px 4px #101e1920}
+.media-credit{line-height:1.7;gap:3px 6px}
+.media-tools .button,#videoSpeed{font-size:13px;min-height:36px}
+.media-tools .button{padding:6px 9px}
+.progress-track{background:var(--soft);border-radius:6px;overflow:hidden;width:105px;height:6px}
+#progressFill{height:100%;background:var(--purple);border-radius:6px;transition:width .2s}
+.week-day-label.today{color:var(--deep);font-weight:700}
+.week-card.has-plan .card-title{font-size:17px}
+.week-card.has-plan{background:var(--soft);color:var(--deep);cursor:pointer;touch-action:manipulation}
+.week-card.has-plan .compact-title{display:none}
+.week-card.has-plan:after{content:none}
+.week-card.has-plan .card-title small{display:block;margin-top:6px;font-size:12px;text-align:center;font-weight:450}
+.week-card.is-active{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}
+/* Plan picker */
+#planDialog{width:min(860px,94vw);max-height:92vh;max-height:92dvh;overflow:hidden}
+#planDialog[open]{display:flex;flex-direction:column}
+#planDialog .dialog-head{padding:16px 23px}
+#pickerDate,.order-head span,#pickSummary{font-size:13px}
+.picker-grid{display:grid;grid-template-columns:1.18fr 1fr;height:min(58vh,560px);min-height:0}
+.picker-library,.picker-order{min-width:0;min-height:0;display:flex;flex-direction:column;padding:17px 18px 9px}
+.picker-order{background:#f8faf9;border-left:1px solid var(--line)}
+.picker-search{gap:8px}
+.picker-search input{flex:1;width:100%;padding-inline:12px}
+.picker-groups{margin:12px 0 8px;gap:5px;justify-content:space-between}
+.picker-groups button{font-size:14px;flex:1;padding:6px 2px;color:var(--muted);border-radius:8px}
+.picker-groups button[aria-pressed=true]{color:var(--deep);background:var(--soft);font-weight:650}
+.picker-scroll{overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;padding:2px 4px}
+.pick-row,.order-row{min-height:62px;gap:10px;font-size:14px;text-align:left;width:100%;padding:8px 6px;border-bottom:1px solid #eae8f0}
+.pick-row:hover{background:var(--pale)}
+.pick-row input{flex:none;width:18px;height:18px;accent-color:var(--purple);margin:0 3px 0 auto}
+.pick-row{cursor:pointer}
+.pick-row:has(input:checked) strong{color:var(--deep)}
+.pick-row .plan-thumb{width:65px}
+.order-head{min-height:38px;justify-content:space-between;gap:12px;padding:0 5px;color:var(--deep)}
+.order-row{gap:3px}
+.order-row .idx{font-size:13px;color:var(--deep);width:24px}
+.order-row .chosen{flex:1;padding-right:6px}
+.order-row button{padding:4px;width:32px;height:36px;border-radius:7px;color:var(--muted);flex-shrink:0}
+.order-row button:hover{background:var(--soft);color:var(--deep)}
+.order-row button:disabled{opacity:.22}
+.order-row .icon{width:17px;height:17px}
+#planDialog .dialog-actions{border-top:1px solid var(--line);align-items:center;padding:15px 22px}
+#pickSummary{margin-right:auto;color:var(--deep)}
+#planDialog .empty{font-size:14px;color:var(--muted);text-align:left}
+body:has(#planDialog[open]){overflow:hidden}
+@media(min-width:1001px) and (max-width:1180px){
+ .workspace{grid-template-columns:224px minmax(0,1fr) 292px}
+ .plan-ex .ex{padding-left:6px;gap:5px}
+ .plan-thumb{width:48px}
+ .detail{padding:18px 14px}
+ .prescription{gap:7px}.prescription b{font-size:19px}
+}
+@media(max-width:1000px){
+ .workspace{grid-template-columns:230px minmax(0,1fr)}
+ .tab{padding-inline:12px;font-size:16px}
+ .workbar{padding-inline:13px;gap:8px;flex-wrap:wrap}
+ .work-tools{gap:7px}
+ .ex-list{max-height:390px}
+ .detail .record-box{grid-row:1/7}
+ .detail>*{grid-column:1}
+ .detail .record-box{grid-column:2}
+ .media-frame{min-height:auto}
+}
+@media(max-width:820px){
+ .tabs{width:100%;justify-content:space-between}
+ .work-tools{width:100%;padding:9px 0;border-top:1px solid var(--line);justify-content:space-between}
+ .workbar{gap:0}
+ .picker-grid{grid-template-columns:1fr 1fr}
+ .picker-library,.picker-order{padding:12px}
+}
+@media(max-width:700px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .page-head{gap:8px;flex-wrap:wrap;padding:18px 0 12px}
+ .page-head h1{font-size:25px}
+ .page-actions{gap:4px}
+ .page-actions .button{padding:6px 10px;min-height:36px;font-size:13px;gap:3px}
+ .page-actions .icon{width:16px}
+ .page-actions #scheduleBtn{font-size:0;gap:0;padding:6px}
+ .plan-subtitle{display:none}
+ .week-card.has-plan .full-title{display:none}
+ .week-card.has-plan .compact-title{display:inline}
+ .week-card.has-plan .card-title{font-size:12px}
+ .week-day-label{white-space:nowrap}
+ .week-day-label .num-day{display:block;line-height:1.3}
+ .week-card.has-plan .card-title small{letter-spacing:-.5px}
+ .toast{font-size:13px;width:max-content;max-width:90vw;padding:9px 14px}
+ .week-card.has-plan .card-title small{font-size:10px;margin-top:2px}
+ .week-day-label{font-size:11px;letter-spacing:-.02em}
+ .week-tip{margin-bottom:10px;line-height:1.4}
+ .training-guide{font-size:12px;margin-bottom:12px}
+ .workbar{padding:0 9px}
+ .tabs{gap:0;min-height:48px}
+ .tab{padding:10px 5px;font-size:15px;white-space:nowrap}
+ .tab[aria-selected=true]:after{left:4px;right:4px}
+ #planTabCount{font-size:12px;margin-left:3px;min-width:18px;padding:0 3px;height:19px;vertical-align:1px}
+ .work-tools input{max-width:137px}
+ .work-tools #backToday{padding:0;font-size:12px}
+ .rail{padding:10px 9px 0}
+ .rail-head{margin-bottom:7px}
+ .rail-head select{min-height:33px;width:auto;max-width:75%;font-size:13px;padding:4px 10px}
+ .ex-list{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;gap:6px;padding-bottom:5px}
+ .plan-ex{width:clamp(151px,47vw,198px);border:1px solid var(--line);scroll-snap-align:start;padding-right:1px}
+ .plan-ex .ex{padding:7px;gap:5px;min-height:60px}
+ .plan-ex .name{font-size:13px}
+ .plan-ex .name small{font-size:11px}
+ .plan-ex .n{display:none}
+ .plan-ex.selected{border-color:#95b8b0}
+ .plan-ex .plan-thumb{width:42px;height:36px}
+ .plan-ex:has(.plan-thumb){width:clamp(180px,55vw,222px)}
+ .quick-add{width:32px;height:42px}
+ .media-col{padding:8px 9px 12px}
+ .media-tools{gap:6px}
+ .media-tools .spacer{display:none}
+ .media-tools .button{font-size:12px;padding:6px 7px}
+ .media-tools .button.icon-only{margin-left:auto;width:32px}
+ .source-switch button{font-size:13px;padding:5px 8px}
+ .source-switch{order:-2}
+ #videoSpeed{order:-1}
+ .media-tools:has(.source-switch:not([hidden])) #exercisePromptBtn{display:none}
+ .prescription{gap:10px}
+ .prescription b{font-size:20px}
+ .detail{padding:15px 16px}
+ .picker-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,1.65fr) minmax(0,1fr);height:66vh;height:66dvh}
+ .picker-order{border:0;border-top:1px solid var(--line);padding:5px 12px 0}
+ .order-head{min-height:29px;font-size:14px}
+ .picker-groups{margin:6px 0}
+ .picker-search input,.picker-search select{font-size:16px}
+ .picker-library .pick-row{min-height:58px}
+ .picker-search select{max-width:40%}
+ .pick-row,.order-row{min-height:50px;padding:6px 3px}
+ .pick-row strong,.order-row strong{font-size:13px}
+ .pick-row small,.order-row small{font-size:11px;line-height:1.35}
+ .order-row small{display:none}
+ .order-row button{width:37px}
+ #planDialog .dialog-head{padding:12px 15px}
+ #planDialog .dialog-head h2{font-size:20px}
+ #planDialog .dialog-actions{padding:10px 12px;gap:6px}
+ #planDialog .dialog-actions .button{padding:7px 12px}
+ #pickSummary{font-size:12px}
+}
+@media(max-width:385px){
+ .work-tools input{max-width:123px}
+ .work-tools input,.work-tools select{font-size:12px;padding:5px 3px}
+ .tab{font-size:14px;padding-inline:2px}
+ .week{gap:3px}
+ .week-card.has-plan .card-title small{font-size:10px;letter-spacing:-1px}
+ .week-tip{text-align:left;font-size:10px}
+ .week-card.has-plan .count-space{display:none}
+ .detail .prescription b{font-size:18px}
+ .detail .prescription div{font-size:13px}
+ .source-switch button{padding-inline:4px}
+ .media-tools{gap:4px}
+}
+
+@media(max-height:520px) and (orientation:landscape){
+ #planDialog .dialog-head,#planDialog .dialog-actions{padding:4px 14px}
+ #planDialog .dialog-head>div{display:flex;gap:16px;align-items:center}
+ #planDialog h2{font-size:17px}
+ .picker-grid{height:68dvh;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+ .picker-library,.picker-order{padding-top:4px}
+ .picker-groups{margin:2px 0}
+ .picker-groups button{font-size:13px}
+ .picker-order{border:0;border-left:1px solid var(--line)}
+}
 </style></head><body>
 <noscript>请使用浏览器打开此文件，并允许JavaScript。</noscript>
 <header class="top"><div class="wrap top-row"><a class="brand" href="#training">轻练</a><nav class="nav"><a href="#training">训练</a><a href="#records">记录</a></nav><div class="top-actions"><button class="button ghost" id="promptsBtn">视频提示词</button><button class="button" id="backupBtn">备份</button><button class="button icon-only" id="printBtn" aria-label="打印计划" title="打印计划"><span data-icon="print"></span></button></div></div></header>
-<main class="wrap"><section id="training"><div class="page-head"><div><h1>训练计划</h1><p class="plan-subtitle">适合不同性别与训练基础 · 根据个人能力调整</p></div><button class="button" id="scheduleBtn"><span data-icon="reset"></span>恢复默认</button></div><nav class="week" id="weekPlan" aria-label="每周训练安排"></nav><p class="week-tip" id="weekHint">拖动卡片交换日期 · 点按查看</p><div class="storage-alert" id="storageAlert" hidden>当前浏览器无法保存记录，请及时备份。</div><div class="training-guide"><strong>按自己的节奏练。</strong> 初学者可从每个动作 1–2 组开始，熟悉后逐步增加至 2–4 组。选择能稳定完成目标次数、结束时仍可再做约 2–3 次的负重；如有疼痛或不适，请停止动作。视频仅供参考，动作幅度和负重以自身情况为准。</div><section class="workbench"><div class="workbar"><div class="tabs" role="tablist" aria-label="训练部位"><button class="tab" role="tab" id="tab-chest" data-group="chest" aria-selected="true" aria-controls="workPanel">胸部</button><button class="tab" role="tab" id="tab-back" data-group="back" aria-selected="false" tabindex="-1" aria-controls="workPanel">背部</button><button class="tab" role="tab" id="tab-shoulder" data-group="shoulder" aria-selected="false" tabindex="-1" aria-controls="workPanel">肩部</button><button class="tab" role="tab" id="tab-legs" data-group="legs" aria-selected="false" tabindex="-1" aria-controls="workPanel">臀腿</button></div><div class="work-tools"><label class="sr-only" for="sessionDate">训练日期</label><input type="date" id="sessionDate" required><label class="sr-only" for="trainingStage">每动作组数</label><select id="trainingStage"><option value="intro">每动作1组</option><option value="build">每动作2组</option><option value="three">每动作3组</option><option value="four">每动作4组</option></select></div></div><div class="workspace" id="workPanel" role="tabpanel" aria-labelledby="tab-chest"><aside class="rail"><div class="ex-list" id="exerciseList"></div></aside><section class="media-col" aria-label="动作示范"><div class="media-frame"><video id="exerciseVideo" controls playsinline loop preload="metadata" hidden></video><div class="media-empty" id="videoEmpty"><div class="media-symbol"><span data-icon="play"></span></div><h3>动作示范</h3><button class="button soft" id="emptyImportBtn"><span data-icon="upload"></span>导入视频</button></div></div><div class="media-tools"><button class="button" id="exercisePromptBtn">复制提示词</button><button class="button" id="videoImportBtn">导入视频</button><label class="sr-only" for="videoSpeed">播放速度</label><select id="videoSpeed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select><span class="spacer"></span><button class="button icon-only" id="removeVideoBtn" aria-label="移除当前视频" title="移除视频" disabled><span data-icon="trash"></span></button></div><p class="media-status" id="mediaStatus" hidden></p><p class="media-credit" id="mediaCredit" hidden></p><input type="file" accept="video/*,.mp4,.webm,.mov" id="videoFile" hidden></section><article class="detail"><h2 id="exerciseTitle"></h2><div class="prescription" id="prescription"></div><ol class="cues" id="cues"></ol><div class="details-rule"></div><div class="record-box"><div class="record-title"><span>本次记录</span><span id="loadUnit"></span></div><div id="setRows"></div><div class="record-actions"><button class="button primary" id="completeSetBtn">完成一组</button><button class="button icon-only" id="nextExerciseBtn" title="下一个动作" aria-label="下一个动作"><span data-icon="right"></span></button></div></div></article></div></section><section class="session-bar" aria-label="本次训练"><div class="progress"><strong>本次进度</strong><span id="sessionProgress">0 / 4组</span></div><div class="session-checks"><label><input type="checkbox" id="cardioDone">有氧30分钟</label><label><input type="checkbox" id="stretchDone">拉伸10分钟</label></div><label class="feeling" for="feelingSelect">训练感受<select id="feelingSelect"><option value="">选择感受</option><option value="easy">轻松</option><option value="good">刚好</option><option value="hard">吃力</option><option value="pain">不适</option></select></label></section><section class="timer-strip" aria-label="训练计时"><div class="timer-modes"><button data-timer="rest" class="active">休息</button><button data-timer="cardio">有氧30分</button><button data-timer="stretch">拉伸10分</button></div><label class="sr-only" for="restSelect">休息时间</label><select class="rest-time" id="restSelect"><option value="60">60秒</option><option value="75">75秒</option><option value="90" selected>90秒</option><option value="120">120秒</option></select><output class="timer-clock" id="timerDisplay">01:30</output><div class="timer-actions"><button class="button primary" id="timerStart">开始</button><button class="button icon-only" id="timerReset" aria-label="重置计时"><span data-icon="reset"></span></button></div></section></section>
+<main class="wrap"><section id="training"><div class="page-head"><div><h1>训练计划</h1><p class="plan-subtitle">按部位或器械选择动作，自由安排每天的训练</p></div><div class="page-actions"><button class="button" id="scheduleBtn" aria-label="恢复默认周排期" title="恢复默认周排期"><span data-icon="reset"></span>恢复默认</button><button class="button primary" id="editPlan"><span data-icon="edit"></span><span id="editPlanLabel">制定今日计划</span></button></div></div><nav class="week" id="weekPlan" aria-label="每周训练安排"></nav><p class="week-tip" id="weekHint">点按查看当天安排 · 拖动交换周排期，自选计划日期固定</p><div class="storage-alert" id="storageAlert" hidden>当前浏览器无法保存记录，请及时备份。</div><div class="training-guide"><strong>按自己的节奏练。</strong> 按需挑选动作，初学者可从每个动作 1–2 组开始。根据自身情况调整重量和幅度，出现疼痛或不适时请停止。</div><section class="workbench"><div class="workbar"><div class="tabs" role="tablist" aria-label="训练部位与计划"><button class="tab" role="tab" id="tab-plan" data-group="plan" aria-controls="workPanel" aria-selected="false" tabindex="-1"><span id="planTabName">今日计划</span><span id="planTabCount"></span></button><button class="tab" role="tab" id="tab-chest" data-group="chest" aria-selected="true" aria-controls="workPanel">胸部</button><button class="tab" role="tab" id="tab-back" data-group="back" aria-selected="false" tabindex="-1" aria-controls="workPanel">背部</button><button class="tab" role="tab" id="tab-shoulder" data-group="shoulder" aria-selected="false" tabindex="-1" aria-controls="workPanel">肩部</button><button class="tab" role="tab" id="tab-legs" data-group="legs" aria-selected="false" tabindex="-1" aria-controls="workPanel">臀腿</button></div><div class="work-tools"><label class="sr-only" for="sessionDate">训练日期</label><input type="date" id="sessionDate" required min="1900-01-01" max="9999-12-31"><button id="backToday" hidden>回今天</button><label class="sr-only" for="trainingStage">每动作组数</label><select id="trainingStage"><option value="intro">每动作1组</option><option value="build">每动作2组</option><option value="three">每动作3组</option><option value="four">每动作4组</option></select></div></div><div class="workspace" id="workPanel" role="tabpanel" aria-labelledby="tab-chest"><aside class="rail"><div class="rail-head"><select id="gearFilter" aria-label="筛选当前部位器械"></select><span id="railStatus"></span><button class="button soft" id="editQueue" hidden>编辑计划</button></div><div class="ex-list" id="exerciseList"></div></aside><section class="media-col" aria-label="动作示范"><div class="media-frame"><iframe id="biliPlayer" title="B站中文讲解" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture" allowfullscreen hidden></iframe><video id="exerciseVideo" controls playsinline loop preload="metadata" hidden></video><div class="media-empty" id="videoEmpty"><div class="media-symbol"><span data-icon="play"></span></div><h3>动作示范</h3><button class="button soft" id="emptyImportBtn"><span data-icon="upload"></span>导入视频</button></div></div><div class="media-tools"><div class="source-switch" id="sourceSwitch" hidden><button id="demoBtn" aria-pressed="true">动作示范</button><button id="biliBtn" aria-pressed="false">B站讲解</button></div><button class="button" id="exercisePromptBtn">复制提示词</button><button class="button" id="videoImportBtn">导入视频</button><label class="sr-only" for="videoSpeed">播放速度</label><select id="videoSpeed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select><span class="spacer"></span><button class="button icon-only" id="removeVideoBtn" aria-label="移除当前视频" title="移除视频" disabled><span data-icon="trash"></span></button></div><p class="media-status" id="mediaStatus" hidden></p><p class="media-credit" id="mediaCredit" hidden></p><input type="file" accept="video/*,.mp4,.webm,.mov" id="videoFile" hidden></section><article class="detail"><h2 id="exerciseTitle"></h2><p id="equipmentLabel"></p><div class="prescription" id="prescription"></div><ol class="cues" id="cues"></ol><button id="detailPlan" class="button soft"></button><div class="details-rule"></div><div class="record-box"><p id="futureHint" hidden>可先选动作、看示范，训练当天再记录。</p><div class="record-title"><span>本次记录</span><span id="loadUnit"></span></div><div id="setRows"></div><div class="record-actions"><button class="button primary" id="completeSetBtn">完成一组</button><button class="button icon-only" id="nextExerciseBtn" title="下一个动作" aria-label="下一个动作"><span data-icon="right"></span></button></div><p id="planNote" hidden></p></div></article></div></section><section class="session-bar" aria-label="本次训练"><div class="progress"><strong id="progressName">本次进度</strong><div class="progress-track" aria-hidden="true"><div id="progressFill"></div></div><span id="sessionProgress">0 / 4组</span></div><div class="session-checks"><label><input type="checkbox" id="cardioDone">有氧30分钟</label><label><input type="checkbox" id="stretchDone">拉伸10分钟</label></div><label class="feeling" for="feelingSelect">训练感受<select id="feelingSelect"><option value="">选择感受</option><option value="easy">轻松</option><option value="good">刚好</option><option value="hard">吃力</option><option value="pain">不适</option></select></label></section><section class="timer-strip" aria-label="训练计时"><div class="timer-modes"><button data-timer="rest" class="active">休息</button><button data-timer="cardio">有氧30分</button><button data-timer="stretch">拉伸10分</button></div><label class="sr-only" for="restSelect">休息时间</label><select class="rest-time" id="restSelect"><option value="60">60秒</option><option value="75">75秒</option><option value="90" selected>90秒</option><option value="120">120秒</option></select><output class="timer-clock" id="timerDisplay">01:30</output><div class="timer-actions"><button class="button primary" id="timerStart">开始</button><button class="button icon-only" id="timerReset" aria-label="重置计时"><span data-icon="reset"></span></button></div></section></section>
 <section class="records" id="records"><div class="section-head"><h2>训练记录</h2><label><span class="sr-only">记录年份</span><select id="yearSelect"></select></label></div><div class="stats"><div class="stat"><label>训练天数</label><strong id="statDays">0</strong></div><div class="stat"><label>完成组数</label><strong id="statSets">0</strong></div><div class="stat"><label>动作次数</label><strong id="statReps">0</strong></div><div class="stat"><label>有氧分钟</label><strong id="statCardio">0</strong></div></div><div class="panel"><div class="panel-title"><h3>训练分布</h3><span id="yearSessions" class="muted">0次训练</span></div><div class="heatmap-box" id="heatmap"></div><div class="heat-legend" aria-label="按完成组数着色；仅有氧或拉伸记最低色阶"><span>少</span><i style="background:#f0eef3"></i><i style="background:#e7dcf5"></i><i style="background:#cbb5e5"></i><i style="background:#a487cc"></i><i style="background:#7856a7"></i><span>多</span></div></div><div class="chart-grid"><div class="panel"><div class="panel-title"><h3>训练趋势</h3><div class="chart-controls"><div class="segmented" aria-label="趋势时间尺度"><button data-trend-mode="daily" class="active">每天</button><button data-trend-mode="weekly">每周</button><button data-trend-mode="cumulative">累计</button></div><label><span class="sr-only">趋势指标</span><select id="trendMetric"><option value="sets">组数</option><option value="reps">次数</option><option value="sessions">训练场次</option></select></label></div></div><div id="trendChart"></div></div><div class="panel"><div class="panel-title"><h3>部位分布</h3></div><div id="bodyChart"></div><div class="progress-note"><label class="sr-only" for="progressExercise">查看动作变化</label><select id="progressExercise"></select><output id="exerciseProgress">尚无记录</output></div></div></div><div class="panel history-panel"><div class="panel-title"><h3>最近记录</h3><button class="button ghost" id="allHistoryBtn">全部记录 <span data-icon="right"></span></button></div><div class="table-scroll" id="recentRecords"></div></div></section>
 </main>
 
+<dialog id="planDialog" aria-labelledby="pickerTitle">
+ <div class="dialog-head">
+  <div><h2 id="pickerTitle">选择动作</h2><div id="pickerDate" class="muted"></div></div>
+  <button type="button" class="button icon-only" data-close="planDialog" aria-label="关闭选择动作"><span data-icon="close"></span></button>
+ </div>
+ <div class="picker-grid">
+  <div class="picker-library">
+   <div class="picker-search">
+    <input type="search" id="pickSearch" aria-label="搜索动作或器械" placeholder="搜索动作或器械" autocomplete="off">
+    <select id="pickGear" aria-label="按器械筛选"></select>
+   </div>
+   <div class="picker-groups" id="pickGroups" role="group" aria-label="按部位筛选"></div>
+   <div class="picker-scroll" id="pickChoices"></div>
+  </div>
+  <div class="picker-order">
+   <div class="order-head"><strong>训练顺序</strong><span id="orderCount" aria-live="polite"></span></div>
+   <div class="picker-scroll" id="pickOrder"></div>
+  </div>
+ </div>
+ <div class="dialog-actions"><span id="pickSummary" aria-live="polite"></span>
+  <button class="button" data-close="planDialog">取消</button>
+  <button class="button primary" id="savePlan">生成计划</button>
+ </div>
+</dialog>
 <dialog id="promptDialog" aria-labelledby="promptTitle"><div class="dialog-head"><h2 id="promptTitle">真人视频提示词</h2><button class="button icon-only" data-close="promptDialog" aria-label="关闭提示词"><span data-icon="close"></span></button></div><div class="dialog-body"><label class="sr-only" for="promptExercise">选择视频动作</label><select id="promptExercise" class="prompt-select"></select><label class="sr-only" for="promptText">可复制的视频提示词</label><textarea id="promptText" class="prompt-text" readonly></textarea></div><div class="dialog-actions"><button class="button" id="downloadPromptsBtn">下载全部</button><button class="button primary" id="copyPromptBtn">复制提示词</button></div></dialog>
-<dialog id="backupDialog" aria-labelledby="backupTitle"><div class="dialog-head"><h2 id="backupTitle">数据与视频</h2><button class="button icon-only" data-close="backupDialog" aria-label="关闭备份"><span data-icon="close"></span></button></div><div class="dialog-body"><p class="backup-note">记录自动保存在本机。换设备时，可备份并导入记录。</p><div class="backup-grid"><button class="button" id="exportJsonBtn">备份记录</button><button class="button" id="importJsonBtn">导入记录</button><button class="button" id="exportCsvBtn">导出表格</button><button class="button" id="exportHtmlBtn">导出含视频网页</button></div><input type="file" accept=".json,.csv,application/json,text/csv" id="backupFile" hidden></div></dialog>
+<dialog id="backupDialog" aria-labelledby="backupTitle"><div class="dialog-head"><h2 id="backupTitle">数据与视频</h2><button class="button icon-only" data-close="backupDialog" aria-label="关闭备份"><span data-icon="close"></span></button></div><div class="dialog-body"><p class="backup-note">每日计划和训练记录保存在当前浏览器。换设备时，请备份并导入 JSON 文件。表格只包含已完成的训练。</p><div class="backup-grid"><button class="button" id="exportJsonBtn">备份记录</button><button class="button" id="importJsonBtn">导入记录</button><button class="button" id="exportCsvBtn">导出表格</button><button class="button" id="exportHtmlBtn">导出含视频网页</button></div><input type="file" accept=".json,.csv,application/json,text/csv" id="backupFile" hidden></div></dialog>
 <dialog id="historyDialog" aria-labelledby="historyTitle"><div class="dialog-head"><h2 id="historyTitle">训练记录</h2><button class="button icon-only" data-close="historyDialog" aria-label="关闭记录"><span data-icon="close"></span></button></div><div class="dialog-body" id="historyBody"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><section id="printPlan"></section>
-<script id="embeddedMedia">window.EMBEDDED_MEDIA = {"chest_press":{"name":"01_chest_press.mp4","url":"videos/01_chest_press.mp4?v=20261229","credit":{"platform":"YouTube","author":"Women's Health Taiwan","title":"健身新手練胸必學「胸推機」教學","url":"https://www.youtube.com/watch?v=zf64TDh3-14"}},"incline_dumbbell_press":{"name":"02_incline_dumbbell_press.mp4","url":"videos/02_incline_dumbbell_press.mp4?v=20261229","credit":{"platform":"YouTube","author":"ALEX健身频道","title":"哑铃卧推教学｜上斜卧推保姆级教程","url":"https://www.youtube.com/watch?v=Im732DULxr8"}},"pec_fly":{"name":"03_pec_fly.mp4","url":"videos/03_pec_fly.mp4?v=20261229","credit":{"platform":"Bilibili","author":"ALEX健身频道","title":"健身动作教学｜坐姿蝴蝶机夹胸（保姆级教程）","url":"https://www.bilibili.com/video/BV1Lg4y1A7tY"}},"wall_pushup":{"name":"04_wall_pushup.mp4","url":"videos/04_wall_pushup.mp4?v=20261229","credit":{"platform":"YouTube","author":"國立成功大學物理治療學系","title":"扶牆式伏地挺身教學","url":"https://www.youtube.com/watch?v=_r1jNy7RiQo"}},"lat_pulldown":{"name":"05_lat_pulldown.mp4","url":"videos/05_lat_pulldown.mp4?v=20261229","credit":{"platform":"Bilibili","author":"ALEX健身频道","title":"保姆级练背教学｜高位下拉（窄握对握版）","url":"https://www.bilibili.com/video/BV1mJ4m147mr"}},"cable_row":{"name":"06_cable_row.mp4","url":"videos/06_cable_row.mp4?v=20261229","credit":{"platform":"YouTube","author":"CYFIT兆佑","title":"4個坐姿划船訣竅！有效提升感受度","url":"https://www.youtube.com/watch?v=sg4OyGyaOwY"}},"straight_pulldown":{"name":"07_straight_pulldown.mp4","url":"videos/07_straight_pulldown.mp4?v=20261229","credit":{"platform":"YouTube","author":"ALEX健身频道","title":"练背动作教学｜绳索直臂下压","url":"https://www.youtube.com/watch?v=RaP-BebWGPI"}},"shoulder_press":{"name":"08_shoulder_press.mp4","url":"videos/08_shoulder_press.mp4?v=20261229","credit":{"platform":"YouTube","author":"女力健身 Nuli App","title":"肩推動作大解析｜坐姿啞鈴肩推動作指南","url":"https://www.youtube.com/watch?v=hW3eTHHnb0s"}},"lateral_raise":{"name":"09_lateral_raise.mp4","url":"videos/09_lateral_raise.mp4?v=20261229","credit":{"platform":"YouTube","author":"Gandy","title":"哑铃侧平举——正确做法（全程无废话）","url":"https://www.youtube.com/watch?v=G0HBr7tJH0I"}},"reverse_fly":{"name":"10_reverse_fly.mp4","url":"videos/10_reverse_fly.mp4?v=20261229","credit":{"platform":"YouTube","author":"ALEX健身频道","title":"肩膀训练必看｜反向蝴蝶机肩后束教学","url":"https://www.youtube.com/watch?v=TQYjP7Tahl8"}},"goblet_squat":{"name":"11_goblet_squat.mp4","url":"videos/11_goblet_squat.mp4?v=20261229","credit":{"platform":"YouTube","author":"卓叔增重","title":"練腿教程：高腳杯啞鈴深蹲動作教學","url":"https://www.youtube.com/watch?v=_BQVGDmnyQI"}},"glute_bridge":{"name":"12_glute_bridge.mp4","url":"videos/12_glute_bridge.mp4?v=20261229","credit":{"platform":"YouTube","author":"Midori Lau","title":"臀腿塑形王牌动作：臀桥教学","url":"https://www.youtube.com/watch?v=q_mmg__3eYU"}},"leg_curl":{"name":"13_leg_curl.mp4","url":"videos/13_leg_curl.mp4?v=20261229","credit":{"platform":"YouTube","author":"ALEX健身频道","title":"健身房练腿指南｜坐姿腿弯举","url":"https://www.youtube.com/watch?v=FijZ6bI51Vk"}},"hip_abduction":{"name":"14_hip_abduction.mp4","url":"videos/14_hip_abduction.mp4?v=20261229","credit":{"platform":"YouTube","author":"賴宇恩","title":"臀肌必練器材｜大腿開合機（坐姿髖外展）教學","url":"https://www.youtube.com/watch?v=37z_3_RVVI0"}}};</script>
+<script id="embeddedMedia">window.EMBEDDED_MEDIA = {
+ "chest_press": {
+  "name": "01_chest_press.mp4",
+  "url": "videos/01_chest_press.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Women's Health Taiwan",
+   "title": "健身新手練胸必學「胸推機」教學",
+   "url": "https://www.youtube.com/watch?v=zf64TDh3-14"
+  },
+  "thumb": "thumbs/01_chest_press.webp"
+ },
+ "incline_dumbbell_press": {
+  "name": "02_incline_dumbbell_press.mp4",
+  "url": "videos/02_incline_dumbbell_press.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "ALEX健身频道",
+   "title": "哑铃卧推教学｜上斜卧推保姆级教程",
+   "url": "https://www.youtube.com/watch?v=Im732DULxr8"
+  },
+  "thumb": "thumbs/02_incline_dumbbell_press.webp"
+ },
+ "pec_fly": {
+  "name": "03_pec_fly.mp4",
+  "url": "videos/03_pec_fly.mp4?v=20261229",
+  "credit": {
+   "platform": "Bilibili",
+   "author": "ALEX健身频道",
+   "title": "健身动作教学｜坐姿蝴蝶机夹胸（保姆级教程）",
+   "url": "https://www.bilibili.com/video/BV1Lg4y1A7tY"
+  },
+  "thumb": "thumbs/03_pec_fly.webp"
+ },
+ "wall_pushup": {
+  "name": "04_wall_pushup.mp4",
+  "url": "videos/04_wall_pushup.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "國立成功大學物理治療學系",
+   "title": "扶牆式伏地挺身教學",
+   "url": "https://www.youtube.com/watch?v=_r1jNy7RiQo"
+  },
+  "thumb": "thumbs/04_wall_pushup.webp"
+ },
+ "lat_pulldown": {
+  "name": "05_lat_pulldown.mp4",
+  "url": "videos/05_lat_pulldown.mp4?v=20261229",
+  "credit": {
+   "platform": "Bilibili",
+   "author": "ALEX健身频道",
+   "title": "保姆级练背教学｜高位下拉（窄握对握版）",
+   "url": "https://www.bilibili.com/video/BV1mJ4m147mr"
+  },
+  "thumb": "thumbs/05_lat_pulldown.webp"
+ },
+ "cable_row": {
+  "name": "06_cable_row.mp4",
+  "url": "videos/06_cable_row.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "CYFIT兆佑",
+   "title": "4個坐姿划船訣竅！有效提升感受度",
+   "url": "https://www.youtube.com/watch?v=sg4OyGyaOwY"
+  },
+  "thumb": "thumbs/06_cable_row.webp"
+ },
+ "straight_pulldown": {
+  "name": "07_straight_pulldown.mp4",
+  "url": "videos/07_straight_pulldown.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "ALEX健身频道",
+   "title": "练背动作教学｜绳索直臂下压",
+   "url": "https://www.youtube.com/watch?v=RaP-BebWGPI"
+  },
+  "thumb": "thumbs/07_straight_pulldown.webp"
+ },
+ "shoulder_press": {
+  "name": "08_shoulder_press.mp4",
+  "url": "videos/08_shoulder_press.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "女力健身 Nuli App",
+   "title": "肩推動作大解析｜坐姿啞鈴肩推動作指南",
+   "url": "https://www.youtube.com/watch?v=hW3eTHHnb0s"
+  },
+  "thumb": "thumbs/08_shoulder_press.webp"
+ },
+ "lateral_raise": {
+  "name": "09_lateral_raise.mp4",
+  "url": "videos/09_lateral_raise.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Gandy",
+   "title": "哑铃侧平举——正确做法（全程无废话）",
+   "url": "https://www.youtube.com/watch?v=G0HBr7tJH0I"
+  },
+  "thumb": "thumbs/09_lateral_raise.webp"
+ },
+ "reverse_fly": {
+  "name": "10_reverse_fly.mp4",
+  "url": "videos/10_reverse_fly.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "ALEX健身频道",
+   "title": "肩膀训练必看｜反向蝴蝶机肩后束教学",
+   "url": "https://www.youtube.com/watch?v=TQYjP7Tahl8"
+  },
+  "thumb": "thumbs/10_reverse_fly.webp"
+ },
+ "goblet_squat": {
+  "name": "11_goblet_squat.mp4",
+  "url": "videos/11_goblet_squat.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "卓叔增重",
+   "title": "練腿教程：高腳杯啞鈴深蹲動作教學",
+   "url": "https://www.youtube.com/watch?v=_BQVGDmnyQI"
+  },
+  "thumb": "thumbs/11_goblet_squat.webp"
+ },
+ "glute_bridge": {
+  "name": "12_glute_bridge.mp4",
+  "url": "videos/12_glute_bridge.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Midori Lau",
+   "title": "臀腿塑形王牌动作：臀桥教学",
+   "url": "https://www.youtube.com/watch?v=q_mmg__3eYU"
+  },
+  "thumb": "thumbs/12_glute_bridge.webp"
+ },
+ "leg_curl": {
+  "name": "13_leg_curl.mp4",
+  "url": "videos/13_leg_curl.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "ALEX健身频道",
+   "title": "健身房练腿指南｜坐姿腿弯举",
+   "url": "https://www.youtube.com/watch?v=FijZ6bI51Vk"
+  },
+  "thumb": "thumbs/13_leg_curl.webp"
+ },
+ "hip_abduction": {
+  "name": "14_hip_abduction.mp4",
+  "url": "videos/14_hip_abduction.mp4?v=20261229",
+  "credit": {
+   "platform": "YouTube",
+   "author": "賴宇恩",
+   "title": "臀肌必練器材｜大腿開合機（坐姿髖外展）教學",
+   "url": "https://www.youtube.com/watch?v=37z_3_RVVI0"
+  },
+  "thumb": "thumbs/14_hip_abduction.webp"
+ },
+ "pushup": {
+  "name": "15_pushup.mp4",
+  "url": "videos/15_pushup.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "USNavySEALSWCC",
+   "title": "Navy SEAL BUD/s Training | Push Ups",
+   "url": "https://www.youtube.com/watch?v=GmH2UfFBrN8",
+   "license": "CC BY",
+   "start": 40,
+   "stop": 50
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "拿铁孙同学",
+   "title": "俯卧撑练胸正确做法",
+   "url": "https://www.bilibili.com/video/BV1am421V7TD/",
+   "bvid": "BV1am421V7TD",
+   "cid": 1588212695
+  },
+  "thumb": "thumbs/15_pushup.webp"
+ },
+ "flat_dumbbell_press": {
+  "name": "16_flat_dumbbell_press.mp4",
+  "url": "videos/16_flat_dumbbell_press.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Physique Development",
+   "title": "How to Dumbbell Flat Bench Press | Form Tutorial",
+   "url": "https://www.youtube.com/watch?v=i1fywF_g-1U",
+   "license": "CC BY",
+   "start": 232,
+   "stop": 247
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "撸铁孔先森",
+   "title": "哑铃平板卧推的正确做法，这样才能最大化刺激胸肌（超详细教学）",
+   "url": "https://www.bilibili.com/video/BV1dA411t7Uq/",
+   "bvid": "BV1dA411t7Uq",
+   "cid": 177872987
+  },
+  "thumb": "thumbs/16_flat_dumbbell_press.webp"
+ },
+ "bench_press": {
+  "name": "17_bench_press.mp4",
+  "url": "videos/17_bench_press.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Hybrid Fitness",
+   "title": "Barbell Bench Press",
+   "url": "https://www.youtube.com/watch?v=nEU0KYYr0pk",
+   "license": "CC BY",
+   "start": 97,
+   "stop": 116
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "卡神说健身",
+   "title": "🔥训练胸部的王牌动作：杠铃卧推技巧教学",
+   "url": "https://www.bilibili.com/video/BV1dD42137Z6/",
+   "bvid": "BV1dD42137Z6",
+   "cid": 1560011994
+  },
+  "thumb": "thumbs/17_bench_press.webp"
+ },
+ "cable_fly": {
+  "name": "18_cable_fly.mp4",
+  "url": "videos/18_cable_fly.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Physique Development",
+   "title": "Mid-Cable Chest Fly | Proper Technique & Common Mistakes",
+   "url": "https://www.youtube.com/watch?v=4Y8QgiT2-OA",
+   "license": "CC BY",
+   "start": 151.5,
+   "stop": 163.9
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "拿铁孙同学",
+   "title": "龙门架夹胸动作细节",
+   "url": "https://www.bilibili.com/video/BV1cx4y1m77y/",
+   "bvid": "BV1cx4y1m77y",
+   "cid": 1485964282
+  },
+  "thumb": "thumbs/18_cable_fly.webp"
+ },
+ "pullup": {
+  "name": "19_pullup.mp4",
+  "url": "videos/19_pullup.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "USNavySEALSWCC",
+   "title": "Navy SEAL BUD/s Training | Pull Ups",
+   "url": "https://www.youtube.com/watch?v=ScAYp-Gik_E",
+   "license": "CC BY",
+   "start": 48,
+   "stop": 65
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "拿铁孙同学",
+   "title": "引体向上从0到10",
+   "url": "https://www.bilibili.com/video/BV1Px4y1p7CU/",
+   "bvid": "BV1Px4y1p7CU",
+   "cid": 1556173660
+  },
+  "thumb": "thumbs/19_pullup.webp"
+ },
+ "dumbbell_row": {
+  "name": "20_dumbbell_row.mp4",
+  "url": "videos/20_dumbbell_row.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Physique Development",
+   "title": "How to Single Arm Dumbbell Row | Build a Bigger Back",
+   "url": "https://www.youtube.com/watch?v=quzRjX0Pbs4",
+   "license": "CC BY",
+   "start": 123,
+   "stop": 132
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "拿铁孙同学",
+   "title": "哑铃单臂划船正确做法",
+   "url": "https://www.bilibili.com/video/BV1M1421t7ez/",
+   "bvid": "BV1M1421t7ez",
+   "cid": 1619524971
+  },
+  "thumb": "thumbs/20_dumbbell_row.webp"
+ },
+ "barbell_row": {
+  "name": "21_barbell_row.mp4",
+  "url": "videos/21_barbell_row.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Avid Fitness",
+   "title": "Barbell Bent Over Rows",
+   "url": "https://www.youtube.com/watch?v=fW6-ykp1cjk",
+   "license": "CC BY",
+   "start": 34,
+   "stop": 46
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "教练Mary",
+   "title": "新手必看｜俯身杠铃划船 保姆教程🔥加强背部厚度必练动作",
+   "url": "https://www.bilibili.com/video/BV1FL411j7wa/",
+   "bvid": "BV1FL411j7wa",
+   "cid": 458802278
+  },
+  "thumb": "thumbs/21_barbell_row.webp"
+ },
+ "band_row": {
+  "name": "22_band_row.mp4",
+  "url": "videos/22_band_row.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Get Strong with Emily",
+   "title": "How to do a Seated Band Row Holding the Band",
+   "url": "https://www.youtube.com/watch?v=HN7GEKzGj1Y",
+   "license": "CC BY",
+   "start": 62.2,
+   "stop": 78.5
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "动中觉察",
+   "title": "坐姿弹力带划船学习上肢水平拉动作模式",
+   "url": "https://www.bilibili.com/video/BV1PN411u7qx/",
+   "bvid": "BV1PN411u7qx",
+   "cid": 1333087416
+  },
+  "thumb": "thumbs/22_band_row.webp"
+ },
+ "back_extension": {
+  "name": "23_back_extension.mp4",
+  "url": "videos/23_back_extension.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Malek Banoun | Bay Area Trainer",
+   "title": "♦️ Low Back Extension | Sports Training in San Francisco Bay Area",
+   "url": "https://www.youtube.com/watch?v=Gm3DisSKF4w",
+   "license": "CC BY",
+   "start": 25.9,
+   "stop": 40.2
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "倪华香Yoki",
+   "title": "罗马椅三部曲——练腰系列！你会练吗",
+   "url": "https://www.bilibili.com/video/BV17R4y147A2/",
+   "bvid": "BV17R4y147A2",
+   "cid": 448389657
+  },
+  "thumb": "thumbs/23_back_extension.webp"
+ },
+ "machine_shoulder_press": {
+  "name": "24_machine_shoulder_press.mp4",
+  "url": "videos/24_machine_shoulder_press.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Colossus Fitness",
+   "title": "How to PROPERLY Shoulder Machine Press (LEARN FAST)",
+   "url": "https://www.youtube.com/watch?v=3R14MnZbcpw",
+   "license": "CC BY",
+   "start": 111.8,
+   "stop": 123.5
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "人民的健身教练",
+   "title": "器械坐姿推举讲解",
+   "url": "https://www.bilibili.com/video/BV15nRwYzEuv/",
+   "bvid": "BV15nRwYzEuv",
+   "cid": 28717354848
+  },
+  "thumb": "thumbs/24_machine_shoulder_press.webp"
+ },
+ "front_raise": {
+  "name": "25_front_raise.mp4",
+  "url": "videos/25_front_raise.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Get Strong with Emily",
+   "title": "How to do a Dumbbell Front Raise with Neutral Grip",
+   "url": "https://www.youtube.com/watch?v=grzLzNeO5Ew",
+   "license": "CC BY",
+   "start": 0.3,
+   "stop": 18.3
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "Chloe彤哥",
+   "title": "哑铃前平举动作讲解｜及3个不同的训练动作",
+   "url": "https://www.bilibili.com/video/BV1MA411A7Q8/",
+   "bvid": "BV1MA411A7Q8",
+   "cid": 391073050
+  },
+  "thumb": "thumbs/25_front_raise.webp"
+ },
+ "face_pull": {
+  "name": "26_face_pull.mp4",
+  "url": "videos/26_face_pull.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Avid Fitness",
+   "title": "Rope Cable Face Pull",
+   "url": "https://www.youtube.com/watch?v=JDBFzmUAFGw",
+   "license": "CC BY",
+   "start": 24,
+   "stop": 36.9
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "教练陈小超",
+   "title": "绳索面拉动作教学",
+   "url": "https://www.bilibili.com/video/BV1Hy4y167ib/",
+   "bvid": "BV1Hy4y167ib",
+   "cid": 255472249
+  },
+  "thumb": "thumbs/26_face_pull.webp"
+ },
+ "bent_reverse_fly": {
+  "name": "27_bent_reverse_fly.mp4",
+  "url": "videos/27_bent_reverse_fly.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Avid Fitness",
+   "title": "Standing DB Bent Over Rear Delt Flies",
+   "url": "https://www.youtube.com/watch?v=NLc1Kmzaj7s",
+   "license": "CC BY",
+   "start": 31,
+   "stop": 40.3
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "拿铁孙同学",
+   "title": "俯身哑铃飞鸟动作全解析",
+   "url": "https://www.bilibili.com/video/BV1XGQoYQEZx/",
+   "bvid": "BV1XGQoYQEZx",
+   "cid": 28952824299
+  },
+  "thumb": "thumbs/27_bent_reverse_fly.webp"
+ },
+ "band_pull_apart": {
+  "name": "28_band_pull_apart.mp4",
+  "url": "videos/28_band_pull_apart.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Get Strong with Emily",
+   "title": "How to do a Band Pull Apart",
+   "url": "https://www.youtube.com/watch?v=T702PHKV3rk",
+   "license": "CC BY",
+   "start": 23,
+   "stop": 39
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "未来健身科技",
+   "title": "手臂塑形弹力带站姿反向飞鸟锻炼三角肌后束健身教学",
+   "url": "https://www.bilibili.com/video/BV1qp4y1x7my/",
+   "bvid": "BV1qp4y1x7my",
+   "cid": 282133542
+  },
+  "thumb": "thumbs/28_band_pull_apart.webp"
+ },
+ "squat": {
+  "name": "29_squat.mp4",
+  "url": "videos/29_squat.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Get Strong with Emily",
+   "title": "Bodyweight Squat",
+   "url": "https://www.youtube.com/watch?v=u_7BwqHmv-g",
+   "license": "CC BY",
+   "start": 10,
+   "stop": 26.5
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "健身袁叫兽",
+   "title": "最标准的徒手深蹲，应该怎么练？！",
+   "url": "https://www.bilibili.com/video/BV1Lx411o7m2/",
+   "bvid": "BV1Lx411o7m2",
+   "cid": 99007647
+  },
+  "thumb": "thumbs/29_squat.webp"
+ },
+ "reverse_lunge": {
+  "name": "30_reverse_lunge.mp4",
+  "url": "videos/30_reverse_lunge.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Avid Fitness",
+   "title": "Bodyweight Reverse Lunge",
+   "url": "https://www.youtube.com/watch?v=bB1Jye7cxKY",
+   "license": "CC BY",
+   "start": 20,
+   "stop": 41
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "27World",
+   "title": "反向箭步蹲",
+   "url": "https://www.bilibili.com/video/BV16K4y1N7L2/",
+   "bvid": "BV16K4y1N7L2",
+   "cid": 321202933
+  },
+  "thumb": "thumbs/30_reverse_lunge.webp"
+ },
+ "leg_press": {
+  "name": "31_leg_press.mp4",
+  "url": "videos/31_leg_press.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Colossus Fitness",
+   "title": "How to Use The Seated Leg Press Machine",
+   "url": "https://www.youtube.com/watch?v=HDYTs0Yads4",
+   "license": "CC BY",
+   "start": 92.2,
+   "stop": 101.0
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "FE健身干货百科书",
+   "title": "健身科普：腿举机到底该如何使用？练哪里？脚踏在哪里？",
+   "url": "https://www.bilibili.com/video/BV1w7411p7LT/",
+   "bvid": "BV1w7411p7LT",
+   "cid": 147898808
+  },
+  "thumb": "thumbs/31_leg_press.webp"
+ },
+ "romanian_deadlift": {
+  "name": "32_romanian_deadlift.mp4",
+  "url": "videos/32_romanian_deadlift.mp4",
+  "credit": {
+   "platform": "YouTube",
+   "author": "Get Strong with Emily",
+   "title": "How to Do a Dumbbell Romanian Deadlift",
+   "url": "https://www.youtube.com/watch?v=CuDDH0QXjoA",
+   "license": "CC BY",
+   "start": 31,
+   "stop": 50
+  },
+  "bili": {
+   "platform": "Bilibili",
+   "author": "健身大书",
+   "title": "适合女生练臀的健身动作—哑铃罗马尼亚硬拉",
+   "url": "https://www.bilibili.com/video/BV1bw41157MB/",
+   "bvid": "BV1bw41157MB",
+   "cid": 1382765135
+  },
+  "thumb": "thumbs/32_romanian_deadlift.webp"
+ }
+};</script>
 <script id="appBundle">
 window.EXERCISES = [
 {id:'chest_press',group:'chest',name:'坐姿推胸器',reps:[10,12],rest:90,loadType:'machine',cues:['背贴靠垫，双脚踩稳','呼气向前推，不锁肘','吸气缓慢收回']},
@@ -109,7 +892,7 @@ window.MUSE_PROMPTS = {
   const GROUPS = { chest: '胸', back: '背', shoulder: '肩', legs: '臀腿' };
   const GROUP_ORDER = ['chest', 'back', 'shoulder', 'legs'];
   const FEELINGS = { easy: '轻松', good: '适中', hard: '吃力', pain: '不适' };
-  const LOAD_TYPES = new Set(['machine', 'pair_dumbbell', 'single_dumbbell', 'bodyweight']);
+  const LOAD_TYPES = new Set(['machine', 'pair_dumbbell', 'single_dumbbell', 'bodyweight', 'barbell', 'band']);
   const COLORS = ['#f0eef3', '#e7dcf5', '#cbb5e5', '#a487cc', '#7856a7'];
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const round = n => Math.round((n + Number.EPSILON) * 1000) / 1000;
@@ -190,7 +973,7 @@ window.MUSE_PROMPTS = {
         for (const set of item.sets) {
           if (!set || set.done !== true) continue;
           const reps = positiveReps(set.reps);
-          const weight = info.loadType === 'bodyweight' ? null : loggedWeight(set.weight);
+          const weight = ['bodyweight','band'].includes(info.loadType) ? null : loggedWeight(set.weight);
           const loadKnown = info.loadType !== 'unknown' && info.loadType !== 'bodyweight' && weight !== null;
           const multiplier = info.loadType === 'pair_dumbbell' ? 2 : 1;
           const volume = loadKnown ? round(reps * weight * multiplier) : 0;
@@ -672,7 +1455,16 @@ window.MUSE_PROMPTS = {
       const result = Object.create(null);
       for (const record of records) {
         const data = record.source === 'embedded' && record.original ? record.original : await asDataURL(record.blob, record.mime);
-        result[record.id] = { data, name: record.name };
+        const original = embeddedEntries()[record.id] || {};
+        result[record.id] = {data,name:record.name,bili:original.bili};
+        if (record.source === 'static' || record.source === 'embedded') {
+          result[record.id].credit = original.credit;
+          if (original.thumb?.startsWith('data:image/')) result[record.id].thumb = original.thumb;
+          else if (original.thumb) {
+            const response = await fetch(original.thumb).catch(() => null);
+            if (response?.ok) result[record.id].thumb = await asDataURL(await response.blob(),'image/webp');
+          }
+        }
       }
       return result;
     });
@@ -684,7 +1476,69 @@ window.MUSE_PROMPTS = {
 'use strict';
 const $ = id => document.getElementById(id);
 const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function baseHtmlSnapshot() { return '<!doctype html>\n' + document.documentElement.outerHTML; }
+const originalHtml = window.location.protocol === 'file:' ? null : '<!doctype html>\n' + document.documentElement.outerHTML;
+function baseHtmlSnapshot() {
+ if (originalHtml) return originalHtml;
+ const doc = document.documentElement.cloneNode(true);
+ doc.querySelectorAll('dialog[open]').forEach(d => d.removeAttribute('open'));
+ doc.querySelector('#exerciseVideo').removeAttribute('src');
+ doc.querySelector('#biliPlayer').removeAttribute('src');
+ return '<!doctype html>\n' + doc.outerHTML;
+}
+// Every ID is shared by the player, daily plan and the original per-muscle workout log.
+const initialGear = {
+ chest_press:'推胸机', incline_dumbbell_press:'哑铃 · 上斜凳', pec_fly:'蝴蝶机', wall_pushup:'徒手 · 墙面',
+ lat_pulldown:'高位下拉机', cable_row:'绳索 · 划船机', straight_pulldown:'绳索 · 龙门架',
+ shoulder_press:'哑铃 · 靠背凳', lateral_raise:'哑铃 · 训练凳', reverse_fly:'反向蝴蝶机',
+ goblet_squat:'哑铃', glute_bridge:'徒手 · 瑜伽垫', leg_curl:'腿弯举机', hip_abduction:'髋外展机'
+};
+window.EXERCISES.forEach(e => { e.gear = initialGear[e.id]; });
+const additions = [
+ {id:'pushup', group:'chest', name:'标准俯卧撑', gear:'徒手', reps:[6,12], rest:75, loadType:'bodyweight',
+  cues:['双手略宽于肩，收紧腹部','屈肘降下，胸和髋同步移动','推地起身，保持躯干平直']},
+ {id:'flat_dumbbell_press', group:'chest', name:'平板哑铃卧推', gear:'哑铃 · 平板凳', reps:[8,12], rest:90, loadType:'pair_dumbbell',
+  cues:['仰卧踩稳，肩背贴凳','慢放至胸侧，手腕对齐肘部','平稳上推，哑铃不相撞']},
+ {id:'bench_press', group:'chest', name:'杠铃卧推', gear:'杠铃 · 卧推架', reps:[6,10], rest:120, loadType:'barbell',
+  cues:['调好安全杠，请同伴保护','双脚踏稳，缓慢降杠至胸前','向上推回，杠铃不弹胸']},
+ {id:'cable_fly', group:'chest', name:'龙门架夹胸', gear:'绳索 · 龙门架', reps:[10,15], rest:75, loadType:'machine',
+  cues:['前后脚站稳，双肘微屈','双手沿弧线向胸前合拢','缓慢打开，肘部角度保持稳定']},
+ {id:'pullup', group:'back', name:'正握引体向上', gear:'单杠', reps:[3,6], rest:120, loadType:'bodyweight',
+  cues:['掌心朝外，握稳单杠','肘向下拉，身体平稳上升','控制下落，避免摆腿借力']},
+ {id:'dumbbell_row', group:'back', name:'单臂哑铃划船', gear:'哑铃 · 训练凳', reps:[8,12], rest:90, loadType:'single_dumbbell', unilateral:true,
+  cues:['一手撑稳，髋向后折叠','肘向髋部拉，躯干不旋转','慢放后换边，两侧各做相同次数']},
+ {id:'barbell_row', group:'back', name:'俯身杠铃划船', gear:'杠铃', reps:[8,12], rest:90, loadType:'barbell',
+  cues:['膝微屈，屈髋俯身，背部平直','杠铃贴近身体拉向腹部','慢放至手臂伸展，躯干保持稳定']},
+ {id:'band_row', group:'back', name:'单臂弹力带划船', unilateral:true, gear:'弹力带', reps:[10,15], rest:60, loadType:'band',
+  cues:['坐稳，一手前伸固定弹力带','另一手沿体侧向后拉','慢慢回位，换边做相同次数']},
+ {id:'back_extension', group:'back', name:'罗马椅背屈伸', gear:'罗马椅', reps:[8,12], rest:90, loadType:'bodyweight',
+  cues:['固定脚踝，靠垫上缘低于髋部','从髋部向前折叠，背部自然伸直','起身至身体成直线，避免后仰']},
+ {id:'machine_shoulder_press', group:'shoulder', name:'器械推肩', gear:'推肩机', reps:[8,12], rest:90, loadType:'machine',
+  cues:['调好座椅，握把接近肩高','背靠稳，向上推起握把','缓慢下放，腰背不向前拱']},
+ {id:'front_raise', group:'shoulder', name:'哑铃前平举', gear:'哑铃', reps:[10,12], rest:60, loadType:'pair_dumbbell',
+  cues:['轻握哑铃，肘部微屈','向前抬至接近肩高','缓慢下放，身体不后仰']},
+ {id:'face_pull', group:'shoulder', name:'绳索面拉', gear:'绳索 · 龙门架', reps:[10,15], rest:75, loadType:'machine',
+  cues:['正对滑轮，双手握住绳端','肘向外打开，绳端拉至脸两侧','缓慢送回，保持头颈自然']},
+ {id:'bent_reverse_fly', group:'shoulder', name:'俯身哑铃飞鸟', gear:'哑铃', reps:[10,15], rest:75, loadType:'pair_dumbbell',
+  cues:['微屈膝，屈髋俯身，背部平直','双肘微弯，向两侧打开手臂','控制下放，躯干不晃动']},
+ {id:'band_pull_apart', group:'shoulder', name:'弹力带拉开', gear:'弹力带', reps:[12,15], rest:60, loadType:'band',
+  cues:['检查带身，双手在胸前握带','肘微弯，两手向两侧拉开','慢慢收回，保持带子有张力']},
+ {id:'squat', group:'legs', name:'徒手深蹲', gear:'徒手', reps:[8,12], rest:75, loadType:'bodyweight',
+  cues:['双脚约肩宽，全脚掌踩稳','屈髋屈膝，膝盖朝脚尖方向','蹲至舒适深度后稳稳站起']},
+ {id:'reverse_lunge', group:'legs', name:'反向弓步蹲', gear:'徒手', reps:[6,10], rest:90, loadType:'bodyweight', unilateral:true,
+  cues:['向后迈一步，前脚踩稳','屈膝下沉，前膝对准脚尖','前脚蹬地站回，两侧次数相同']},
+ {id:'leg_press', group:'legs', name:'坐姿腿举', gear:'腿举机', reps:[10,12], rest:90, loadType:'machine',
+  cues:['臀背贴紧靠垫，双脚踩稳踏板','平稳蹬伸，膝盖不锁死','慢慢屈膝回位，臀部保持贴垫']},
+ {id:'romanian_deadlift', group:'legs', name:'哑铃罗马尼亚硬拉', gear:'哑铃', reps:[8,12], rest:120, loadType:'pair_dumbbell',
+  cues:['膝微屈，哑铃贴近腿部','臀向后移，背部保持自然平直','感到大腿后侧拉伸后，伸髋站直']}
+];
+for (const e of additions) {
+ window.EXERCISES.push(e);
+ window.MUSE_PROMPTS.items[e.id] = {
+  filename: window.EMBEDDED_MEDIA[e.id]?.name || e.id + '.mp4',
+  prompt: '动作：' + e.name + '。器械与环境：' + e.gear + '。固定机位从侧前方取景，完整展示支撑点和关节运动轨迹。' +
+   e.cues.join('。') + '。先展示起始姿势，再以轻负荷连续做两次完整示范，控制回程，回到起始位置。'
+ };
+}
 const EX = window.EXERCISES;
 const ALL_EX = EX.concat(window.LEGACY_EXERCISES || []);
 const byId = Object.fromEntries(ALL_EX.map(e => [e.id, e]));
@@ -694,8 +1548,11 @@ const FEELINGS = {easy:'轻松',good:'刚好',hard:'吃力',pain:'不适'};
 const DEFAULT_SCHEDULE = ['chest','legs','rest','back','rest','shoulder','rest'];
 const STORAGE_KEY = 'qinglian_four_day_v2';
 const Analytics = window.TrainingAnalytics;
-const today = Analytics.localDate();
+let today = Analytics.localDate();
 const ICONS = {
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ edit:'<path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 4 4 4m-11 7 1-4L19 2l4 4-9 9-5 1z"/>',
+ up:'<path d="m6 14 6-6 6 6"/>',down:'<path d="m6 10 6 6 6-6"/>',
  play:'<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
  print:'<path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/><path d="M17 11h.01"/>',
  right:'<path d="m9 5 7 7-7 7"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',
@@ -711,7 +1568,13 @@ function stageCount(stage) { return ({intro:1,build:2,three:3,four:4})[stageOf(s
 function cleanSchedule(value) { return Array.isArray(value) && value.length === 7 && value.every(g => g === 'rest' || GROUPS[g]) ? value.slice() : DEFAULT_SCHEDULE.slice(); }
 function cleanData(raw) {
  if (!raw || ![1,2].includes(raw.version) || !raw.sessions || typeof raw.sessions !== 'object' || Array.isArray(raw.sessions)) throw new Error('记录文件格式不正确。');
- const out = {version:2,stage:stageOf(raw.stage),schedule:cleanSchedule(raw.schedule),sessions:{}};
+ const out = {version:2,stage:stageOf(raw.stage),schedule:cleanSchedule(raw.schedule),sessions:{},plans:{}};
+ const known = new Set(EX.map(e => e.id));
+ for (const [day,p] of Object.entries(raw.plans || {})) {
+  if (!Analytics.validDate(day) || !Array.isArray(p?.ids)) continue;
+  const ids = [...new Set(p.ids.filter(id => known.has(id)))];
+  if (ids.length) out.plans[day] = {ids,stage:stageOf(p.stage || raw.stage),anchor:Object.hasOwn(GROUPS,p.anchor) ? p.anchor : byId[ids[0]].group};
+ }
  for (const value of Object.values(raw.sessions)) {
   if (!value || !Analytics.validDate(value.date) || !GROUPS[value.group]) continue;
   const s = {date:value.date,group:value.group,stage:stageOf(value.stage || raw.stage),items:{},cardio:value.cardio === true,stretch:value.stretch === true,feeling:FEELINGS[value.feeling] ? value.feeling : ''};
@@ -721,14 +1584,14 @@ function cleanData(raw) {
    s.items[id] = {sets:item.sets.slice(0,4).map(row => {
     const reps = row && Number(row.reps), weight = row && row.weight;
     const validReps = row && typeof row.reps !== 'boolean' && Number.isInteger(reps) && reps > 0 && reps <= 100;
-    return {reps:validReps ? reps : info.reps[0], weight:info.loadType === 'bodyweight' || typeof weight === 'boolean' || weight === '' || weight == null || !Number.isFinite(Number(weight)) || Number(weight) < 0 || Number(weight) > 500 ? '' : Number(weight),done:!!validReps && row.done === true};
+    return {reps:validReps ? reps : info.reps[0], weight:['bodyweight','band'].includes(info.loadType) || typeof weight === 'boolean' || weight === '' || weight == null || !Number.isFinite(Number(weight)) || Number(weight) < 0 || Number(weight) > 500 ? '' : Number(weight),done:!!validReps && row.done === true};
    })};
   }
   out.sessions[s.date + '_' + s.group] = s;
  }
  return out;
 }
-let db = {version:2,stage:'intro',schedule:DEFAULT_SCHEDULE.slice(),sessions:{}};
+let db = {version:2,stage:'intro',schedule:DEFAULT_SCHEDULE.slice(),sessions:{},plans:{}};
 let mayPersist = true;
 let toastId = 0;
 function toast(message) { $('toast').textContent = message; $('toast').classList.add('show'); clearTimeout(toastId); toastId = setTimeout(() => $('toast').classList.remove('show'), 4200); }
@@ -741,7 +1604,7 @@ function save() {
  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); $('storageAlert').hidden = true; return true; }
  catch (error) { $('storageAlert').hidden = false; return false; }
 }
-let date = today;
+let date = today, planView = false, gear = '';
 const currentWeekday = (new Date(today + 'T12:00:00').getDay() + 6) % 7;
 let group = GROUPS[db.schedule[currentWeekday]] ? db.schedule[currentWeekday] : 'chest';
 let currentId = EX.find(e => e.group === group).id;
@@ -749,26 +1612,185 @@ let trendMode = 'daily', recordYear = Number(today.slice(0,4));
 let fullSummary, yearSummary;
 const restPrefs = {};
 const timer = {mode:'rest',duration:byId[currentId].rest,remaining:byId[currentId].rest,running:false,deadline:0};
-function session() {
- const key = date + '_' + group;
- if (!db.sessions[key]) db.sessions[key] = {date,group,stage:db.stage,items:{},cardio:false,stretch:false,feeling:''};
+// The ordered IDs are a view over the existing date + muscle logs, never copies of sets.
+function planIds() { return db.plans[date]?.ids || []; }
+function planLabel() { return date === today ? '今日计划' : '当日计划'; }
+function session(g = group) {
+ const key = date + '_' + g;
+ if (!db.sessions[key]) db.sessions[key] = {date,group:g,stage:db.stage,items:{},cardio:false,stretch:false,feeling:''};
  return db.sessions[key];
 }
-function entry(id) { const s = session(); if (!s.items[id]) s.items[id] = {sets:[]}; return s.items[id]; }
-function targetSets() { return stageCount(session().stage); }
-function visibleSets(id) {
- const rows = entry(id).sets;
- // A completed second set remains visible even after switching to one prescribed set.
- return Math.max(targetSets(), rows.reduce((n, row, i) => row && row.done ? i + 1 : n, 1));
+function sessionExtras() { return session(planView ? db.plans[date].anchor : group); }
+function entry(id) {
+ const s = session(byId[id].group);
+ if (!s.items[id]) s.items[id] = {sets:[]};
+ return s.items[id];
 }
-function groupExercises() { return EX.filter(e => e.group === group); }
+function activeStage() { return planView ? db.plans[date].stage : session().stage; }
+function targetSets() { return stageCount(activeStage()); }
+function setsOf(id) { return db.sessions[date + '_' + byId[id].group]?.items[id]?.sets || []; }
+function doneCount(id) { return setsOf(id).filter(row => row?.done).length; }
+function visibleSets(id) {
+ return Math.max(targetSets(), setsOf(id).reduce((n,row,i) => row?.done ? i+1 : n, 1));
+}
+function finished(id) { return doneCount(id) >= visibleSets(id); }
+function category(e) {
+ if (e.loadType === 'machine') return e.gear.includes('绳索') ? '绳索' : '固定器械';
+ return e.gear.split(' · ')[0];
+}
+function gearOptions(list) {
+ return '<option value="">全部器械</option>' + [...new Set(list.map(category))].map(g => '<option>' + esc(g) + '</option>').join('');
+}
+function groupExercises() {
+ return planView ? planIds().map(id => byId[id]) : EX.filter(e => e.group === group && (!gear || category(e) === gear));
+}
+function selectId(id) { currentId = id; group = byId[id].group; }
+function focusPlan() {
+ planView = planIds().length > 0; gear = '';
+ if (planView) selectId(planIds().find(id => !finished(id)) || planIds()[0]);
+}
+function updatePlan(ids) {
+ const old = db.plans[date];
+ if (ids.length) {
+  db.plans[date] = {ids,stage:old?.stage || session().stage,anchor:old?.anchor || byId[ids[0]].group};
+ } else {
+  delete db.plans[date];
+ }
+ save();
+}
+function thumbnail(e, play) {
+ const src = window.EMBEDDED_MEDIA[e.id]?.thumb;
+ return '<span class="plan-thumb">' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : '') + (play || !src ? icon('play') : '') + '</span>';
+}
+function toggleInPlan(id) {
+ if (!persistInputs()) return;
+ const list = $('exerciseList'), left = list.scrollLeft, top = list.scrollTop;
+ const selected = planIds().includes(id);
+ updatePlan(selected ? planIds().filter(other => other !== id) : [...planIds(),id]);
+ renderTraining(false);
+ list.scrollLeft = left; list.scrollTop = top;
+ toast(selected ? '已从计划移除，训练记录保留。' : '已加入' + planLabel() + '，共 ' + planIds().length + ' 个动作。');
+}
+function changeDate(next, preferredGroup) {
+ if (!Analytics.validDate(next) || next < "1900-01-01" || next > "9999-12-31" || !persistInputs()) { $('sessionDate').value = date; return; }
+ date = next;
+ const day = (new Date(date + 'T12:00:00').getDay()+6)%7;
+ const recommended = preferredGroup || db.schedule[day];
+ if (GROUPS[recommended]) selectId(EX.find(e => e.group === recommended).id);
+ focusPlan();
+ renderTraining(true); renderAnalytics();
+}
+function goToPlan() {
+ if (!planIds().length) { openPicker(); return; }
+ if (!persistInputs()) return;
+ focusPlan(); renderTraining(true);
+}
+function jumpToSelection() {
+ const list = $('exerciseList'), row = list.querySelector('.selected');
+ if (!row) return;
+ const bounds = list.getBoundingClientRect(), r = row.getBoundingClientRect();
+ if (r.left < bounds.left || r.right > bounds.right) list.scrollLeft += r.left - bounds.left - (bounds.width - r.width)/2;
+ if (r.top < bounds.top || r.bottom > bounds.bottom) list.scrollTop += r.top - bounds.top - (bounds.height - r.height)/2;
+}
+
+let draft = [], pickGroup = '';
+function openPicker() {
+ if (!persistInputs()) return;
+ $('exerciseVideo').pause();
+ if (biliActive) showDemo();
+ draft = planIds().slice(); pickGroup = '';
+ $('pickerTitle').textContent = (draft.length ? '编辑' : '制定') + planLabel();
+ $('pickerDate').textContent = date + ' · 可跨部位选择动作';
+ $('pickSearch').value = '';
+ $('pickGear').innerHTML = gearOptions(EX);
+ renderChoices(); renderOrder();
+ openDialog('planDialog'); $('pickChoices').scrollTop = 0; $('pickOrder').scrollTop = 0;
+}
+function renderChoices() {
+ $('pickGroups').innerHTML = Object.entries({'':'全部',...GROUPS}).map(([g,label]) => '<button data-pick-group="' + g + '" aria-pressed="' + (g === pickGroup) + '">' + label + '</button>').join('');
+ const q = $('pickSearch').value.trim().toLowerCase(), filter = $('pickGear').value;
+ const choices = Object.keys(GROUPS).flatMap(g => EX.filter(e => e.group === g)).filter(e => (!pickGroup || e.group === pickGroup) && (!filter || category(e) === filter) &&
+  [e.name, e.gear, GROUPS[e.group], category(e)].join(' ').toLowerCase().includes(q));
+ $('pickChoices').innerHTML = choices.map(e =>
+  '<label class="pick-row">' + thumbnail(e,false) + '<span><strong>' + esc(e.name) + '</strong><small>' + GROUPS[e.group] + ' · ' + esc(e.gear) + '</small></span>' +
+  '<input type="checkbox" data-pick="' + e.id + '" aria-label="' + esc(e.name) + '"' + (draft.includes(e.id) ? ' checked' : '') + '></label>'
+ ).join('') || '<p class="empty">没有匹配的动作，请调整搜索词或筛选条件。</p>';
+ $('pickChoices').scrollTop = 0;
+}
+function renderOrder() {
+ $('orderCount').textContent = draft.length + ' 个动作';
+ $('pickSummary').textContent = draft.length ? '已选 ' + draft.length + ' 个动作' : planIds().length ? '训练记录将保留' : '请选择动作';
+ $('savePlan').textContent = !planIds().length ? '生成计划' : draft.length ? '保存计划' : '清空计划';
+ $('savePlan').disabled = !draft.length && !planIds().length;
+ $('pickOrder').innerHTML = draft.map((id,i) => {
+  const e = byId[id];
+  const command = (op,label,disabled=false) => '<button data-move="' + op + '" data-item="' + id + '" aria-label="' + label + esc(e.name) + '" title="' + label + '"' + (disabled ? ' disabled' : '') + '>' + icon(op) + '</button>';
+  return '<div class="order-row"><span class="idx">' + String(i+1).padStart(2,'0') + '</span><span class="chosen"><strong>' + esc(e.name) + '</strong><small>' + GROUPS[e.group] + ' · ' + esc(e.gear) + '</small></span>' +
+   command('up','上移',!i) + command('down','下移',i===draft.length-1) + command('close','移除') + '</div>';
+ }).join('') || '<p class="empty">勾选动作后，可在这里调整先后顺序。</p>';
+}
+$('pickGroups').addEventListener('click',event => {
+ const b = event.target.closest('[data-pick-group]'); if (!b) return;
+ pickGroup = b.dataset.pickGroup; renderChoices();
+ $('pickGroups').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+});
+$('pickSearch').addEventListener('input',renderChoices);
+$('pickGear').addEventListener('change',renderChoices);
+$('pickChoices').addEventListener('change',event => {
+ const id = event.target.dataset.pick; if (!id) return;
+ if (event.target.checked) draft.push(id); else draft = draft.filter(other => other !== id);
+ renderOrder();
+ if (event.target.checked) $('pickOrder').scrollTop = $('pickOrder').scrollHeight;
+});
+$('pickOrder').addEventListener('click',event => {
+ const b = event.target.closest('[data-move]'); if (!b) return;
+ const {item,move} = b.dataset, i = draft.indexOf(item);
+ if (move === 'close') {
+  draft.splice(i,1);
+  const input = $('pickChoices').querySelector('[data-pick="' + item + '"]'); if (input) input.checked = false;
+ } else {
+  const j = i + (move === 'up' ? -1 : 1);
+  if (j < 0 || j >= draft.length) return;
+  [draft[i],draft[j]] = [draft[j],draft[i]];
+ }
+ renderOrder();
+ const next = $('pickOrder').querySelector('[data-item="' + item + '"][data-move="' + move + '"]:enabled') ||
+  $('pickOrder').querySelector('[data-item="' + item + '"]:enabled');
+ if (next) next.focus();
+});
+$('savePlan').addEventListener('click',() => {
+ if (!draft.length && !confirm('清空这一天的计划？已完成的训练记录将保留。')) return;
+ const oldId = currentId, keep = planView && draft.includes(currentId) && draft.join() === planIds().join();
+ updatePlan(draft.slice()); closeDialog('planDialog');
+ focusPlan(); if (keep) selectId(oldId);
+ renderTraining(currentId !== oldId); renderAnalytics();
+ document.querySelector('.workbench').scrollIntoView({block:'start'});
+});
+$('editPlan').addEventListener('click',openPicker);
+$('editQueue').addEventListener('click',openPicker);
+$('detailPlan').addEventListener('click',() => {
+ if (planView) openPicker();
+ else if (planIds().includes(currentId)) { if (persistInputs()) { planView = true; gear = ''; renderTraining(false); } }
+ else toggleInPlan(currentId);
+});
+$('backToday').addEventListener('click',() => changeDate(today));
+$('gearFilter').addEventListener('change',() => {
+ if (!persistInputs()) { $('gearFilter').value = gear; return; }
+ gear = $('gearFilter').value;
+ const list = groupExercises();
+ const old = currentId;
+ if (!list.some(e => e.id === currentId)) selectId(list[0].id);
+ renderTraining(old !== currentId);
+});
 function rowAt(id,index) {
  const e = byId[id], rows = entry(id).sets;
  if (!rows[index]) rows[index] = {reps:e.reps[0],weight:'',done:false};
  return rows[index];
 }
-function weightUnit(e) { return e.loadType === 'pair_dumbbell' ? 'kg / 只' : e.loadType === 'bodyweight' ? '自重' : 'kg'; }
+function noWeight(e) { return e.loadType === 'bodyweight' || e.loadType === 'band'; }
+function weightUnit(e) { return ({pair_dumbbell:'kg / 只',bodyweight:'自重',barbell:'kg · 含杠',band:'弹力带'})[e.loadType] || 'kg'; }
 function captureInputs() {
+ if (date > today) return true;
  const repsInputs = $('setRows').querySelectorAll('[data-reps]');
  const weights = $('setRows').querySelectorAll('[data-weight]');
  for (const input of [...repsInputs,...weights]) {
@@ -781,29 +1803,58 @@ function captureInputs() {
  return true;
 }
 function persistInputs() { if (!captureInputs()) return false; save(); return true; }
+function weekDate(i) {
+ const offset = (new Date(date + 'T12:00:00').getDay()+6)%7;
+ return Analytics.addDays(date,i-offset);
+}
 function renderSchedule() {
- // Day labels are fixed DOM slots. Only the card content moves on swap.
  $('weekPlan').innerHTML = db.schedule.map((g,i) => {
-  const label = GROUPS[g] || '休息';
-  const active = g !== 'rest' && g === group;
-  return '<div class="week-slot" data-slot="' + i + '"><span class="week-day-label">' + DAYS[i] + '</span>' +
-   '<button type="button" class="week-card' + (active ? ' is-active' : '') + '" data-type="' + g + '" data-weekday="' + i +
-   '" aria-label="' + DAYS[i] + '，' + label + '。拖动卡片可交换排期" aria-describedby="weekHint" title="拖动交换，点击查看"' +
-   (active ? ' aria-current="true"' : '') + '><span class="card-title">' + label + '</span></button></div>';
+  const d = weekDate(i), ids = db.plans[d]?.ids, active = d === date;
+  const label = ids ? (d === today ? '今日计划' : '计划') : GROUPS[g] || '休息';
+  const dayLabel = d === today ? '今天' : DAYS[i];
+  const hint = ids ? '点击查看计划' : '拖动交换，点击查看';
+  const count = ids ? '<small>' + ids.length + '<span class="count-space"> </span>个动作</small>' : '';
+  return '<div class="week-slot" data-slot="' + i + '"><span class="week-day-label' + (d === today ? ' today' : '') + '">' + dayLabel + ' <span class="num-day">' + Number(d.slice(-2)) + '</span></span>' +
+   '<button type="button" class="week-card' + (active ? ' is-active' : '') + (ids ? ' has-plan' : '') + '" data-type="' + g + '" data-weekday="' + i +
+   '" aria-label="' + d + ' ' + DAYS[i] + '，' + label + (ids ? ids.length + '个动作' : '') + '" aria-describedby="weekHint" title="' + d + ' · ' + hint + '"' +
+   (active ? ' aria-current="date"' : '') + '><span class="card-title">' + (ids ? '<span class="compact-title">计划</span><span class="full-title">' + label + '</span>' : label) + count + '</span></button></div>';
  }).join('');
 }
 function renderExerciseList() {
- $('exerciseList').innerHTML = groupExercises().map((e,i) => {
-  const done = entry(e.id).sets.filter(r => r && r.done).length >= targetSets();
-  return '<button type="button" data-ex="' + e.id + '" class="ex' + (e.id === currentId ? ' selected' : '') + '" aria-pressed="' + (e.id === currentId) + '"><span class="n">' + String(i + 1).padStart(2,'0') + '</span><span class="name">' + esc(e.name) + '</span><span class="done-icon">' + (done ? icon('check') : '') + '</span></button>';
+ const list = groupExercises(), ids = planIds();
+ $('planTabName').textContent = planLabel();
+ $('planTabCount').textContent = ids.length || '';
+ $('editPlanLabel').textContent = (ids.length ? '编辑' : '制定') + planLabel();
+ $('gearFilter').hidden = planView;
+ $('editQueue').hidden = !planView;
+ if (!planView) {
+  $('gearFilter').innerHTML = gearOptions(EX.filter(e => e.group === group));
+  $('gearFilter').value = gear;
+ }
+ const count = list.filter(e => finished(e.id)).length;
+ $('railStatus').textContent = planView ? '已练 ' + count + ' / ' + list.length : list.length + ' 个动作';
+ $('exerciseList').innerHTML = list.map((e,i) => {
+  const done = finished(e.id), planned = ids.includes(e.id), selected = currentId === e.id;
+  const num = String(i+1).padStart(2,'0');
+  const action = planned ? '从' + planLabel() + '移除' : '加入' + planLabel();
+  const lead = planView ? thumbnail(e,true) : '<span class="n">' + (done ? icon('check') : num) + '</span>';
+  const note = planView ? num + ' · ' + GROUPS[e.group] + ' · ' + doneCount(e.id) + '/' + visibleSets(e.id) + ' 组' : esc(e.gear);
+  const toggle = planView ? '' : '<button class="quick-add" data-toggle="' + e.id + '" aria-label="' + action + '，' + esc(e.name) + '" title="' + action + '" aria-pressed="' + planned + '">' + icon(planned ? 'check' : 'plus') + '</button>';
+  return '<div class="plan-ex' + (selected ? ' selected' : '') + '"><button type="button" data-ex="' + e.id + '" class="ex' + (selected ? ' selected' : '') + '" aria-pressed="' + selected + '">' +
+   lead + '<span class="name">' + esc(e.name) + '<small>' + note + '</small></span>' + (planView && done ? '<span class="done-icon">' + icon('check') + '</span>' : '') +
+   '</button>' + toggle + '</div>';
  }).join('');
+ const included = ids.includes(currentId);
+ $('detailPlan').innerHTML = planView ? icon('edit') + '调整训练顺序' : included ? icon('check') + '已加入 · 查看' + planLabel() : icon('plus') + '加入' + planLabel();
+ $('nextExerciseBtn').disabled = list.length < 2;
+ jumpToSelection();
 }
 function renderSetRows() {
  const e = byId[currentId], count = visibleSets(currentId);
  $('loadUnit').textContent = weightUnit(e);
  $('setRows').innerHTML = Array.from({length:count}, (_,i) => {
   const r = rowAt(currentId,i);
-  return '<div class="set-row"><button class="set-check" type="button" data-check="' + i + '" aria-label="第' + (i+1) + '组' + (r.done ? '已完成，点击撤销' : '标记完成') + '" aria-pressed="' + r.done + '">' + (r.done ? icon('check') : String(i+1)) + '</button><label><span class="sr-only">第' + (i+1) + '组实际次数</span><input type="number" data-reps="' + i + '" min="1" max="100" step="1" required inputmode="numeric" value="' + r.reps + '"><span>次</span></label>' + (e.loadType === 'bodyweight' ? '<span class="bw">自重</span>' : '<label><span class="sr-only">第' + (i+1) + '组负重，' + weightUnit(e) + '</span><input type="number" data-weight="' + i + '" min="0" max="500" step="any" inputmode="decimal" placeholder="负重" value="' + r.weight + '"><span>kg</span></label>') + '</div>';
+  return '<div class="set-row"><button class="set-check" type="button" data-check="' + i + '" aria-label="第' + (i+1) + '组' + (r.done ? '已完成，点击撤销' : '标记完成') + '" aria-pressed="' + r.done + '">' + (r.done ? icon('check') : String(i+1)) + '</button><label><span class="sr-only">第' + (i+1) + '组实际次数</span><input type="number" data-reps="' + i + '" min="1" max="100" step="1" required inputmode="numeric" value="' + r.reps + '"><span>次</span></label>' + (noWeight(e) ? '<span class="bw">' + weightUnit(e) + '</span>' : '<label><span class="sr-only">第' + (i+1) + '组负重，' + weightUnit(e) + '</span><input type="number" data-weight="' + i + '" min="0" max="500" step="any" inputmode="decimal" placeholder="负重" value="' + r.weight + '"><span>kg</span></label>') + '</div>';
  }).join('');
  const allDone = entry(currentId).sets.slice(0,count).every(r => r && r.done);
  $('completeSetBtn').disabled = allDone;
@@ -811,19 +1862,29 @@ function renderSetRows() {
 }
 function renderProgress() {
  let done = 0, total = 0;
- groupExercises().forEach(e => { total += visibleSets(e.id); done += entry(e.id).sets.filter(r => r && r.done).length; });
- $('sessionProgress').textContent = done + ' / ' + total + '组';
- $('cardioDone').checked = session().cardio;
- $('stretchDone').checked = session().stretch;
- $('feelingSelect').value = session().feeling || '';
+ groupExercises().forEach(e => { total += visibleSets(e.id); done += doneCount(e.id); });
+ $('progressName').textContent = planView ? '计划进度' : '本次进度';
+ $('sessionProgress').textContent = done + ' / ' + total + ' 组';
+ $('progressFill').style.width = (total ? done/total*100 : 0) + '%';
+ $('cardioDone').checked = sessionExtras().cardio;
+ $('stretchDone').checked = sessionExtras().stretch;
+ $('feelingSelect').value = sessionExtras().feeling || '';
+ const future = date > today;
+ for (const id of ['cardioDone','stretchDone','feelingSelect']) $(id).disabled = future;
+ $('setRows').hidden = $('completeSetBtn').hidden = document.querySelector('.record-title').hidden = future;
+ $('futureHint').hidden = !future;
+ $('planNote').hidden = !planView;
+ if (planView) $('planNote').textContent = done === total ? '计划已完成' : '计划中的第 ' + (planIds().indexOf(currentId)+1) + ' 个动作，共 ' + planIds().length + ' 个';
 }
 function renderTraining(changeMedia) {
- const e = byId[currentId];
- document.querySelectorAll('[data-group]').forEach(tab => { const selected = tab.dataset.group === group; tab.setAttribute('aria-selected',String(selected)); tab.tabIndex = selected ? 0 : -1; });
- $('workPanel').setAttribute('aria-labelledby','tab-' + group);
+ const e = byId[currentId], tabId = planView ? 'plan' : group;
+ document.querySelectorAll('[data-group]').forEach(tab => { const selected = tab.dataset.group === tabId; tab.setAttribute('aria-selected',String(selected)); tab.tabIndex = selected ? 0 : -1; });
+ $('workPanel').setAttribute('aria-labelledby','tab-' + tabId);
  $('sessionDate').value = date;
- $('trainingStage').value = session().stage;
+ $('backToday').hidden = date === today;
+ $('trainingStage').value = activeStage();
  $('exerciseTitle').textContent = e.name;
+ $('equipmentLabel').textContent = GROUPS[e.group] + ' · ' + e.gear + (e.unilateral ? ' · 每侧计数' : '');
  $('prescription').innerHTML = '<div><b>' + targetSets() + '</b>组</div><div><b>' + e.reps[0] + '–' + e.reps[1] + '</b>次</div><div><b>' + e.rest + '</b>秒休息</div>';
  $('cues').innerHTML = e.cues.map((cue,i) => '<li><span class="num">' + (i+1) + '</span><span>' + esc(cue) + '</span></li>').join('');
  renderSchedule(); renderExerciseList(); renderSetRows(); renderProgress();
@@ -832,16 +1893,17 @@ function renderTraining(changeMedia) {
  if (changeMedia) loadVideo();
 }
 function chooseGroup(next) {
+ if (next === 'plan') { goToPlan(); return; }
  if (!GROUPS[next] || !persistInputs()) return;
- group = next; currentId = EX.find(e => e.group === group).id;
+ planView = false; gear = ''; selectId(EX.find(e => e.group === next).id);
  renderTraining(true); renderAnalytics();
 }
 function chooseExercise(id) {
- if (!EX.some(e => e.id === id && e.group === group) || !persistInputs()) return;
- currentId = id; renderTraining(true); renderAnalytics();
+ if (!groupExercises().some(e => e.id === id) || !persistInputs()) return;
+ selectId(id); renderTraining(true); renderAnalytics();
 }
 function markSet(index) {
- if (!persistInputs()) return;
+ if (date > today || !persistInputs()) return;
  const row = rowAt(currentId,index);
  row.done = !row.done;
  save(); renderSetRows(); renderExerciseList(); renderProgress(); renderAnalytics();
@@ -916,7 +1978,7 @@ function openDay(selectedDate) {
  const day = Analytics.dateDetail(fullSummary,selectedDate);
  if (!day) return;
  $('historyTitle').textContent = selectedDate;
- $('historyBody').innerHTML = day.records.length ? '<div class="day-summary"><span><strong>' + day.sets + '</strong>组</span><span><strong>' + day.reps + '</strong>次</span><span>有氧 <strong>' + day.cardioMinutes + '</strong>分</span><span>拉伸 <strong>' + day.stretchMinutes + '</strong>分</span></div>' + day.records.map(r => '<h3 class="history-label">' + r.groupName + (r.feeling ? ' · ' + FEELINGS[r.feeling] : '') + '</h3><div class="table-scroll"><table class="history-table"><thead><tr><th>动作</th><th>完成</th><th>负重</th></tr></thead><tbody>' + r.items.map(item => '<tr><td>' + esc(item.name) + '</td><td>' + item.records.map(s => s.reps + '次').join(' + ') + '</td><td>' + (item.loadType === 'bodyweight' ? '自重' : item.records.map(s => s.weight === null ? '未填' : s.weight + (item.loadType === 'pair_dumbbell' ? 'kg/只' : 'kg')).join(' / ')) + '</td></tr>').join('') + (r.items.length ? '' : '<tr><td colspan="3">有氧 ' + r.cardioMinutes + '分 · 拉伸 ' + r.stretchMinutes + '分</td></tr>') + '</tbody></table></div>').join('') + '<div style="margin-top:22px"><button class="button" data-edit-date="' + selectedDate + '">编辑这一天</button></div>' : '<p class="empty">暂无记录</p>';
+ $('historyBody').innerHTML = day.records.length ? '<div class="day-summary"><span><strong>' + day.sets + '</strong>组</span><span><strong>' + day.reps + '</strong>次</span><span>有氧 <strong>' + day.cardioMinutes + '</strong>分</span><span>拉伸 <strong>' + day.stretchMinutes + '</strong>分</span></div>' + day.records.map(r => '<h3 class="history-label">' + r.groupName + (r.feeling ? ' · ' + FEELINGS[r.feeling] : '') + '</h3><div class="table-scroll"><table class="history-table"><thead><tr><th>动作</th><th>完成</th><th>负重</th></tr></thead><tbody>' + r.items.map(item => '<tr><td>' + esc(item.name) + '</td><td>' + item.records.map(s => s.reps + '次').join(' + ') + '</td><td>' + (noWeight(item) ? weightUnit(item) : item.records.map(s => s.weight === null ? '未填' : s.weight + (item.loadType === 'pair_dumbbell' ? 'kg/只' : 'kg')).join(' / ')) + '</td></tr>').join('') + (r.items.length ? '' : '<tr><td colspan="3">有氧 ' + r.cardioMinutes + '分 · 拉伸 ' + r.stretchMinutes + '分</td></tr>') + '</tbody></table></div>').join('') + '<div style="margin-top:22px"><button class="button" data-edit-date="' + selectedDate + '">编辑这一天</button></div>' : '<p class="empty">暂无记录</p>';
  openDialog('historyDialog');
 }
 function showAllHistory() { $('historyTitle').textContent = recordYear + '年记录'; $('historyBody').innerHTML = '<div class="table-scroll">' + table(yearSummary.recent,true) + '</div>'; openDialog('historyDialog'); }
@@ -948,17 +2010,52 @@ function setMediaBusy(busy) {
  $('exportHtmlBtn').disabled = busy;
 }
 function mediaMessage(message) { $('mediaStatus').textContent = message || ''; $('mediaStatus').hidden = !message; }
+let biliActive = false;
 function renderMediaCredit(credit) {
  const el = $('mediaCredit');
- if (!el) return;
- if (!credit || !credit.url) { el.innerHTML = ''; el.hidden = true; return; }
- const platform = credit.platform === 'Bilibili' ? 'B站' : (credit.platform || '');
- const label = [platform, credit.author].filter(Boolean).join(' · ');
- const title = credit.title ? '《' + credit.title + '》' : '原视频';
- el.innerHTML = '<span>讲解出处：</span><a href="' + esc(credit.url) + '" target="_blank" rel="noopener noreferrer">' + esc(label ? label + ' ' + title : title) + ' ↗</a>';
- el.hidden = false;
+ el.replaceChildren(); el.hidden = !credit?.url;
+ if (el.hidden) return;
+ const link = document.createElement('a');
+ link.href = credit.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+ const label = credit.platform === 'Bilibili' ? 'B站' : credit.platform;
+ link.textContent = label + ' · ' + credit.author + '《' + credit.title + '》 ↗';
+ el.append(link);
+ if (credit.license === 'CC BY') {
+  const license = link.cloneNode(false);
+  license.href = 'https://www.youtube.com/t/creative_commons'; license.textContent = 'CC BY';
+  el.append('·',license,'· 静音节选，已加中文提示');
+ }
 }
+function setVideoMode(bili) {
+ biliActive = bili;
+ $('demoBtn').setAttribute('aria-pressed',String(!bili));
+ $('biliBtn').setAttribute('aria-pressed',String(bili));
+ for (const id of ['videoImportBtn','videoSpeed','removeVideoBtn']) $(id).hidden = bili;
+ $('biliPlayer').hidden = !bili;
+ if (!bili) $('biliPlayer').removeAttribute('src');
+}
+function showDemo() {
+ setVideoMode(false);
+ $('exerciseVideo').hidden = !currentVideoSrc;
+ $('videoEmpty').hidden = !!currentVideoSrc;
+ mediaMessage(loadedMediaStatus);
+ renderMediaCredit(activeCredit);
+}
+let activeCredit = null;
+$('demoBtn').addEventListener('click',showDemo);
+$('biliBtn').addEventListener('click',() => {
+ const b = window.EMBEDDED_MEDIA[currentId]?.bili;
+ if (!b || biliActive) return;
+ $('exerciseVideo').pause(); $('exerciseVideo').hidden = $('videoEmpty').hidden = true;
+ setVideoMode(true);
+ const frame = $('biliPlayer');
+ frame.title = byId[currentId].name + ' · B站中文讲解';
+ frame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(b.bvid) + '&cid=' + encodeURIComponent(b.cid) + '&autoplay=0&danmaku=0';
+ mediaMessage(''); renderMediaCredit(b);
+});
 function clearVideo() {
+ activeCredit = null; setVideoMode(false);
+ $('sourceSwitch').hidden = !window.EMBEDDED_MEDIA[currentId]?.bili;
  const video = $('exerciseVideo'); video.pause(); video.removeAttribute('src'); video.load(); video.hidden = true;
  if (currentObjectUrl) { URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
  currentVideoSrc = '';
@@ -970,6 +2067,7 @@ async function loadVideo() {
  try {
   const record = await window.TrainingMedia.load(id);
   if (sequence !== mediaSequence || !record) return;
+  activeCredit = ['static','embedded'].includes(record.source) ? window.EMBEDDED_MEDIA[id]?.credit : null;
   if (record.blob) {
    currentObjectUrl = URL.createObjectURL(record.blob);
    currentVideoSrc = currentObjectUrl;
@@ -978,11 +2076,11 @@ async function loadVideo() {
   } else {
    return;
   }
-  const video = $('exerciseVideo'); video.src = currentVideoSrc; video.hidden = false; video.playbackRate = Number($('videoSpeed').value) || 1;
+  const video = $('exerciseVideo'); video.src = currentVideoSrc; video.hidden = biliActive; video.playbackRate = Number($('videoSpeed').value) || 1;
   $('videoEmpty').hidden = true; $('removeVideoBtn').disabled = mediaBusy;
   loadedMediaStatus = !record.persistent && record.source === 'session' ? '视频暂存本次页面，可导出含视频网页。' : '';
   mediaMessage(loadedMediaStatus);
-  renderMediaCredit(record.source === 'static' ? record.credit : null);
+  if (!biliActive) renderMediaCredit(activeCredit);
  } catch (error) { if (sequence === mediaSequence) mediaMessage(error.message || '视频读取失败，请重新导入。'); }
 }
 function selectVideo() { if (mediaBusy) return; pendingVideoId = currentId; $('videoFile').click(); }
@@ -1032,7 +2130,7 @@ function exportCsv() {
    const e = byId[id]; if (!e) return;
    item.sets.forEach((r,i) => {
     if (!r || !r.done) return; found = true;
-    rows.push([s.date,GROUPS[s.group],e.name,i+1,r.reps,e.loadType === 'bodyweight' ? '' : r.weight,e.loadType === 'bodyweight' ? '自重' : e.loadType === 'pair_dumbbell' ? '单只哑铃' : e.loadType === 'single_dumbbell' ? '单个哑铃' : '器械面板','是',s.cardio ? '是' : '否',s.stretch ? '是' : '否',FEELINGS[s.feeling] || '']);
+    rows.push([s.date,GROUPS[s.group],e.name,i+1,r.reps,noWeight(e) ? '' : r.weight,noWeight(e) ? weightUnit(e) : e.loadType === 'barbell' ? '含杠总重' : e.loadType === 'pair_dumbbell' ? '单只哑铃' : e.loadType === 'single_dumbbell' ? '单个哑铃' : '器械面板','是',s.cardio ? '是' : '否',s.stretch ? '是' : '否',FEELINGS[s.feeling] || '']);
    });
   });
   if (!found && (s.cardio || s.stretch)) rows.push([s.date,GROUPS[s.group],'未记录力量组','','','','','',s.cardio ? '是' : '否',s.stretch ? '是' : '否',FEELINGS[s.feeling] || '']);
@@ -1079,6 +2177,10 @@ function dataFromCsv(text) {
 }
 function mergeData(incoming) {
  db.schedule = incoming.schedule.slice(); db.stage = incoming.stage;
+ for (const [d,p] of Object.entries(incoming.plans)) {
+  const local = db.plans[d];
+  db.plans[d] = local ? {...local,ids:[...new Set([...local.ids,...p.ids])]} : p;
+ }
  for (const [key,source] of Object.entries(incoming.sessions)) {
   const dest = db.sessions[key];
   if (!dest) { db.sessions[key] = source; continue; }
@@ -1103,16 +2205,21 @@ async function importBackup() {
   const text = await file.text();
   const isCsv = /\.csv$/i.test(file.name) || file.type === 'text/csv';
   const incoming = isCsv ? dataFromCsv(text) : cleanData(JSON.parse(text));
-  mergeData(incoming); save(); renderTraining(false); renderAnalytics(); closeDialog('backupDialog'); toast('记录已合并，同一天同一组不会重复。');
+  mergeData(incoming); save(); focusPlan(); renderTraining(true); renderAnalytics(); closeDialog('backupDialog'); toast('记录已合并，同一天同一组不会重复。');
  } catch (error) { toast(error instanceof SyntaxError ? '记录文件格式不正确。' : error.message || '记录导入失败。'); }
 }
 function printPlan() {
  if (!persistInputs()) return;
+ if (planIds().length) {
+  $('printPlan').innerHTML = '<h1>轻练 · ' + date + ' 训练计划</h1><table><thead><tr><th>顺序</th><th>动作</th><th>器械</th><th>组数</th><th>次数</th><th>休息</th></tr></thead><tbody>' +
+   planIds().map((id,i) => { const e = byId[id]; return '<tr><td>' + (i+1) + '</td><td>' + esc(e.name) + '</td><td>' + esc(e.gear) + '</td><td>' + stageCount(db.plans[date].stage) + ' 组</td><td>' + (e.unilateral ? '每侧 ' : '') + e.reps.join('–') + ' 次</td><td>' + e.rest + ' 秒</td></tr>'; }).join('') + '</tbody></table>';
+  window.print(); return;
+ }
  $('printPlan').innerHTML = '<h1>轻练 · 训练计划</h1><p>' + db.schedule.map((g,i) => DAYS[i] + ' ' + (GROUPS[g] || '休息')).join('　') + '</p>' + Object.entries(GROUPS).map(([g,name]) => '<h2>' + name + '</h2><table><thead><tr><th>动作</th><th>组数</th><th>次数</th><th>休息</th></tr></thead><tbody>' + EX.filter(e => e.group === g).map(e => '<tr class="print-ex"><td>' + e.name + '</td><td>1–4组</td><td>' + e.reps[0] + '–' + e.reps[1] + '次</td><td>' + e.rest + '秒</td></tr>').join('') + '</tbody></table>').join('') + '<p>每次力量训练后：有氧30分钟＋拉伸10分钟。</p>';
  window.print();
 }
 // Training and schedule
-$('sessionDate').max = today;
+
 $('sessionDate').value = date;
 // Pointer-based drag-and-swap: mouse, touch and stylus all work; weekday labels never move.
 let weekGesture = null;
@@ -1120,6 +2227,7 @@ let lastDragEnded = 0;
 function swapWeekCards(from,to) {
  if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to < 0 || from > 6 || to > 6 || from === to) return false;
  if (!persistInputs()) return false;
+ if (db.plans[weekDate(from)] || db.plans[weekDate(to)]) { toast('自选计划固定在当天，请拖动其他日期交换每周排期。'); return false; }
  [db.schedule[from],db.schedule[to]] = [db.schedule[to],db.schedule[from]];
  save(); renderSchedule(); toast(DAYS[from] + '与' + DAYS[to] + '已交换。');
  return true;
@@ -1141,7 +2249,7 @@ function endWeekGesture() {
 }
 $('weekPlan').addEventListener('pointerdown',event => {
  const card=event.target.closest('[data-weekday]');
- if (!card || (event.pointerType==='mouse' && event.button!==0) || weekGesture) return;
+ if (!card || card.classList.contains('has-plan') || (event.pointerType==='mouse' && event.button!==0) || weekGesture) return;
  weekGesture={pointerId:event.pointerId,card,from:Number(card.dataset.weekday),x:event.clientX,y:event.clientY,moved:false,ghost:null,target:-1};
  try {card.setPointerCapture(event.pointerId);} catch(error) {}
 });
@@ -1179,7 +2287,9 @@ window.addEventListener('blur',endWeekGesture);
 $('weekPlan').addEventListener('click',event => {
  if (Date.now()-lastDragEnded<350) {event.preventDefault();return;}
  const b=event.target.closest('[data-weekday]');if(!b)return;
- const g=db.schedule[Number(b.dataset.weekday)];if(g==='rest')toast('这一天安排休息。');else chooseGroup(g);
+ const i = Number(b.dataset.weekday);
+ changeDate(weekDate(i));
+ if (db.schedule[i] === 'rest' && !planView) toast('这一天安排休息，也可以自选动作。');
 });
 $('weekPlan').addEventListener('keydown',event => {
  const b=event.target.closest('[data-weekday]');if(!b || !event.altKey)return;
@@ -1191,30 +2301,31 @@ $('weekPlan').addEventListener('keydown',event => {
 });
 document.querySelectorAll('[data-group]').forEach((tab,index,array) => {
  tab.addEventListener('click',() => chooseGroup(tab.dataset.group));
- tab.addEventListener('keydown',event => { const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0; if (!step) return; event.preventDefault(); const next = array[(index+step+array.length)%array.length]; chooseGroup(next.dataset.group); $('tab-' + group).focus(); });
+ tab.addEventListener('keydown',event => { const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0; if (!step) return; event.preventDefault(); const next = array[(index+step+array.length)%array.length]; chooseGroup(next.dataset.group); if (!$('planDialog').open) $('tab-' + (planView ? 'plan' : group)).focus(); });
 });
-$('exerciseList').addEventListener('click',event => { const button = event.target.closest('[data-ex]'); if (button) chooseExercise(button.dataset.ex); });
+$('exerciseList').addEventListener('click',event => { const toggle = event.target.closest('[data-toggle]');
+ if (toggle) { toggleInPlan(toggle.dataset.toggle); $('exerciseList').querySelector('[data-toggle="' + toggle.dataset.toggle + '"]')?.focus({preventScroll:true}); return; }
+ const button = event.target.closest('[data-ex]'); if (button) chooseExercise(button.dataset.ex); });
 $('nextExerciseBtn').addEventListener('click',() => { const list = groupExercises(); chooseExercise(list[(list.findIndex(e => e.id === currentId)+1)%list.length].id); });
-$('sessionDate').addEventListener('change',() => {
- const next = $('sessionDate').value;
- if (!Analytics.validDate(next) || next > today || !persistInputs()) { $('sessionDate').value = date; if (next > today) toast('实际训练不能记录在未来日期。'); return; }
- date = next; renderTraining(false); renderAnalytics();
-});
+$('sessionDate').addEventListener('change',() => changeDate($('sessionDate').value));
 $('trainingStage').addEventListener('change',() => {
- if (!persistInputs()) { $('trainingStage').value = session().stage; return; }
- session().stage = stageOf($('trainingStage').value); db.stage = session().stage; save(); renderTraining(false); renderAnalytics();
+ if (!persistInputs()) { $('trainingStage').value = activeStage(); return; }
+ const stage = stageOf($('trainingStage').value);
+ if (planView) db.plans[date].stage = stage;
+ else session().stage = stage;
+ db.stage = stage; save(); renderTraining(false); renderAnalytics();
 });
 $('setRows').addEventListener('change',() => { if (persistInputs()) renderAnalytics(); });
 $('setRows').addEventListener('click',event => { const b = event.target.closest('[data-check]'); if (b) markSet(Number(b.dataset.check)); });
 $('completeSetBtn').addEventListener('click',() => { const count = visibleSets(currentId); for (let i=0;i<count;i++) if (!rowAt(currentId,i).done) { markSet(i); break; } });
 for (const [id,key] of [['cardioDone','cardio'],['stretchDone','stretch']]) $(id).addEventListener('change',() => {
- if (!persistInputs()) { $(id).checked = session()[key]; return; }
- session()[key] = $(id).checked; save(); renderAnalytics();
+ if (date > today || !persistInputs()) { $(id).checked = sessionExtras()[key]; return; }
+ sessionExtras()[key] = $(id).checked; save(); renderAnalytics();
 });
 $('feelingSelect').addEventListener('change',() => {
- if (!persistInputs()) { $('feelingSelect').value = session().feeling || ''; return; }
- session().feeling = FEELINGS[$('feelingSelect').value] ? $('feelingSelect').value : ''; save(); renderAnalytics();
- if (session().feeling === 'pain') toast('有疼痛或明显不适时，先停止当前动作。');
+ if (date > today || !persistInputs()) { $('feelingSelect').value = sessionExtras().feeling || ''; return; }
+ sessionExtras().feeling = FEELINGS[$('feelingSelect').value] ? $('feelingSelect').value : ''; save(); renderAnalytics();
+ if (sessionExtras().feeling === 'pain') toast('有疼痛或明显不适时，先停止当前动作。');
 });
 $('scheduleBtn').addEventListener('click',() => {
  if (db.schedule.every((g,i)=>g===DEFAULT_SCHEDULE[i])) {toast('当前已是默认排期。');return;}
@@ -1243,7 +2354,11 @@ $('allHistoryBtn').addEventListener('click',showAllHistory);
 $('historyBody').addEventListener('click',event => {
  const day = event.target.closest('[data-history-date]'); if (day) openDay(day.dataset.historyDate);
  const edit = event.target.closest('[data-edit-date]');
- if (edit && persistInputs()) { date = edit.dataset.editDate; const records = Analytics.dateDetail(fullSummary,date).records; if (records.length) { group = records[0].group; currentId = EX.find(e => e.group === group).id; } closeDialog('historyDialog'); renderTraining(true); $('training').scrollIntoView({behavior:'smooth'}); }
+ if (edit) {
+  const d = edit.dataset.editDate;
+  changeDate(d,Analytics.dateDetail(fullSummary,d).records[0]?.group);
+  closeDialog('historyDialog'); document.querySelector('.workbench').scrollIntoView({behavior:'smooth'});
+ }
 });
 if (window.ResizeObserver) { let lastWidth = 0; new ResizeObserver(entries => { const width = Math.round(entries[0].contentRect.width); if (width !== lastWidth) { lastWidth = width; renderTrend(); } }).observe($('trendChart')); }
 // Prompt and media controls
@@ -1256,11 +2371,11 @@ $('downloadPromptsBtn').addEventListener('click',() => downloadText(promptsMarkd
 $('emptyImportBtn').addEventListener('click',selectVideo); $('videoImportBtn').addEventListener('click',selectVideo);
 $('videoFile').addEventListener('change',importVideo); $('removeVideoBtn').addEventListener('click',removeVideo);
 $('videoSpeed').addEventListener('change',() => { $('exerciseVideo').playbackRate = Number($('videoSpeed').value) || 1; });
-$('exerciseVideo').addEventListener('error',() => { const video = $('exerciseVideo'); if (video.error && currentVideoSrc && video.getAttribute('src') === currentVideoSrc) mediaMessage('此视频无法播放，请改用兼容的MP4文件。'); });
-$('exerciseVideo').addEventListener('loadedmetadata',() => { const video = $('exerciseVideo'); if (currentVideoSrc && video.getAttribute('src') === currentVideoSrc && !video.error) mediaMessage(loadedMediaStatus); });
+$('exerciseVideo').addEventListener('error',() => { const video = $('exerciseVideo'); if (!biliActive && video.error && currentVideoSrc && video.getAttribute('src') === currentVideoSrc) mediaMessage('此视频无法播放，请改用兼容的MP4文件。'); });
+$('exerciseVideo').addEventListener('loadedmetadata',() => { const video = $('exerciseVideo'); if (!biliActive && currentVideoSrc && video.getAttribute('src') === currentVideoSrc && !video.error) mediaMessage(loadedMediaStatus); });
 // Backup and dialogs
 $('backupBtn').addEventListener('click',() => openDialog('backupDialog'));
-$('exportJsonBtn').addEventListener('click',() => { if (!persistInputs()) return; downloadText(JSON.stringify(db,null,2),'qinglian_records_' + today + '.json','application/json'); toast('记录与排期已备份。'); });
+$('exportJsonBtn').addEventListener('click',() => { if (!persistInputs()) return; downloadText(JSON.stringify(db,null,2),'qinglian_records_' + today + '.json','application/json'); toast('记录、每日计划与排期已备份。'); });
 $('importJsonBtn').addEventListener('click',() => $('backupFile').click());
 $('backupFile').addEventListener('change',importBackup);
 $('exportCsvBtn').addEventListener('click',exportCsv);
@@ -1270,7 +2385,16 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click',event => { if (event.target === d) { const r = d.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeDialog(d.id); } }));
 window.addEventListener('beforeunload',() => { if (captureInputs()) save(); });
 window.addEventListener('pagehide',() => { $('exerciseVideo').pause(); });
-renderTraining(true); renderAnalytics(); save();
+function refreshDay() {
+ const next = Analytics.localDate();
+ if (today === next || document.querySelector('dialog[open]')) return;
+ const wasToday = date === today; today = next;
+ if (wasToday) { recordYear = Number(today.slice(0,4)); changeDate(today); }
+ else { renderTraining(false); renderAnalytics(); }
+}
+document.addEventListener('visibilitychange',() => { if (!document.hidden) refreshDay(); });
+setInterval(refreshDay,60000);
+focusPlan(); renderTraining(true); renderAnalytics(); save();
 })();
 
 </script></body></html>

@@ -1,4 +1,4 @@
-/* 轻练登录页样式：复刻 Sugar 简历网站登录页（粒子网格 + 轨道表情 + 磨砂卡片 + 滑动确认登录） */
+/* Sugar Fitness 登录页 */
 body.ql-auth-locked > :not(#qlAuthRoot) {
   display: none !important;
 }
@@ -157,8 +157,9 @@ body.ql-auth-locked {
   transform: translate(-50%, -50%);
   font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
   font-weight: 800;
-  font-size: 10cqw;
-  line-height: 1;
+  font-size: 7.6cqw;
+  line-height: 1.05;
+  text-align: center;
   letter-spacing: -.04em;
   color: var(--auth-ink);
   text-shadow: 0 0 6px var(--auth-panel), 0 0 12px var(--auth-panel);
@@ -205,13 +206,7 @@ body.ql-auth-locked {
 }
 
 .sugar-auth .auth-brand-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: var(--sugar-accent-soft);
-  color: var(--auth-accent);
+  display: block;
   margin-bottom: 16px;
 }
 
@@ -834,6 +829,7 @@ body.ql-auth-locked {
     padding: 0 0 10px;
     grid-template-rows: minmax(0, 1fr);
   }
+  .sugar-auth .auth-art-name { font-size: 7cqw; }
   .sugar-auth .auth-orbit--outer { --bean-size: 15%; }
   .sugar-auth .auth-orbit--inner { --bean-size: 29%; }
   .sugar-auth .auth-panel {

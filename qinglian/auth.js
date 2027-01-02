@@ -1,4 +1,4 @@
-// 轻练账号认证与多账号云端同步模块（复刻 Sugar 简历网站登录页）
+// Sugar Fitness 账号认证与多账号云端同步模块
 const SUPABASE_URL = 'https://evnnkfclhxmjprttcmal.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV2bm5rZmNsaHhtanBydHRjbWFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2NTg0MDYsImV4cCI6MjA5NzIzNDQwNn0.qPtQMWlcIdRH3873-wOb31_OXgyE3Two_zwoGrAyBK4';
 const TABLE_NAME = 'qinglian_user_data';
@@ -12,7 +12,7 @@ let lastSavedJson = '';
 const listeners = new Set();
 
 const TITLES = {
-  choose: '登录轻练',
+  choose: '登录 Sugar Fitness',
   qq: 'QQ 邮箱登录',
   gmail: 'Gmail 邮箱登录',
   '163': '163 邮箱登录',
@@ -48,7 +48,6 @@ const ORBIT_FACES = {
 };
 
 const ICONS = {
-  brand: '<svg viewBox="0 0 42 37" width="24" height="24"><path d="M4 23 22 5M11 31 32 10m-9 21 15-15" fill="none" stroke="currentColor" stroke-width="6.6" stroke-linecap="round"/></svg>',
   qq: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#17191d" stroke="#f8f8f8" stroke-width=".15" d="M13.39 7.805c-.042-.605-.157-1.33-.468-1.758.3-3.824-2.3-6.086-4.924-6.047-2.624.043-5.223 2.223-4.923 6.047-.31.428-.427 1.15-.466 1.758-.77 1.18-1.62 2.98-.673 4.717.482-.21.87-.666.997-1.23.367.9.903 1.753 1.625 2.41-1.035.202-1.77.69-1.745 1.222.03.656 1.203 1.137 2.617 1.07 1.177-.057 2.15-.47 2.427-.988.03.004.253.004.283 0 .276.52 1.25.934 2.427.988 1.414.064 2.587-.414 2.617-1.07.024-.533-.71-1.02-1.744-1.22.723-.66 1.26-1.51 1.625-2.41.127.564.514 1.02.996 1.23.943-1.736.094-3.537-.674-4.717h-.002v-.002z"/><path fill="#ffb426" d="M4.56 13.7c-1.035.202-1.77.69-1.745 1.222.03.656 1.203 1.137 2.617 1.07 1.177-.057 2.15-.47 2.427-.988-.98-.04-2.32-.54-3.299-1.304z M11.44 13.7c1.035.202 1.77.69 1.745 1.222-.03.656-1.203 1.137-2.617 1.07-1.177-.057-2.15-.47-2.427-.988.98-.04 2.32-.54 3.299-1.304z"/><path fill="#fff" d="M9.32 2.512c.52.016.924.65.9 1.416-.025.766-.467 1.373-.986 1.355-.52-.018-.92-.648-.897-1.416.023-.765.466-1.37.983-1.355zm-2.722-.086c.536-.02.99.607 1.016 1.398.025.79-.39 1.445-.925 1.46-.535.02-.99-.606-1.015-1.397-.025-.79.388-1.446.923-1.46z M7.998 14.619c-2.435-.007-4.84-1.93-3.783-5.724.146.08.303.152.468.225-.034.476-.137 2.02-.093 2.265.05.295 1.62.516 1.76.412.124-.09.11-1.605.093-2.146.502.095 1.028.147 1.555.147 1.413.002 2.82-.387 3.783-.9 1.06 3.792-1.346 5.73-3.782 5.722z"/><path fill="#ea263e" d="M3.25 6.45C4.3 7.48 6.3 8.13 8 8.13c1.85 0 3.84-.69 4.77-1.62l.35 1.43c-.8 1.08-2.98 1.82-5.12 1.82-.51 0-.98-.04-1.53-.14l.02 2.15c-.29.28-1.57.06-1.85-.24l.05-2.41c-.73-.29-1.38-.71-1.8-1.13z"/><path fill="#ffb426" d="M4.94 6.164c.07-.31 1.917-.686 3.058-.69 1.143-.007 2.988.382 3.06.69.046.227-.966 1.012-1.604 1.266-.615.24-.753.582-1.455.582-.7 0-.84-.34-1.453-.582-.64-.254-1.652-1.04-1.607-1.266z"/></svg>',
   google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.7h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1A10 10 0 0 0 2 12c0 1.6.4 3.1 1.1 4.6z" fill="#FBBC05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z" fill="#EA4335"/></svg>',
   '163': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="4" fill="#D92828"/><path d="m3 7 7.5 5.4a2.5 2.5 0 0 0 3 0L21 7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>',
@@ -117,7 +116,7 @@ function buildOrbitHtml() {
     }).join('');
     return `<div class="auth-orbit auth-orbit--${name}">${items}</div>`;
   };
-  return `<div class="auth-orbit-frame"><div class="auth-orbits">${renderRing('outer', ORBIT_FACES.outer)}${renderRing('inner', ORBIT_FACES.inner)}<div class="auth-art-name">轻练<span>.</span></div></div></div>`;
+  return `<div class="auth-orbit-frame"><div class="auth-orbits">${renderRing('outer', ORBIT_FACES.outer)}${renderRing('inner', ORBIT_FACES.inner)}<div class="auth-art-name">Sugar <br>Fitness<span>.</span></div></div></div>`;
 }
 
 function attachParticles(canvas) {
@@ -686,8 +685,8 @@ function createAuthUI(root) {
       ${!isChoose && !passwordRecovery ? `<button class="auth-back" type="button" data-back="1">${ICONS.back} ${activeScreen === 'forgot' ? '返回邮箱登录' : '其他登录方式'}</button>` : ''}
       <div class="auth-stage">
         <header>
-          <div class="auth-brand-mark">${ICONS.brand}</div>
-          <h1>${TITLES[activeScreen] || '登录轻练'}</h1>
+          <img class="auth-brand-mark" src="sugar-logo-v2.png" alt="" width="42" height="42">
+          <h1>${TITLES[activeScreen] || TITLES.choose}</h1>
           ${isChoose ? '<p>使用 Sugar 账号登录，自动同步你的个人训练计划与记录</p>' : ''}
         </header>
         ${bodyHtml}

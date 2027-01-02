@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "轻练 · 今日训练",
-  "short_name": "轻练",
+  "name": "Sugar Fitness · 今日训练",
+  "short_name": "Sugar Fitness",
   "description": "从动作库制定每日计划，跟随视频训练并记录每组完成情况。",
   "lang": "zh-CN",
   "start_url": "./index.html?mode=app",
@@ -10,7 +10,7 @@
   "background_color": "#fcfaf6",
   "theme_color": "#fcfaf6",
   "icons": [
-    {"src":"icon192.png","type":"image/png","sizes":"192x192","purpose":"any"},
-    {"src":"icon512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+    {"src":"icon192.png?v=sugar-fitness","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"icon512.png?v=sugar-fitness","type":"image/png","sizes":"512x512","purpose":"any maskable"}
   ]
 }
